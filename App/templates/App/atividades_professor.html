@@ -1,0 +1,1478 @@
+{% extends "App/homeprofessor.html" %}
+{% load static %}
+
+{% block title %}
+    CODECOP - Minhas Atividades
+{% endblock %}
+
+{% block active_atividades %}
+    active
+{% endblock %}
+
+{% block main %}
+
+<style>
+
+    /* =========================================================
+       PÁGINA
+       ========================================================= */
+
+    .atividades-page {
+        width: 100%;
+    }
+
+
+    /* =========================================================
+       CABEÇALHO
+       ========================================================= */
+
+    .atividades-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+
+        gap: 24px;
+
+        margin-bottom: 28px;
+    }
+
+
+    .atividades-header-texto {
+        max-width: 720px;
+    }
+
+
+    .atividades-kicker {
+        display: inline-block;
+
+        margin-bottom: 8px;
+
+        color: #7d00b5;
+
+        font-family: 'Poppins', sans-serif;
+
+        font-size: 9px;
+        font-weight: 800;
+
+        letter-spacing: .10em;
+
+        text-transform: uppercase;
+    }
+
+
+    .atividades-header h2 {
+        margin: 0;
+
+        color: #1f1d22;
+
+        font-family: 'Poppins', sans-serif;
+
+        font-size: 40px;
+        font-weight: 800;
+
+        line-height: 1;
+
+        letter-spacing: -0.04em;
+    }
+
+
+    .atividades-header p {
+        margin: 13px 0 0;
+
+        color: #77717c;
+
+        font-family: 'Poppins', sans-serif;
+
+        font-size: 12px;
+
+        line-height: 1.7;
+    }
+
+
+    .atividades-header-icone {
+        width: 66px;
+        height: 66px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        flex-shrink: 0;
+
+        border-radius: 18px;
+
+        background:
+            linear-gradient(
+                135deg,
+                #2b073f,
+                #6a0096,
+                #9700dc
+            );
+
+        box-shadow:
+            0 10px 22px rgba(72, 5, 98, .18);
+
+        transition:
+            transform .25s ease,
+            box-shadow .25s ease;
+    }
+
+
+    .atividades-header-icone:hover {
+        transform:
+            translateY(-4px)
+            rotate(3deg);
+
+        box-shadow:
+            0 15px 28px rgba(72, 5, 98, .24);
+    }
+
+
+    .atividades-header-icone img {
+        width: 28px;
+        height: 28px;
+
+        filter: brightness(0) invert(1);
+    }
+
+
+    /* =========================================================
+       MENSAGENS
+       ========================================================= */
+
+    .atividades-mensagens {
+        margin-bottom: 20px;
+    }
+
+
+    .atividade-alerta {
+        padding: 13px 16px;
+
+        border: 1px solid #decce6;
+        border-left: 4px solid #7c00b4;
+
+        border-radius: 10px;
+
+        background: #fbf8fc;
+
+        color: #594f60;
+
+        font-size: 10px;
+    }
+
+
+    /* =========================================================
+       CARDS DE RESUMO
+       ========================================================= */
+
+    .atividades-page .resumo-cards {
+        display: grid;
+
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+
+        gap: 18px;
+
+        width: 100%;
+
+        margin: 0 0 24px;
+    }
+
+
+    .atividades-page .resumo-card {
+        position: relative;
+
+        min-height: 155px;
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 18px;
+
+        padding: 24px;
+
+        overflow: hidden;
+
+        background: #ffffff;
+
+        border: 1px solid #e2dbe6;
+        border-radius: 16px;
+
+        box-shadow:
+            0 8px 20px rgba(38, 14, 48, .055);
+
+        transition:
+            transform .26s ease,
+            box-shadow .26s ease,
+            border-color .26s ease;
+    }
+
+
+    .atividades-page .resumo-card::before {
+        content: "";
+
+        position: absolute;
+
+        top: 0;
+        left: 0;
+
+        width: 100%;
+        height: 5px;
+
+        background:
+            linear-gradient(
+                90deg,
+                #2a073d,
+                #570075,
+                #9400d9
+            );
+    }
+
+
+    .atividades-page .resumo-card:hover {
+        transform: translateY(-6px);
+
+        border-color: #c9a9d7;
+
+        box-shadow:
+            0 17px 30px rgba(44, 10, 57, .11);
+    }
+
+
+    .resumo-card-icon {
+        width: 52px;
+        height: 52px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        flex-shrink: 0;
+
+        border-radius: 14px;
+
+        background: #f4e7f9;
+
+        border: 1px solid #e6d4ee;
+    }
+
+
+    .resumo-card-icon img {
+        width: 23px;
+        height: 23px;
+    }
+
+
+    .resumo-card-content {
+        display: flex;
+
+        flex-direction: column;
+
+        min-width: 0;
+    }
+
+
+    .resumo-card-label {
+        color: #615767;
+
+        font-size: 8.5px;
+        font-weight: 800;
+
+        letter-spacing: .04em;
+
+        text-transform: uppercase;
+    }
+
+
+    .resumo-card-number {
+        margin-top: 4px;
+
+        color: #7600ab;
+
+        font-size: 30px;
+        font-weight: 800;
+
+        line-height: 1.05;
+    }
+
+
+    .resumo-card-description {
+        margin-top: 6px;
+
+        color: #88818d;
+
+        font-size: 9px;
+    }
+
+
+    /* =========================================================
+       GRID CENTRAL
+       ========================================================= */
+
+    .atividades-page .atividades-grid {
+        display: grid;
+
+        grid-template-columns:
+            minmax(0, 1.55fr)
+            minmax(0, .85fr);
+
+        gap: 18px;
+
+        width: 100%;
+
+        margin: 0 0 24px;
+
+        padding: 0;
+
+        background: transparent;
+
+        border: 0;
+    }
+
+
+    .atividades-page .panel {
+        display: block;
+
+        width: auto;
+        min-width: 0;
+
+        margin: 0;
+
+        overflow: hidden;
+
+        background: #ffffff;
+
+        border: 1px solid #e2dce5;
+        border-radius: 16px;
+
+        box-shadow:
+            0 8px 21px rgba(36, 12, 46, .055);
+
+        transition:
+            box-shadow .25s ease,
+            border-color .25s ease;
+    }
+
+
+    .atividades-page .panel:hover {
+        border-color: #d3c0dc;
+
+        box-shadow:
+            0 13px 28px rgba(36, 12, 46, .085);
+    }
+
+
+    /* =========================================================
+       CABEÇALHOS DOS PAINÉIS
+       ========================================================= */
+
+    .atividades-page .panel-header {
+        padding: 18px 20px;
+
+        border-bottom: 1px solid #ece7ef;
+
+        background: #fbfafc;
+    }
+
+
+    .atividades-page .panel-header h3 {
+        margin: 0;
+
+        color: #3b3240;
+
+        font-size: 10px;
+        font-weight: 800;
+
+        letter-spacing: .035em;
+
+        text-transform: uppercase;
+    }
+
+
+    /* =========================================================
+       TABELA DE CORREÇÕES
+       ========================================================= */
+
+    .correcoes-table {
+        width: 100%;
+    }
+
+
+    .correcoes-table-header,
+    .correcao-row {
+        display: grid;
+
+        grid-template-columns:
+            1.2fr
+            1.2fr
+            .75fr;
+
+        gap: 14px;
+
+        align-items: center;
+    }
+
+
+    .correcoes-table-header {
+        padding: 11px 18px;
+
+        background: #f8f6f9;
+
+        color: #837b88;
+
+        font-size: 7.5px;
+        font-weight: 800;
+
+        letter-spacing: .045em;
+
+        text-transform: uppercase;
+    }
+
+
+    .correcao-row {
+        padding: 13px 18px;
+
+        border-top: 1px solid #eee9f0;
+
+        transition:
+            background-color .2s ease,
+            padding-left .2s ease;
+    }
+
+
+    .correcao-row:hover {
+        padding-left: 23px;
+
+        background: #faf6fc;
+    }
+
+
+    .correcao-row span {
+        color: #6d6671;
+
+        font-size: 9px;
+    }
+
+
+    .correcao-row .aluno-nome {
+        color: #3d3741;
+
+        font-weight: 700;
+    }
+
+
+    .status {
+        display: inline-flex;
+
+        align-items: center;
+        justify-content: center;
+
+        min-height: 24px;
+
+        padding: 0 10px;
+
+        border-radius: 20px;
+
+        font-size: 8px !important;
+        font-weight: 700;
+    }
+
+
+    .status-pendente {
+        color: #7600aa !important;
+
+        background: #f0e2f7;
+
+        border: 1px solid #e4d0ee;
+    }
+
+
+    .correcoes-empty {
+        padding: 28px 20px;
+
+        text-align: center;
+    }
+
+
+    .correcoes-empty p {
+        margin: 0;
+
+        color: #8a838e;
+
+        font-size: 9px;
+    }
+
+
+    /* =========================================================
+       ATIVIDADE RECENTE
+       ========================================================= */
+
+    .atividade-recente {
+        padding: 24px;
+    }
+
+
+    .atividade-recente-icon {
+        width: 48px;
+        height: 48px;
+
+        display: flex;
+
+        align-items: center;
+        justify-content: center;
+
+        border-radius: 13px;
+
+        background: #f2e4f8;
+
+        border: 1px solid #e6d3ee;
+    }
+
+
+    .atividade-recente-icon img {
+        width: 22px;
+        height: 22px;
+    }
+
+
+    .atividade-recente-content h4 {
+        margin: 17px 0 15px;
+
+        color: #31183c;
+
+        font-size: 20px;
+        font-weight: 800;
+    }
+
+
+    .atividade-recente-detalhes {
+        display: grid;
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 9px 13px;
+
+        margin-top: 14px;
+    }
+
+
+    .atividade-recente-detalhes span {
+        color: #827a87;
+
+        font-size: 8.5px;
+
+        line-height: 1.5;
+    }
+
+
+    .atividade-recente-detalhes strong {
+        color: #5a4e60;
+
+        font-weight: 700;
+    }
+
+
+    /* =========================================================
+       LISTA DAS ATIVIDADES
+       ========================================================= */
+
+    .professor-lista-atividades {
+        margin-top: 0 !important;
+    }
+
+
+    .professor-atividades-lista {
+        width: 100%;
+    }
+
+
+    .professor-atividade-item {
+        display: flex;
+
+        align-items: center;
+        justify-content: space-between;
+
+        gap: 20px;
+
+        padding: 19px 20px;
+
+        border-top: 1px solid #eee9f0;
+
+        transition:
+            background-color .2s ease,
+            padding-left .2s ease;
+    }
+
+
+    .professor-atividade-item:first-child {
+        border-top: 0;
+    }
+
+
+    .professor-atividade-item:hover {
+        padding-left: 26px;
+
+        background: #faf7fb;
+    }
+
+
+    .professor-atividade-conteudo {
+        flex: 1;
+
+        min-width: 0;
+    }
+
+
+    .professor-atividade-principal {
+        display: flex;
+
+        align-items: baseline;
+
+        gap: 9px;
+
+        margin-bottom: 7px;
+    }
+
+
+    .professor-atividade-principal strong {
+        color: #2e2732;
+
+        font-size: 13px;
+        font-weight: 800;
+    }
+
+
+    .professor-atividade-principal span {
+        color: #8a818f;
+
+        font-size: 8.5px;
+    }
+
+
+    .professor-atividade-info {
+        display: flex;
+
+        flex-wrap: wrap;
+
+        gap: 14px;
+    }
+
+
+    .professor-atividade-info span {
+        color: #817987;
+
+        font-size: 8.5px;
+    }
+
+
+    .professor-atividade-info strong {
+        color: #554b5b;
+
+        font-weight: 700;
+    }
+
+
+    /* =========================================================
+       EXCLUIR
+       ========================================================= */
+
+    .professor-atividade-acoes {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+    }
+
+
+    .btn-editar-atividade {
+        min-height: 38px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        padding: 0 13px;
+        border: 1px solid #d8c1ef;
+        border-radius: 9px;
+        background: #fbf7ff;
+        color: #6f20a5;
+        font-family: 'Poppins', sans-serif;
+        font-size: 8.5px;
+        font-weight: 700;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease;
+    }
+
+
+    .btn-editar-atividade svg {
+        width: 13px;
+        height: 13px;
+        fill: currentColor;
+    }
+
+
+    .btn-editar-atividade:hover {
+        transform: translateY(-2px);
+        background: #f2e8ff;
+        box-shadow: 0 6px 13px rgba(111, 32, 165, .10);
+    }
+
+
+    .professor-atividade-excluir-form {
+        flex-shrink: 0;
+    }
+
+
+    .btn-excluir-atividade {
+        min-height: 38px;
+
+        display: inline-flex;
+
+        align-items: center;
+        justify-content: center;
+
+        gap: 7px;
+
+        padding: 0 13px;
+
+        border: 1px solid #efc4cb;
+
+        border-radius: 9px;
+
+        background: #fffafa;
+
+        color: #bd3344;
+
+        font-family: 'Poppins', sans-serif;
+
+        font-size: 8.5px;
+        font-weight: 700;
+
+        cursor: pointer;
+
+        transition:
+            transform .2s ease,
+            background-color .2s ease,
+            box-shadow .2s ease;
+    }
+
+
+    .btn-excluir-atividade svg {
+        width: 13px;
+        height: 13px;
+
+        fill: currentColor;
+    }
+
+
+    .btn-excluir-atividade:hover {
+        transform: translateY(-2px);
+
+        background: #fff0f2;
+
+        box-shadow:
+            0 6px 13px rgba(185, 40, 58, .10);
+    }
+
+
+    /* =========================================================
+       RESPONSIVO
+       ========================================================= */
+
+    @media (max-width: 950px) {
+
+        .atividades-page .atividades-grid {
+            grid-template-columns: 1fr;
+        }
+
+    }
+
+
+    @media (max-width: 800px) {
+
+        .atividades-page .resumo-cards {
+            grid-template-columns: 1fr;
+        }
+
+        .atividades-header {
+            flex-direction: column;
+        }
+
+        .atividades-header-icone {
+            display: none;
+        }
+
+    }
+
+
+    @media (max-width: 650px) {
+
+        .atividades-header h2 {
+            font-size: 31px;
+        }
+
+        .correcoes-table-header {
+            display: none;
+        }
+
+        .correcao-row {
+            grid-template-columns: 1fr;
+
+            gap: 7px;
+        }
+
+        .atividade-recente-detalhes {
+            grid-template-columns: 1fr;
+        }
+
+        .professor-atividade-item {
+            align-items: flex-start;
+
+            flex-direction: column;
+        }
+
+        .professor-atividade-acoes {
+            width: 100%;
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .professor-atividade-excluir-form,
+        .btn-excluir-atividade,
+        .btn-editar-atividade {
+            width: 100%;
+        }
+
+    }
+
+</style>
+
+
+<div class="atividades-page">
+
+    <!-- =====================================================
+         CABEÇALHO
+         ===================================================== -->
+
+    <header class="atividades-header">
+
+        <div class="atividades-header-texto">
+
+            <span class="atividades-kicker">
+                <span data-pt="Acompanhamento acadêmico" data-en="Academic tracking">Acompanhamento acadêmico</span>
+            </span>
+
+            <h2>
+                <span data-pt="MINHAS ATIVIDADES" data-en="MY ACTIVITIES">MINHAS ATIVIDADES</span>
+            </h2>
+
+            <p>
+                <span data-pt="Acompanhe suas atividades, entregas e alunos e mantenha a rotina de correções organizada." data-en="Track your activities, submissions and students while keeping your correction workflow organized.">Acompanhe suas atividades, entregas e alunos e mantenha a rotina de correções organizada.</span>
+            </p>
+
+        </div>
+
+
+        <div
+            class="atividades-header-icone"
+            aria-hidden="true"
+        >
+
+            <img
+                src="{% static 'imagens/minhas_atividades2.svg' %}"
+                alt=""
+            >
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         MENSAGENS
+         ===================================================== -->
+
+    {% if messages %}
+
+        <div class="atividades-mensagens">
+
+            {% for message in messages %}
+
+                <div class="atividade-alerta {{ message.tags }}">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- =====================================================
+         RESUMO
+         ===================================================== -->
+
+    <section class="resumo-cards">
+
+        <div class="resumo-card">
+
+            <div class="resumo-card-icon">
+
+                <img
+                    src="{% static 'imagens/minhas_atividades2.svg' %}"
+                    alt="Atividades"
+                >
+
+            </div>
+
+
+            <div class="resumo-card-content">
+
+                <span class="resumo-card-label">
+                    <span data-pt="ATIVIDADES CRIADAS" data-en="ACTIVITIES CREATED">ATIVIDADES CRIADAS</span>
+                </span>
+
+                <strong class="resumo-card-number">
+                    {{ total_atividades|default:"0" }}
+                </strong>
+
+                <span class="resumo-card-description">
+                    <span data-pt="atividades cadastradas" data-en="registered activities">atividades cadastradas</span>
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="resumo-card">
+
+            <div class="resumo-card-icon">
+
+                <img
+                    src="{% static 'imagens/alunos_ativos.svg' %}"
+                    alt="Alunos"
+                >
+
+            </div>
+
+
+            <div class="resumo-card-content">
+
+                <span class="resumo-card-label">
+                    <span data-pt="ALUNOS" data-en="STUDENTS">ALUNOS</span>
+                </span>
+
+                <strong class="resumo-card-number">
+                    {{ total_alunos|default:"0" }}
+                </strong>
+
+                <span class="resumo-card-description">
+                    <span data-pt="alunos acompanhados" data-en="students monitored">alunos acompanhados</span>
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="resumo-card">
+
+            <div class="resumo-card-icon">
+
+                <img
+                    src="{% static 'imagens/atividades_pendentes.svg' %}"
+                    alt="Entregas"
+                >
+
+            </div>
+
+
+            <div class="resumo-card-content">
+
+                <span class="resumo-card-label">
+                    <span data-pt="ENTREGAS" data-en="SUBMISSIONS">ENTREGAS</span>
+                </span>
+
+                <strong class="resumo-card-number">
+                    {{ total_envios|default:"0" }}
+                </strong>
+
+                <span class="resumo-card-description">
+                    {{ envios_pendentes|default:"0" }}
+                    aguardando análise
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         ENTREGAS + RECENTE
+         ===================================================== -->
+
+    <section class="atividades-grid">
+
+        <div class="panel correcoes-panel">
+
+            <div class="panel-header">
+
+                <h3>
+                    <span data-pt="ENTREGAS DOS ALUNOS" data-en="STUDENT SUBMISSIONS">ENTREGAS DOS ALUNOS</span>
+                </h3>
+
+            </div>
+
+            <div class="envios-filtros" role="group" aria-label="Filtrar entregas dos alunos">
+                <div class="envios-filtros-intro">
+                    <span class="envios-filtros-titulo" data-pt="Visualizar entregas" data-en="View submissions">Visualizar entregas</span>
+                    <span class="envios-filtros-subtitulo" data-pt="Filtre pelo andamento da correção" data-en="Filter by review progress">Filtre pelo andamento da correção</span>
+                </div>
+
+                <div class="envios-filtros-opcoes">
+                    <button type="button" class="envio-filtro-btn ativo" data-envio-filter="todos" aria-pressed="true">
+                        <span class="envio-filtro-icone" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+                        </span>
+                        <span data-pt="Todos os envios" data-en="All submissions">Todos os envios</span>
+                        <span class="envio-filtro-contagem" id="envios-count-todos">0</span>
+                    </button>
+                    <button type="button" class="envio-filtro-btn" data-envio-filter="corrigida" aria-pressed="false">
+                        <span class="envio-filtro-icone" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg>
+                        </span>
+                        <span data-pt="Corrigidas" data-en="Reviewed">Corrigidas</span>
+                        <span class="envio-filtro-contagem" id="envios-count-corrigida">0</span>
+                    </button>
+                    <button type="button" class="envio-filtro-btn" data-envio-filter="pendente" aria-pressed="false">
+                        <span class="envio-filtro-icone" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>
+                        </span>
+                        <span data-pt="Correções pendentes" data-en="Pending reviews">Correções pendentes</span>
+                        <span class="envio-filtro-contagem" id="envios-count-pendente">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="correcoes-table">
+
+                <div class="correcoes-table-header">
+
+                    <span>
+                        <span data-pt="ALUNO" data-en="STUDENT">ALUNO</span>
+                    </span>
+
+                    <span>
+                        <span data-pt="ATIVIDADE" data-en="ACTIVITY">ATIVIDADE</span>
+                    </span>
+
+                    <span>
+                        <span data-pt="STATUS" data-en="STATUS">STATUS</span>
+                    </span>
+
+                    <span>
+                        <span data-pt="AÇÕES" data-en="ACTIONS">AÇÕES</span>
+                    </span>
+
+                </div>
+
+
+                {% for envio in todos_envios %}
+
+                    <div class="correcao-row" data-envio-status="{% if envio.status == 'analisada' or envio.status == 'corrigida' %}corrigida{% else %}pendente{% endif %}">
+
+                        <span class="aluno-nome">
+
+                            {% if envio.id_usuario_aluno.nome_completo %}
+
+                                {{ envio.id_usuario_aluno.nome_completo }}
+
+                            {% else %}
+
+                                {{ envio.id_usuario_aluno.email }}
+
+                            {% endif %}
+
+                        </span>
+
+
+                        <span class="atividade-nome">
+                            {{ envio.id_atividade.titulo }}
+                        </span>
+
+
+                        <span>
+
+                            {% if envio.status == "analisada" or envio.status == "corrigida" %}
+
+                                <span class="status status-entrega status-concluido" title="Análise concluída">
+                                    <span class="status-entrega-indicador" aria-hidden="true"></span>
+                                    <span data-pt="Analisada e corrigida" data-en="Reviewed and graded">Analisada e corrigida</span>
+                                </span>
+
+                            {% elif envio.status == "em_analise" %}
+
+                                <span class="status status-entrega status-em-analise" title="Entrega em análise">
+                                    <span class="status-entrega-indicador" aria-hidden="true"></span>
+                                    <span data-pt="Em análise" data-en="Under review">Em análise</span>
+                                </span>
+
+                            {% else %}
+
+                                <span class="status status-entrega status-enviada" title="Entrega recebida">
+                                    <span class="status-entrega-indicador" aria-hidden="true"></span>
+                                    <span data-pt="Enviada" data-en="Submitted">Enviada</span>
+                                </span>
+
+                            {% endif %}
+
+                        </span>
+
+                        <span class="envio-acoes">
+                            <a
+                                class="btn-editar-atividade envio-btn-corrigir"
+                                href="{% url 'espaco_correcao' %}?atividade={{ envio.id_atividade_id }}&envio={{ envio.id_envio }}"
+                                title="Abrir correção desta entrega"
+                            >
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zm17.71-10.04a1 1 0 0 0 0-1.41l-2.5-2.5a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.99-1.67z"/></svg>
+                                <span data-pt="Corrigir" data-en="Review">Corrigir</span>
+                            </a>
+
+                            <form
+                                method="post"
+                                action="{% url 'excluir_envio' envio.id_envio %}"
+                                id="form-excluir-envio-{{ envio.id_envio }}"
+                            >
+                                {% csrf_token %}
+                                <input type="hidden" name="origem" value="atividades_professor">
+                                <button
+                                    type="button"
+                                    class="btn-excluir-atividade envio-btn-excluir abrir-modal-exclusao"
+                                    data-form-id="form-excluir-envio-{{ envio.id_envio }}"
+                                    data-tipo-exclusao="envio"
+                                    data-aluno="{{ envio.id_usuario_aluno.nome_completo|default:envio.id_usuario_aluno.email|escape }}"
+                                    data-atividade="{{ envio.id_atividade.titulo|escape }}"
+                                    title="Excluir somente esta entrega"
+                                >
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 14H7L6 7zm3-4h6l1 2h4v2H4V5h4l1-2zm1 7v8h2v-8h-2zm4 0v8h2v-8h-2z"/></svg>
+                                    <span data-pt="Excluir envio" data-en="Delete submission">Excluir envio</span>
+                                </button>
+                            </form>
+                        </span>
+
+                    </div>
+
+
+                {% empty %}
+
+                    <div class="correcoes-empty">
+
+                        <p>
+                            <span data-pt="Nenhuma entrega de aluno encontrada." data-en="No student submissions found.">Nenhuma entrega de aluno encontrada.</span>
+                        </p>
+
+                    </div>
+
+                {% endfor %}
+
+                <div class="correcoes-filtro-vazio" id="correcoes-filtro-vazio" hidden>
+                    <span class="correcoes-filtro-vazio-icone" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="m16.5 16.5 4 4"/></svg>
+                    </span>
+                    <strong data-pt="Nenhuma entrega neste filtro" data-en="No submissions in this filter">Nenhuma entrega neste filtro</strong>
+                    <span data-pt="Escolha outra opção para visualizar as entregas." data-en="Choose another option to view submissions.">Escolha outra opção para visualizar as entregas.</span>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ATIVIDADE RECENTE -->
+
+        <div class="panel atividade-recente-panel">
+
+            <div class="panel-header">
+
+                <h3>
+                    <span data-pt="ATIVIDADE RECENTE" data-en="RECENT ACTIVITY">ATIVIDADE RECENTE</span>
+                </h3>
+
+            </div>
+
+
+            {% if atividade_recente %}
+
+                <div class="atividade-recente">
+
+                    <div class="atividade-recente-icon">
+
+                        <img
+                            src="{% static 'imagens/minhas_atividades2.svg' %}"
+                            alt="Atividade"
+                        >
+
+                    </div>
+
+
+                    <div class="atividade-recente-content">
+
+                        <h4>
+                            {{ atividade_recente.titulo }}
+                        </h4>
+
+
+                        <div class="atividade-recente-detalhes">
+
+                            <span>
+                                <strong><span data-pt="Turma:" data-en="Class:">Turma:</span></strong>
+                                {{ atividade_recente.id_turma.nome }}
+                            </span>
+
+                            <span>
+                                <strong><span data-pt="Prazo:" data-en="Deadline:">Prazo:</span></strong>
+                                {{ atividade_recente.data_entrega|date:"d/m/Y H:i" }}
+                            </span>
+
+                            <span>
+                                <strong><span data-pt="Status:" data-en="Status:">Status:</span></strong>
+                                {% if atividade_recente.status == "ativa" %}<span data-pt="Ativa" data-en="Active">Ativa</span>{% else %}<span data-pt="Inativa" data-en="Inactive">Inativa</span>{% endif %}
+                            </span>
+
+                            <span>
+                                <strong><span data-pt="Entregas:" data-en="Submissions:">Entregas:</span></strong>
+                                {{ atividade_recente.total_envios|default:"0" }}
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            {% else %}
+
+                <div class="atividade-recente empty">
+
+                    <div class="atividade-recente-icon">
+
+                        <img
+                            src="{% static 'imagens/minhas_atividades2.svg' %}"
+                            alt="Atividade"
+                        >
+
+                    </div>
+
+
+                    <div class="atividade-recente-content">
+
+                        <h4>
+                            <span data-pt="Nenhuma atividade recente" data-en="No recent activity">Nenhuma atividade recente</span>
+                        </h4>
+
+                        <p>
+                            <span data-pt="Você ainda não criou nenhuma atividade." data-en="You have not created any activities yet.">Você ainda não criou nenhuma atividade.</span>
+                        </p>
+
+                    </div>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         ATIVIDADES CADASTRADAS
+         ===================================================== -->
+
+    <section class="panel professor-lista-atividades">
+
+        <div class="panel-header">
+
+            <h3>
+                <span data-pt="ATIVIDADES CADASTRADAS" data-en="REGISTERED ACTIVITIES">ATIVIDADES CADASTRADAS</span>
+            </h3>
+
+        </div>
+
+
+        <div class="professor-atividades-lista">
+
+            {% for atividade in atividades %}
+
+                <div class="professor-atividade-item">
+
+                    <div class="professor-atividade-conteudo">
+
+                        <div class="professor-atividade-principal">
+
+                            <strong>
+                                {{ atividade.titulo }}
+                            </strong>
+
+                            <span>
+                                {{ atividade.id_turma.nome }}
+                            </span>
+
+                        </div>
+
+
+                        <div class="professor-atividade-info">
+
+                            <span>
+                                <span data-pt="Prazo:" data-en="Deadline:">Prazo:</span>
+                                <strong>
+                                    {{ atividade.data_entrega|date:"d/m/Y H:i" }}
+                                </strong>
+                            </span>
+
+                            <span>
+                                <span data-pt="Status:" data-en="Status:">Status:</span>
+                                <strong>
+                                    {% if atividade.status == "ativa" %}<span data-pt="Ativa" data-en="Active">Ativa</span>{% else %}<span data-pt="Inativa" data-en="Inactive">Inativa</span>{% endif %}
+                                </strong>
+                            </span>
+
+                            <span>
+                                <span data-pt="Entregas:" data-en="Submissions:">Entregas:</span>
+                                <strong>
+                                    {{ atividade.total_envios|default:"0" }}
+                                </strong>
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="professor-atividade-acoes">
+
+                        <a
+                            href="{% url 'editar_atividade' atividade.id_atividade %}"
+                            class="btn-editar-atividade"
+                            title="Editar atividade"
+                            aria-label="Editar atividade {{ atividade.titulo }}"
+                        >
+                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25Zm17.71-10.04a1 1 0 0 0 0-1.41l-2.51-2.51a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 2-1.66Z"/>
+                            </svg>
+                            <span><span data-pt="Editar" data-en="Edit">Editar</span></span>
+                        </a>
+
+                    <form
+                        method="post"
+                        action="{% url 'excluir_atividade' atividade.id_atividade %}"
+                        class="professor-atividade-excluir-form"
+                        id="form-excluir-atividade-{{ atividade.id_atividade }}"
+                    >
+
+                        {% csrf_token %}
+
+                        <button
+                            type="button"
+                            class="btn-excluir-atividade abrir-modal-exclusao"
+                            data-form-id="form-excluir-atividade-{{ atividade.id_atividade }}"
+                            data-tipo-exclusao="atividade"
+                            data-nome="{{ atividade.titulo|escape }}"
+                            title="Excluir atividade"
+                            aria-label="Excluir atividade {{ atividade.titulo }}"
+                        >
+
+                            <svg
+                                viewBox="0 0 24 24"
+                                aria-hidden="true"
+                                focusable="false"
+                            >
+                                <path d="M9 3h6l1 2h4v2H4V5h4l1-2Zm-2 6h10l-1 11H8L7 9Zm3 2v7h2v-7h-2Zm4 0v7h2v-7h-2Z"/>
+                            </svg>
+
+                            <span>
+                                <span data-pt="Excluir" data-en="Delete">Excluir</span>
+                            </span>
+
+                        </button>
+
+                    </form>
+
+                    </div>
+
+                </div>
+
+
+            {% empty %}
+
+                <div class="correcoes-empty">
+
+                    <p>
+                        <span data-pt="Nenhuma atividade cadastrada." data-en="No activities registered.">Nenhuma atividade cadastrada.</span>
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</div>
+
+<script>
+(function () {
+    const root = document.querySelector('.atividades-page');
+    if (!root) return;
+
+    const filterButtons = Array.from(root.querySelectorAll('[data-envio-filter]'));
+    const rows = Array.from(root.querySelectorAll('.correcao-row[data-envio-status]'));
+    const emptyFiltered = root.querySelector('#correcoes-filtro-vazio');
+    const countAll = root.querySelector('#envios-count-todos');
+    const countReviewed = root.querySelector('#envios-count-corrigida');
+    const countPending = root.querySelector('#envios-count-pendente');
+
+    const reviewedCount = rows.filter(row => row.dataset.envioStatus === 'corrigida').length;
+    const pendingCount = rows.filter(row => row.dataset.envioStatus === 'pendente').length;
+    if (countAll) countAll.textContent = String(rows.length);
+    if (countReviewed) countReviewed.textContent = String(reviewedCount);
+    if (countPending) countPending.textContent = String(pendingCount);
+
+    function applyFilter(filter) {
+        let visibleCount = 0;
+        rows.forEach(row => {
+            const matches = filter === 'todos' || row.dataset.envioStatus === filter;
+            row.hidden = !matches;
+            if (matches) visibleCount += 1;
+        });
+
+        filterButtons.forEach(button => {
+            const active = button.dataset.envioFilter === filter;
+            button.classList.toggle('ativo', active);
+            button.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+
+        if (emptyFiltered) {
+            emptyFiltered.hidden = rows.length === 0 || visibleCount > 0;
+        }
+    }
+
+    filterButtons.forEach(button => {
+        button.addEventListener('click', () => applyFilter(button.dataset.envioFilter));
+    });
+
+    applyFilter('todos');
+})();
+</script>
+
+{% include "App/partials/modal_confirmacao_exclusao.html" %}
+
+{% endblock %}

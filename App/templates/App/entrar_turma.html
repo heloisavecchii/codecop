@@ -1,0 +1,299 @@
+{% extends "App/homealuno.html" %}
+{% load static %}
+
+{% block title %}
+    CODECOP - Minhas Turmas
+{% endblock %}
+
+{% block active_turmas %}
+    active
+{% endblock %}
+
+{% block main %}
+
+<div class="entrar-turma-page">
+
+    <!-- =========================================
+         CABEÇALHO — MESMO PADRÃO DO PROFESSOR
+    ========================================== -->
+
+    <div class="criar-atividade-header">
+
+        <h2
+            data-pt="MINHAS TURMAS"
+            data-en="MY CLASSES"
+        >
+            MINHAS TURMAS
+        </h2>
+
+        <p
+            data-pt="Digite o código que o professor passou para entrar em uma turma."
+            data-en="Enter the code provided by your teacher to join a class."
+        >
+            Digite o código que o professor passou para entrar em uma turma.
+        </p>
+
+    </div>
+
+
+    <!-- =========================================
+         MENSAGENS DO DJANGO
+    ========================================== -->
+
+    {% if messages %}
+
+        <div class="messages">
+
+            {% for message in messages %}
+
+                <p>
+                    {{ message }}
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- =========================================
+         CAMPO PARA ENTRAR NA TURMA
+         LOGO ABAIXO DO TÍTULO
+    ========================================== -->
+
+    <section class="entrar-turma-card">
+
+        <form
+            method="POST"
+            class="entrar-turma-form"
+        >
+
+            {% csrf_token %}
+
+            <div class="entrar-turma-campo">
+
+                <label
+                    for="{{ form.codigo_acesso.id_for_label }}"
+                    data-pt="CÓDIGO DA TURMA"
+                    data-en="CLASS CODE"
+                >
+                    CÓDIGO DA TURMA
+                </label>
+
+                {{ form.codigo_acesso }}
+
+                <script>
+                    document.addEventListener("DOMContentLoaded", function () {
+
+                        const campoCodigo =
+                            document.getElementById(
+                                "{{ form.codigo_acesso.id_for_label }}"
+                            );
+
+                        function traduzirPlaceholderCodigo() {
+
+                            if (!campoCodigo) {
+                                return;
+                            }
+
+                            const idioma =
+                                localStorage.getItem("codecop-idioma") || "pt";
+
+                            campoCodigo.placeholder =
+                                idioma === "en"
+                                    ? "ENTER THE CODE"
+                                    : "DIGITE O CÓDIGO";
+                        }
+
+                        traduzirPlaceholderCodigo();
+
+                        document.addEventListener(
+                            "codecop:idiomaAlterado",
+                            traduzirPlaceholderCodigo
+                        );
+
+                    });
+                </script>
+
+                {% if form.codigo_acesso.errors %}
+
+                    <div class="field-errors">
+
+                        {% for error in form.codigo_acesso.errors %}
+
+                            <span>
+                                {{ error }}
+                            </span>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+            <button
+                type="submit"
+                class="btn-entrar-turma"
+                data-pt="ENTRAR NA TURMA"
+                data-en="JOIN CLASS"
+            >
+                ENTRAR NA TURMA
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- =========================================
+         MINHAS TURMAS
+    ========================================== -->
+
+    <div class="turmas-lista-header">
+
+        <h3
+            data-pt="MINHAS TURMAS"
+            data-en="MY CLASSES"
+        >
+            MINHAS TURMAS
+        </h3>
+
+        <span>
+            {{ turmas|length }}
+            <span
+                data-pt="turma(s)"
+                data-en="class(es)"
+            >
+                turma(s)
+            </span>
+        </span>
+
+    </div>
+
+
+    {% if turmas %}
+
+        <div class="turmas-grid">
+
+            {% for turma in turmas %}
+
+                <article class="turma-card">
+
+                    <div class="turma-card-topo">
+
+                        <h4 class="turma-card-nome">
+                            {{ turma.nome }}
+                        </h4>
+
+                        <span class="turma-card-periodo">
+                            {{ turma.ano_semestre }}
+                        </span>
+
+                    </div>
+
+
+                    <p
+                        class="turma-card-descricao"
+                        data-pt="Turma em que você está matriculado."
+                        data-en="Class you are currently enrolled in."
+                    >
+                        Turma em que você está matriculado.
+                    </p>
+
+                    <!-- MESMO BLOCO VISUAL DO CÓDIGO DO PROFESSOR -->
+
+                    <div class="turma-card-codigo">
+
+                        <span class="turma-card-codigo-label">
+                            Professor
+                        </span>
+
+                        <strong class="turma-card-codigo-valor">
+
+                            {% if turma.id_usuario_prof %}
+
+                                {{ turma.id_usuario_prof.email }}
+.
+                            {% else %}
+
+                                Não definido
+
+                            {% endif %}
+
+                        </strong>
+
+                    </div>
+
+
+                    <!-- MESMO BLOCO DE MÉTRICAS DO PROFESSOR -->
+
+                    <div class="turma-card-numeros">
+
+                        <div class="turma-card-numero">
+
+                            <strong>
+                                {{ turma.qtd_atividades|default:"0" }}
+                            </strong>
+
+                            <span
+                                data-pt="atividade(s)"
+                                data-en="activity(ies)"
+                            >
+                                atividade(s)
+                            </span>
+                        </div>
+
+
+                        <div class="turma-card-numero">
+                            <strong
+                                data-pt="ATIVO"
+                                data-en="ACTIVE"
+                            >
+                                ATIVO
+                            </strong>
+
+                            <span
+                                data-pt="vínculo"
+                                data-en="enrollment"
+                            >
+                                vínculo
+                            </span>
+                        </div>
+
+                    </div>
+
+
+                    <a
+                        href="{% url 'atividades_aluno_turma' turma.id_turma %}"
+                        class="turma-card-link"
+                        data-pt="Ver atividades"
+                        data-en="View activities"
+                    >
+                        Ver atividades
+                    </a>
+
+                </article>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="turmas-vazio">
+
+            <p>
+                Você ainda não está em nenhuma turma.
+                Digite o código enviado pelo professor para participar de uma.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

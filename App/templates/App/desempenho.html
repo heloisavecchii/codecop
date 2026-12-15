@@ -1,0 +1,478 @@
+{% extends "App/homealuno.html" %}
+{% load static %}
+
+{% block title %}
+    CODECOP - Desempenho
+{% endblock %}
+
+{% block active_desempenho %}
+    active
+{% endblock %}
+
+{% block main %}
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const idioma =
+        localStorage.getItem("codecop-idioma") || "pt";
+
+    document.title =
+        idioma === "en"
+            ? "CODECOP - Performance"
+            : "CODECOP - Desempenho";
+
+
+    document.addEventListener(
+        "codecop:idiomaAlterado",
+        function (event) {
+
+            document.title =
+                event.detail.idioma === "en"
+                    ? "CODECOP - Performance"
+                    : "CODECOP - Desempenho";
+
+        }
+    );
+
+});
+</script>
+
+<div class="desempenho-page">
+
+    <!-- =========================================
+         CABEÇALHO
+    ========================================== -->
+
+    <div class="desempenho-header">
+
+        <h2
+            data-pt="MEU DESEMPENHO"
+            data-en="MY PERFORMANCE"
+        >
+            MEU DESEMPENHO
+        </h2>
+
+        <p
+            data-pt="Acompanhe sua evolução, consulte suas notas e veja os feedbacks recebidos nas atividades corrigidas."
+            data-en="Track your progress, check your grades and review the feedback received on corrected activities."
+        >
+            Acompanhe sua evolução, consulte suas notas e veja os feedbacks
+            recebidos nas atividades corrigidas.
+        </p>
+
+    </div>
+
+
+    <!-- =========================================
+         RESUMO
+    ========================================== -->
+
+    <section class="desempenho-resumo">
+
+        <div class="desempenho-card">
+
+            <div class="desempenho-card-icon">
+                <span>★</span>
+            </div>
+
+            <div class="desempenho-card-content">
+
+                <span
+                    class="desempenho-card-label"
+                    data-pt="MÉDIA GERAL"
+                    data-en="OVERALL AVERAGE"
+                >
+                    MÉDIA GERAL
+                </span>
+
+                <strong>
+                    {{ media_geral|default:"0" }}
+                </strong>
+
+                <span
+                    data-pt="média das atividades corrigidas"
+                    data-en="average of corrected activities"
+                >
+                    média das atividades corrigidas
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="desempenho-card">
+
+            <div class="desempenho-card-icon">
+
+                <img
+                    src="{% static 'imagens/atividade_concluida2.svg' %}"
+                    alt="Atividades corrigidas"
+                    data-alt-pt="Atividades corrigidas"
+                    data-alt-en="Corrected activities"
+                >
+
+            </div>
+
+            <div class="desempenho-card-content">
+
+                <span
+                    class="desempenho-card-label"
+                    data-pt="ATIVIDADES CORRIGIDAS"
+                    data-en="CORRECTED ACTIVITIES"
+                >
+                    ATIVIDADES CORRIGIDAS
+                </span>
+
+                <strong>
+                    {{ atividades_corrigidas|default:"0" }}
+                </strong>
+
+                <span
+                    data-pt="atividades analisadas"
+                    data-en="analyzed activities"
+                >
+                    atividades analisadas
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="desempenho-card">
+
+            <div class="desempenho-card-icon">
+                <span>%</span>
+            </div>
+
+            <div class="desempenho-card-content">
+
+                <span
+                    class="desempenho-card-label"
+                    data-pt="APROVEITAMENTO"
+                    data-en="PERFORMANCE"
+                >
+                    APROVEITAMENTO
+                </span>
+
+                <strong>
+                    {{ aproveitamento|default:"0" }}%
+                </strong>
+
+                <span
+                    data-pt="em relação às notas máximas"
+                    data-en="compared with maximum grades"
+                >
+                    em relação às notas máximas
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         RESULTADOS
+    ========================================== -->
+
+    <section class="desempenho-lista">
+
+        <div class="desempenho-lista-header">
+
+            <h3
+                data-pt="NOTAS E FEEDBACKS"
+                data-en="GRADES AND FEEDBACK"
+            >
+                NOTAS E FEEDBACKS
+            </h3>
+
+        </div>
+
+
+        {% for item in resultados %}
+
+            <article class="desempenho-atividade">
+
+                <!-- CABEÇALHO DA ATIVIDADE -->
+
+                <div class="desempenho-atividade-header">
+
+                    <div class="desempenho-atividade-identificacao">
+
+                        <div class="desempenho-atividade-icon">
+
+                            <img
+                                src="{% static 'imagens/minhas_atividades2.svg' %}"
+                                alt="Atividade"
+                                data-alt-pt="Atividade"
+                                data-alt-en="Activity"
+                            >
+
+                        </div>
+
+                        <div>
+
+                            <h4>
+                                {{ item.atividade.titulo }}
+                            </h4>
+
+                            <span>
+                                {{ item.atividade.id_turma.nome }}
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="nota-box">
+
+                        <span
+                            data-pt="NOTA"
+                            data-en="GRADE"
+                        >
+                            NOTA
+                        </span>
+
+                        <strong>
+                            {{ item.nota|floatformat:2 }}
+                        </strong>
+
+                        <small>
+                            / {{ item.nota_maxima|floatformat:2 }}
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FEEDBACK AUTOMÁTICO -->
+
+                {% if item.feedback_sistema %}
+
+                    <div class="feedback-sistema-box">
+
+                        <h5
+                            data-pt="Feedback automático da correção"
+                            data-en="Automatic correction feedback"
+                        >
+                            Feedback automático da correção
+                        </h5>
+
+                        <p>
+                            {{ item.feedback_sistema|linebreaksbr }}
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+
+                <!-- ERROS -->
+
+                {% if item.detalhes.erros %}
+
+                    <div class="erros-box">
+
+                        <h5
+                            data-pt="Pontos a corrigir"
+                            data-en="Points to improve"
+                        >
+                            Pontos a corrigir
+                        </h5>
+
+                        <ul>
+
+                            {% for erro in item.detalhes.erros %}
+
+                                <li>
+
+                                    {% if erro.linha %}
+
+                                        <strong>
+                                            <span
+                                                data-pt="Linha"
+                                                data-en="Line"
+                                            >
+                                                Linha
+                                            </span>
+                                            {{ erro.linha }}:
+                                        </strong>
+
+                                    {% endif %}
+
+                                    {{ erro.problema }} — {{ erro.correcao }}
+
+                                </li>
+
+                            {% endfor %}
+
+                        </ul>
+
+                    </div>
+
+                {% endif %}
+
+
+                <!-- RECOMENDAÇÕES -->
+
+                {% if item.detalhes.recomendacoes %}
+
+                    <div class="recomendacoes-box">
+
+                        <h5
+                            data-pt="Como melhorar em uma próxima atividade"
+                            data-en="How to improve in a future activity"
+                        >
+                            Como melhorar em uma próxima atividade
+                        </h5>
+
+                        <ul>
+
+                            {% for recomendacao in item.detalhes.recomendacoes %}
+
+                                <li>
+                                    {{ recomendacao }}
+                                </li>
+
+                            {% endfor %}
+
+                        </ul>
+
+                    </div>
+
+                {% elif item.recomendacoes %}
+
+                    <div class="recomendacoes-box">
+
+                        <h5
+                            data-pt="Como melhorar em uma próxima atividade"
+                            data-en="How to improve in a future activity"
+                        >
+                            Como melhorar em uma próxima atividade
+                        </h5>
+
+                        <p>
+                            {{ item.recomendacoes|linebreaksbr }}
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+
+                <!-- FEEDBACK DO PROFESSOR -->
+
+                {% if item.feedback_professor %}
+
+                    <div class="feedback-professor-box">
+
+                        <h5
+                            data-pt="Feedback do professor"
+                            data-en="Teacher feedback"
+                        >
+                            Feedback do professor
+                        </h5>
+
+                        <p>
+                            {{ item.feedback_professor|linebreaksbr }}
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+
+                <!-- INDICADORES -->
+
+                {% if item.resultado %}
+
+                    <div class="resultado-indicadores">
+
+                        <span class="resultado-indicador">
+
+                            <span
+                                data-pt="Similaridade com gabarito:"
+                                data-en="Similarity with answer key:"
+                            >
+                                Similaridade com gabarito:
+                            </span>
+                            {{ item.resultado.similaridade_gabarito|floatformat:1 }}%
+
+                        </span>
+
+                    </div>
+
+                {% endif %}
+
+
+                <!-- RODAPÉ -->
+
+                <div class="desempenho-atividade-footer">
+
+                    <span>
+                        <span
+                            data-pt="Corrigida em"
+                            data-en="Corrected on"
+                        >
+                            Corrigida em
+                        </span>
+                        {{ item.data_resultado|date:"d/m/Y H:i" }}
+                    </span>
+
+                    <span
+                        class="atividade-status corrigida"
+                        data-pt="Corrigida"
+                        data-en="Corrected"
+                    >
+                        Corrigida
+                    </span>
+
+                </div>
+
+            </article>
+
+        {% empty %}
+
+            <div class="desempenho-vazio">
+
+                <div class="desempenho-vazio-icon">
+
+                    <img
+                        src="{% static 'imagens/minhas_atividades2.svg' %}"
+                        alt="Nenhuma atividade corrigida"
+                        data-alt-pt="Nenhuma atividade corrigida"
+                        data-alt-en="No corrected activities"
+                    >
+
+                </div>
+
+                <h4
+                    data-pt="Nenhuma atividade corrigida"
+                    data-en="No corrected activities"
+                >
+                    Nenhuma atividade corrigida
+                </h4>
+
+                <p
+                    data-pt="Quando suas atividades forem analisadas, suas notas e feedbacks aparecerão aqui."
+                    data-en="Once your activities are analyzed, your grades and feedback will appear here."
+                >
+                    Quando suas atividades forem analisadas,
+                    suas notas e feedbacks aparecerão aqui.
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+    </section>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,779 @@
+{% extends "App/homeprofessor.html" %}
+{% load static %}
+
+{% block title %}
+    CODECOP - Turmas
+{% endblock %}
+
+{% block active_turmas %}
+    active
+{% endblock %}
+
+{% block extra_css %}
+<style>
+/* =========================================================
+   TURMAS DO PROFESSOR — RESTAURAÇÃO DO VISUAL PROFISSIONAL
+========================================================= */
+
+.turmas-professor-page {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 0 48px;
+}
+
+/* ---------- CABEÇALHO ---------- */
+
+.turmas-professor-header {
+    position: relative;
+    min-height: 132px;
+    margin: 0 0 18px;
+    padding: 22px 220px 16px 0;
+}
+
+.turmas-professor-kicker {
+    display: block;
+    margin-bottom: 8px;
+    color: #7b00ad;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.turmas-professor-header h2 {
+    margin: 0 0 8px !important;
+    color: #17171b !important;
+    font-size: clamp(2rem, 3.6vw, 2.8rem) !important;
+    font-weight: 800 !important;
+    line-height: 1 !important;
+    letter-spacing: -.045em !important;
+}
+
+.turmas-professor-header p {
+    max-width: 710px;
+    margin: 0 !important;
+    color: #77717c !important;
+    font-size: 10.5px !important;
+    line-height: 1.7 !important;
+}
+
+.turmas-professor-toggle {
+    position: absolute;
+    right: 0;
+    top: 24px;
+    min-width: 146px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #5b0878 0%, #8c00d9 65%, #a20be3 100%);
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .02em;
+    cursor: pointer;
+    box-shadow: 0 10px 22px rgba(108, 0, 151, .20);
+    transition: transform .22s ease, box-shadow .22s ease;
+}
+
+.turmas-professor-toggle:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px rgba(108, 0, 151, .26);
+}
+
+.turmas-professor-toggle-icon {
+    font-size: 16px;
+    line-height: 1;
+    transition: transform .24s ease;
+}
+
+.turmas-professor-toggle[aria-expanded="true"] .turmas-professor-toggle-icon {
+    transform: rotate(45deg);
+}
+
+/* ---------- FORMULÁRIO RECOLHÍVEL ---------- */
+
+.turma-form-panel {
+    display: none;
+    margin: -2px 0 28px;
+    padding: 22px 24px;
+    border: 1px solid #e4d8e8;
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 10px 26px rgba(42, 13, 55, .06);
+}
+
+.turma-form-panel.aberto {
+    display: block;
+    animation: abrirFormularioTurma .22s ease;
+}
+
+@keyframes abrirFormularioTurma {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.turma-form-panel .atividade-form-row {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 16px !important;
+}
+
+.turma-form-panel .atividade-form-actions {
+    margin-top: 18px !important;
+}
+
+.turma-form-cancelar {
+    min-height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 16px;
+    border: 1px solid #ddd5e0;
+    border-radius: 8px;
+    background: #fff;
+    color: #6f6873;
+    font-family: 'Poppins', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* ---------- SEÇÃO MINHAS TURMAS ---------- */
+
+.turmas-professor-lista-header {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin: 24px 0 14px;
+    padding-top: 16px;
+}
+
+.turmas-professor-lista-header::before {
+    content: "SUAS CLASSES";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #7b00ad;
+    font-size: 7px;
+    font-weight: 800;
+    letter-spacing: .11em;
+    text-transform: uppercase;
+}
+
+html[lang="en"] .turmas-professor-lista-header::before {
+    content: "YOUR CLASSES";
+}
+
+.turmas-professor-lista-header h3 {
+    margin: 0 !important;
+    color: #34343a !important;
+    font-size: 17px !important;
+    font-weight: 800 !important;
+    letter-spacing: -.01em !important;
+}
+
+.turmas-professor-contador {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 7px 11px;
+    border: 1px solid #e2d7e7;
+    border-radius: 999px;
+    background: #fff;
+    color: #756d79 !important;
+    font-size: 9px !important;
+    font-weight: 700;
+}
+
+/* ---------- GRID ---------- */
+
+.turmas-professor-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    width: 100%;
+}
+
+/* ---------- CARD ---------- */
+
+.turmas-professor-page .turma-card {
+    position: relative;
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 280px;
+    padding: 20px !important;
+    overflow: hidden;
+    border: 1px solid #e3d9e7 !important;
+    border-radius: 15px !important;
+    background: #fff !important;
+    box-shadow: 0 8px 20px rgba(38, 13, 48, .055) !important;
+    transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease !important;
+}
+
+.turmas-professor-page .turma-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #3d0052 0%, #8c00d9 70%, #b10af1 100%);
+}
+
+.turmas-professor-page .turma-card:hover {
+    transform: translateY(-4px) !important;
+    border-color: #d8c2e2 !important;
+    box-shadow: 0 14px 30px rgba(38, 13, 48, .09) !important;
+}
+
+.turmas-professor-page .turma-card-topo {
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    margin: 0 !important;
+}
+
+.turmas-professor-page .turma-card-nome {
+    margin: 0 !important;
+    color: #24242a !important;
+    font-size: 17px !important;
+    font-weight: 800 !important;
+    line-height: 1.3 !important;
+}
+
+.turmas-professor-page .turma-card-periodo {
+    flex-shrink: 0;
+    padding: 5px 9px !important;
+    border-radius: 999px !important;
+    background: #f4e7fa !important;
+    color: #8c00d9 !important;
+    font-size: 8px !important;
+    font-weight: 800 !important;
+    white-space: nowrap !important;
+}
+
+.turmas-professor-page .turma-card-descricao {
+    min-height: 34px;
+    margin: 10px 0 0 !important;
+    color: #817983 !important;
+    font-size: 9.5px !important;
+    line-height: 1.65 !important;
+}
+
+.turmas-professor-page .turma-card-codigo {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    margin-top: 16px !important;
+    padding: 13px 14px !important;
+    border: 1px solid #eadfed !important;
+    border-radius: 10px !important;
+    background: linear-gradient(135deg, #fbf8fc 0%, #f2e5f7 100%) !important;
+}
+
+.turmas-professor-page .turma-card-codigo-label {
+    color: #8b838e !important;
+    font-size: 8.5px !important;
+    font-weight: 500 !important;
+}
+
+.turmas-professor-page .turma-card-codigo-valor {
+    color: #8c00d9 !important;
+    font-size: 15px !important;
+    font-weight: 800 !important;
+    letter-spacing: .14em !important;
+}
+
+.turmas-professor-page .turma-card-numeros {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 10px !important;
+    margin-top: 14px !important;
+}
+
+.turmas-professor-page .turma-card-numero {
+    padding: 10px 11px;
+    border: 1px solid #e8ddea;
+    border-radius: 9px;
+    background: #fff;
+}
+
+.turmas-professor-page .turma-card-numero strong {
+    display: block !important;
+    margin-bottom: 3px;
+    color: #29252d !important;
+    font-size: 16px !important;
+    font-weight: 800 !important;
+    line-height: 1 !important;
+}
+
+.turmas-professor-page .turma-card-numero span {
+    color: #948c97 !important;
+    font-size: 8px !important;
+}
+
+/* ---------- AÇÕES ---------- */
+
+.turmas-professor-page .turma-card-acoes {
+    display: grid !important;
+    grid-template-columns: 1.15fr 1fr 1fr !important;
+    gap: 8px !important;
+    width: 100%;
+    margin-top: auto !important;
+    padding-top: 16px !important;
+}
+
+.turmas-professor-page .turma-card-acoes > * {
+    min-width: 0;
+}
+
+.turmas-professor-page .turma-card-link,
+.turmas-professor-page .turma-btn-editar,
+.turmas-professor-page .turma-btn-excluir {
+    width: 100% !important;
+    min-height: 38px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    padding: 0 10px !important;
+    border-radius: 8px !important;
+    font-size: 8.5px !important;
+    font-weight: 800 !important;
+    text-decoration: none !important;
+}
+
+.turmas-professor-page .turma-card-link {
+    border: 1px solid #8c00d9 !important;
+    background: linear-gradient(135deg, #5c0879, #8c00d9) !important;
+    color: #fff !important;
+}
+
+.turmas-professor-page .turma-btn-editar {
+    border: 1px solid #d7b7e7 !important;
+    background: #fff !important;
+    color: #8c00d9 !important;
+}
+
+.turmas-professor-page .turma-form-excluir {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+}
+
+.turmas-professor-page .turma-btn-excluir {
+    border: 1px solid #e7bfc5 !important;
+    background: #fff8f9 !important;
+    color: #c23b4a !important;
+    cursor: pointer;
+}
+
+/* ---------- ESTADO VAZIO ---------- */
+
+.turmas-professor-vazio {
+    padding: 28px 22px;
+    border: 1px dashed #d9cddd;
+    border-radius: 14px;
+    background: #fbfafc;
+    color: #827a85;
+    font-size: 10px;
+    text-align: center;
+}
+
+/* ---------- DARK MODE ---------- */
+
+html[data-theme="escuro"] .turmas-professor-header h2,
+body.dark-mode .turmas-professor-header h2,
+html[data-theme="escuro"] .turmas-professor-lista-header h3,
+body.dark-mode .turmas-professor-lista-header h3 {
+    color: #f4f1f5 !important;
+}
+
+html[data-theme="escuro"] .turmas-professor-header p,
+body.dark-mode .turmas-professor-header p {
+    color: #b7afb9 !important;
+}
+
+html[data-theme="escuro"] .turma-form-panel,
+body.dark-mode .turma-form-panel,
+html[data-theme="escuro"] .turmas-professor-page .turma-card,
+body.dark-mode .turmas-professor-page .turma-card,
+html[data-theme="escuro"] .turmas-professor-contador,
+body.dark-mode .turmas-professor-contador {
+    background: #1b1b22 !important;
+    border-color: #34343e !important;
+}
+
+html[data-theme="escuro"] .turmas-professor-page .turma-card-nome,
+body.dark-mode .turmas-professor-page .turma-card-nome,
+html[data-theme="escuro"] .turmas-professor-page .turma-card-numero strong,
+body.dark-mode .turmas-professor-page .turma-card-numero strong {
+    color: #f4f1f5 !important;
+}
+
+html[data-theme="escuro"] .turmas-professor-page .turma-card-descricao,
+body.dark-mode .turmas-professor-page .turma-card-descricao,
+html[data-theme="escuro"] .turmas-professor-contador,
+body.dark-mode .turmas-professor-contador {
+    color: #a99fab !important;
+}
+
+html[data-theme="escuro"] .turmas-professor-page .turma-card-codigo,
+body.dark-mode .turmas-professor-page .turma-card-codigo,
+html[data-theme="escuro"] .turmas-professor-page .turma-card-numero,
+body.dark-mode .turmas-professor-page .turma-card-numero {
+    background: #202028 !important;
+    border-color: #373741 !important;
+}
+
+html[data-theme="escuro"] .turmas-professor-page .turma-btn-editar,
+body.dark-mode .turmas-professor-page .turma-btn-editar,
+html[data-theme="escuro"] .turmas-professor-page .turma-btn-excluir,
+body.dark-mode .turmas-professor-page .turma-btn-excluir,
+html[data-theme="escuro"] .turma-form-cancelar,
+body.dark-mode .turma-form-cancelar {
+    background: #202028 !important;
+}
+
+/* ---------- RESPONSIVO ---------- */
+
+@media (max-width: 900px) {
+    .turmas-professor-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 720px) {
+    .turmas-professor-header {
+        padding-right: 0;
+        padding-bottom: 76px;
+    }
+
+    .turmas-professor-toggle {
+        left: 0;
+        right: auto;
+        top: auto;
+        bottom: 12px;
+    }
+
+    .turma-form-panel .atividade-form-row {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+@media (max-width: 560px) {
+    .turmas-professor-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .turmas-professor-page .turma-card-acoes {
+        grid-template-columns: 1fr !important;
+    }
+}
+</style>
+{% endblock %}
+
+{% block main %}
+<div class="turmas-professor-page">
+
+    <!-- =========================================
+         CABEÇALHO
+    ========================================== -->
+    <header class="turmas-professor-header">
+        <span
+            class="turmas-professor-kicker"
+            data-pt="GESTÃO ACADÊMICA"
+            data-en="ACADEMIC MANAGEMENT"
+        >GESTÃO ACADÊMICA</span>
+
+        <h2 data-pt="TURMAS" data-en="CLASSES">TURMAS</h2>
+
+        <p
+            data-pt="Gerencie suas turmas, acompanhe alunos e atividades e compartilhe códigos de acesso em um só lugar."
+            data-en="Manage your classes, track students and activities, and share access codes in one place."
+        >
+            Gerencie suas turmas, acompanhe alunos e atividades e compartilhe códigos de acesso em um só lugar.
+        </p>
+
+        <button
+            type="button"
+            class="turmas-professor-toggle"
+            id="toggleFormularioTurma"
+            aria-controls="formularioCriarTurma"
+            aria-expanded="{% if form.errors %}true{% else %}false{% endif %}"
+        >
+            <span class="turmas-professor-toggle-icon">+</span>
+            <span data-pt="CRIAR TURMA" data-en="CREATE CLASS">CRIAR TURMA</span>
+        </button>
+    </header>
+
+    <!-- =========================================
+         MENSAGENS
+    ========================================== -->
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <!-- =========================================
+         FORMULÁRIO — FECHADO POR PADRÃO
+    ========================================== -->
+    <section
+        class="turma-form-panel{% if form.errors %} aberto{% endif %}"
+        id="formularioCriarTurma"
+    >
+        <form method="POST">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="form-errors">
+                    {% for error in form.non_field_errors %}
+                        <p>{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <div class="atividade-form-row">
+                <div class="atividade-form-group">
+                    <label
+                        for="{{ form.nome.id_for_label }}"
+                        data-pt="NOME DA TURMA"
+                        data-en="CLASS NAME"
+                    >NOME DA TURMA</label>
+
+                    {{ form.nome }}
+
+                    {% if form.nome.errors %}
+                        <div class="field-errors">
+                            {% for error in form.nome.errors %}
+                                <span>{{ error }}</span>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div class="atividade-form-group">
+                    <label
+                        for="{{ form.ano_semestre.id_for_label }}"
+                        data-pt="ANO / SEMESTRE"
+                        data-en="YEAR / SEMESTER"
+                    >ANO / SEMESTRE</label>
+
+                    {{ form.ano_semestre }}
+
+                    {% if form.ano_semestre.errors %}
+                        <div class="field-errors">
+                            {% for error in form.ano_semestre.errors %}
+                                <span>{{ error }}</span>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="atividade-form-group">
+                <label
+                    for="{{ form.descricao.id_for_label }}"
+                    data-pt="DESCRIÇÃO"
+                    data-en="DESCRIPTION"
+                >DESCRIÇÃO</label>
+
+                {{ form.descricao }}
+
+                {% if form.descricao.errors %}
+                    <div class="field-errors">
+                        {% for error in form.descricao.errors %}
+                            <span>{{ error }}</span>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="atividade-form-actions">
+                <button
+                    type="button"
+                    class="turma-form-cancelar"
+                    id="fecharFormularioTurma"
+                    data-pt="CANCELAR"
+                    data-en="CANCEL"
+                >CANCELAR</button>
+
+                <button
+                    type="submit"
+                    class="btn-criar"
+                    data-pt="CRIAR TURMA"
+                    data-en="CREATE CLASS"
+                >CRIAR TURMA</button>
+            </div>
+        </form>
+    </section>
+
+    <!-- =========================================
+         LISTA DE TURMAS
+    ========================================== -->
+    <div class="turmas-professor-lista-header">
+        <h3 data-pt="MINHAS TURMAS" data-en="MY CLASSES">MINHAS TURMAS</h3>
+
+        <span class="turmas-professor-contador">
+            {{ turmas|length }}
+            <span data-pt="turma(s)" data-en="class(es)">turma(s)</span>
+        </span>
+    </div>
+
+    {% if turmas %}
+        <div class="turmas-professor-grid">
+            {% for turma in turmas %}
+                <article class="turma-card">
+                    <div class="turma-card-topo">
+                        <h4 class="turma-card-nome">{{ turma.nome }}</h4>
+                        <span class="turma-card-periodo">{{ turma.ano_semestre }}</span>
+                    </div>
+
+                    {% if turma.descricao %}
+                        <p class="turma-card-descricao">{{ turma.descricao }}</p>
+                    {% else %}
+                        <p
+                            class="turma-card-descricao"
+                            data-pt="Turma sem descrição cadastrada."
+                            data-en="No class description provided."
+                        >Turma sem descrição cadastrada.</p>
+                    {% endif %}
+
+                    <div class="turma-card-codigo">
+                        <span
+                            class="turma-card-codigo-label"
+                            data-pt="Código de acesso"
+                            data-en="Access code"
+                        >Código de acesso</span>
+
+                        <strong class="turma-card-codigo-valor">
+                            {{ turma.codigo_acesso|default:"—" }}
+                        </strong>
+                    </div>
+
+                    <div class="turma-card-numeros">
+                        <div class="turma-card-numero">
+                            <strong>{{ turma.qtd_alunos }}</strong>
+                            <span data-pt="aluno(s)" data-en="student(s)">aluno(s)</span>
+                        </div>
+
+                        <div class="turma-card-numero">
+                            <strong>{{ turma.qtd_atividades }}</strong>
+                            <span data-pt="atividade(s)" data-en="activity(ies)">atividade(s)</span>
+                        </div>
+                    </div>
+
+                    <div class="turma-card-acoes">
+                        <a
+                            href="{% url 'turma_detalhe' turma.id_turma %}"
+                            class="turma-card-link"
+                            data-pt="Ver alunos"
+                            data-en="View students"
+                        >Ver alunos</a>
+
+                        <a
+                            href="{% url 'editar_turma' turma.id_turma %}"
+                            class="turma-btn-editar"
+                            data-pt="Editar"
+                            data-en="Edit"
+                        >Editar</a>
+
+                        <form
+                            method="POST"
+                            action="{% url 'excluir_turma' turma.id_turma %}"
+                            class="turma-form-excluir"
+                            id="form-excluir-turma-{{ turma.id_turma }}"
+                        >
+                            {% csrf_token %}
+                            <button
+                                type="button"
+                                class="turma-btn-excluir abrir-modal-exclusao"
+                                data-form-id="form-excluir-turma-{{ turma.id_turma }}"
+                                data-tipo-exclusao="turma"
+                                data-nome="{{ turma.nome|escape }}"
+                                data-pt="Excluir"
+                                data-en="Delete"
+                            >Excluir</button>
+                        </form>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="turmas-professor-vazio">
+            <p
+                data-pt="Você ainda não tem turmas. Use o botão Criar Turma para cadastrar a primeira."
+                data-en="You don't have any classes yet. Use the Create Class button to add your first one."
+            >
+                Você ainda não tem turmas. Use o botão Criar Turma para cadastrar a primeira.
+            </p>
+        </div>
+    {% endif %}
+</div>
+
+{% include "App/partials/modal_confirmacao_exclusao.html" %}
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    /* =====================================================
+       ABRIR / FECHAR FORMULÁRIO DE CRIAÇÃO
+    ====================================================== */
+    const botaoToggle = document.getElementById("toggleFormularioTurma");
+    const painelFormulario = document.getElementById("formularioCriarTurma");
+    const botaoCancelarFormulario = document.getElementById("fecharFormularioTurma");
+
+    function definirFormularioAberto(aberto) {
+        if (!painelFormulario || !botaoToggle) return;
+
+        painelFormulario.classList.toggle("aberto", aberto);
+        botaoToggle.setAttribute("aria-expanded", aberto ? "true" : "false");
+
+        if (aberto) {
+            const primeiroCampo = painelFormulario.querySelector("input, textarea, select");
+            if (primeiroCampo) {
+                window.setTimeout(function () {
+                    primeiroCampo.focus();
+                }, 120);
+            }
+        }
+    }
+
+    if (botaoToggle && painelFormulario) {
+        botaoToggle.addEventListener("click", function () {
+            definirFormularioAberto(!painelFormulario.classList.contains("aberto"));
+        });
+    }
+
+    if (botaoCancelarFormulario) {
+        botaoCancelarFormulario.addEventListener("click", function () {
+            definirFormularioAberto(false);
+        });
+    }
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && painelFormulario && painelFormulario.classList.contains("aberto")) {
+            definirFormularioAberto(false);
+        }
+    });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,1803 @@
+/* =========================================================
+   CODECOP — CONFIGURAÇÕES
+   ALUNO + PROFESSOR
+   VERSÃO FINAL CENTRALIZADA E PROPORCIONAL
+========================================================= */
+
+
+/* =========================================================
+   RESET LOCAL DA PÁGINA
+========================================================= */
+
+.config-page,
+.config-page *,
+.config-page *::before,
+.config-page *::after {
+    box-sizing: border-box;
+}
+
+
+.config-page {
+    width: 100% !important;
+    max-width: none !important;
+
+    display: flex !important;
+    justify-content: center !important;
+
+    margin: 0 !important;
+    padding: 0 30px 60px !important;
+
+    font-family: "Poppins", sans-serif;
+
+    background: transparent !important;
+}
+
+
+/* =========================================================
+   CONTAINER PRINCIPAL
+========================================================= */
+
+.config-page .config-container {
+    width: 100% !important;
+
+    max-width: 1180px !important;
+
+    margin: 0 auto !important;
+    padding: 0 !important;
+
+    display: block !important;
+
+    background: transparent !important;
+
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+
+/* =========================================================
+   CABEÇALHO
+========================================================= */
+
+.config-header {
+    position: relative;
+
+    width: 100% !important;
+
+    min-height: 145px;
+
+    margin: 0 0 32px !important;
+
+    padding:
+        26px
+        110px
+        25px
+        0 !important;
+
+    border-bottom:
+        1px solid #e5dce8;
+}
+
+
+/* TEXTO PEQUENO */
+
+.config-header::before {
+    content: "PREFERÊNCIAS E CONTA";
+
+    display: block;
+
+    margin-bottom: 9px;
+
+    color: #7600a7;
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: .12em;
+
+    text-transform: uppercase;
+}
+
+
+/* ÍCONE */
+
+.config-header::after {
+    content: "⚙";
+
+    position: absolute;
+
+    right: 0;
+    top: 18px;
+
+    width: 64px;
+    height: 64px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 16px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #43065a,
+            #72009f,
+            #9400d4
+        );
+
+    color: #ffffff;
+
+    font-size: 24px;
+
+    box-shadow:
+        0 13px 27px
+        rgba(91, 0, 130, .18);
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease;
+}
+
+
+.config-header:hover::after {
+    transform:
+        translateY(-4px)
+        rotate(7deg);
+
+    box-shadow:
+        0 18px 34px
+        rgba(91, 0, 130, .25);
+}
+
+
+/* TÍTULO */
+
+.config-header h1 {
+    margin:
+        0
+        0
+        9px !important;
+
+    color: #18171c;
+
+    font-size:
+        clamp(
+            2.5rem,
+            4vw,
+            3.25rem
+        );
+
+    font-weight: 800;
+
+    line-height: 1;
+
+    letter-spacing: -.045em;
+}
+
+
+/* SUBTÍTULO */
+
+.config-header p {
+    max-width: 720px;
+
+    margin: 0 !important;
+
+    color: #77717c;
+
+    font-size: 13px;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   SEÇÕES
+========================================================= */
+
+.config-page .config-section {
+    display: block !important;
+
+    width: 100% !important;
+    max-width: none !important;
+
+    margin:
+        0
+        0
+        34px !important;
+
+    padding: 0 !important;
+
+    background: transparent !important;
+
+    border: 0 !important;
+    border-radius: 0 !important;
+
+    box-shadow: none !important;
+}
+
+
+/* TÍTULO DA SEÇÃO */
+
+.config-page .config-section-title {
+    display: block;
+
+    width: 100%;
+
+    margin:
+        0
+        0
+        14px !important;
+
+    color: #7300a2;
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: .11em;
+
+    text-transform: uppercase;
+}
+
+
+/* =========================================================
+   PREFERÊNCIAS
+   APARÊNCIA + IDIOMA
+========================================================= */
+
+.config-page
+.config-section:first-of-type {
+    display: grid !important;
+
+    grid-template-columns:
+        repeat(
+            2,
+            minmax(0, 1fr)
+        ) !important;
+
+    column-gap: 22px !important;
+    row-gap: 14px !important;
+
+    width: 100% !important;
+
+    align-items: stretch !important;
+}
+
+
+.config-page
+.config-section:first-of-type
+.config-section-title {
+    grid-column:
+        1 / -1 !important;
+
+    margin-bottom: 0 !important;
+}
+
+
+.config-page
+.config-section:first-of-type
+.config-card {
+    width: 100% !important;
+    height: auto !important;
+
+    min-height: 225px !important;
+
+    margin: 0 !important;
+}
+
+
+.config-page
+.config-section:first-of-type
+.config-card-spacing {
+    margin-top: 0 !important;
+}
+
+
+/* =========================================================
+   CARDS GERAIS
+========================================================= */
+
+.config-page .config-card {
+    position: relative;
+
+    width: 100% !important;
+    max-width: none !important;
+
+    min-height: 0;
+
+    display: block !important;
+
+    margin: 0 !important;
+
+    padding:
+        25px
+        28px !important;
+
+    overflow: hidden;
+
+    background:
+        #ffffff !important;
+
+    border:
+        1px solid
+        #e2d8e6 !important;
+
+    border-radius:
+        16px !important;
+
+    box-shadow:
+        0 7px 18px
+        rgba(39, 14, 49, .05) !important;
+
+    transition:
+        transform .26s ease,
+        box-shadow .26s ease,
+        border-color .26s ease;
+}
+
+
+/* FAIXA ROXA */
+
+.config-page .config-card::before {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: 100%;
+    height: 4px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #350947,
+            #70009e,
+            #9b00dd
+        );
+}
+
+
+/* DETALHE DECORATIVO */
+
+.config-page .config-card::after {
+    content: "";
+
+    position: absolute;
+
+    width: 160px;
+    height: 160px;
+
+    right: -80px;
+    top: -85px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(145, 0, 215, .07),
+            transparent 70%
+        );
+
+    pointer-events: none;
+}
+
+
+/* HOVER */
+
+.config-page .config-card:hover {
+    transform:
+        translateY(-4px);
+
+    border-color:
+        #cbb3d5 !important;
+
+    box-shadow:
+        0 15px 30px
+        rgba(39, 14, 49, .09) !important;
+}
+
+
+/* =========================================================
+   CABEÇALHO DOS CARDS
+========================================================= */
+
+.config-page .config-card-heading {
+    position: relative;
+
+    z-index: 2;
+
+    width: 100% !important;
+
+    margin:
+        0
+        0
+        17px !important;
+
+    padding: 0 !important;
+
+    background:
+        transparent !important;
+
+    border: 0 !important;
+
+    box-shadow:
+        none !important;
+}
+
+
+.config-page
+.config-card-heading h2 {
+    margin:
+        0
+        0
+        6px !important;
+
+    color: #342739;
+
+    font-size: 18px;
+
+    font-weight: 800;
+
+    line-height: 1.3;
+
+    letter-spacing: -.02em;
+}
+
+
+.config-page
+.config-card-heading p {
+    max-width: 620px;
+
+    margin: 0 !important;
+
+    color: #817985;
+
+    font-size: 12px;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   OPÇÕES INTERNAS
+========================================================= */
+
+.config-page .config-option {
+    position: relative;
+
+    z-index: 2;
+
+    display: flex !important;
+
+    width: 100% !important;
+
+    align-items: center !important;
+    justify-content: space-between !important;
+
+    gap: 30px !important;
+
+    margin: 0 !important;
+
+    padding:
+        17px
+        0
+        0 !important;
+
+    border-top:
+        1px solid
+        #efebf0 !important;
+
+    background:
+        transparent !important;
+
+    box-shadow:
+        none !important;
+}
+
+
+.config-page
+.config-option-text {
+    display: flex !important;
+
+    flex: 1;
+
+    flex-direction: column;
+
+    min-width: 0;
+
+    gap: 4px;
+
+    margin: 0 !important;
+
+    padding: 0 !important;
+
+    background:
+        transparent !important;
+
+    border: 0 !important;
+
+    box-shadow:
+        none !important;
+}
+
+
+.config-page
+.config-option-text strong {
+    color: #403744;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    line-height: 1.4;
+}
+
+
+.config-page
+.config-option-text span {
+    max-width: 420px;
+
+    color: #8a828e;
+
+    font-size: 11px;
+
+    line-height: 1.55;
+}
+
+
+/* =========================================================
+   BOTÕES CLARO / ESCURO
+========================================================= */
+
+.config-page
+.config-theme-buttons {
+    flex-shrink: 0;
+
+    display: flex !important;
+
+    align-items: center;
+
+    gap: 5px;
+
+    min-width: 225px;
+
+    padding: 5px;
+
+    background: #f1edf3;
+
+    border:
+        1px solid
+        #e4d9e8;
+
+    border-radius: 10px;
+}
+
+
+.config-page
+.config-theme-button {
+    flex: 1;
+
+    min-width: 100px;
+
+    height: 40px;
+
+    padding:
+        0
+        18px;
+
+    color: #5f5763;
+
+    background:
+        transparent;
+
+    border:
+        1px solid
+        transparent;
+
+    border-radius: 7px;
+
+    font-family:
+        "Poppins",
+        sans-serif;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        color .2s ease,
+        background-color .2s ease,
+        transform .18s ease,
+        box-shadow .2s ease;
+}
+
+
+.config-page
+.config-theme-button:hover {
+    color: #7600a8;
+
+    background: #ffffff;
+}
+
+
+.config-page
+.config-theme-button.active {
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            135deg,
+            #52006e,
+            #8c00d9
+        );
+
+    box-shadow:
+        0 6px 14px
+        rgba(105, 0, 150, .18);
+}
+
+
+.config-page
+.config-theme-button:active {
+    transform: scale(.97);
+}
+
+
+/* =========================================================
+   SELECT DE IDIOMA
+========================================================= */
+
+.config-page
+.config-select {
+    flex-shrink: 0;
+
+    width: 230px;
+    height: 42px;
+
+    padding:
+        0
+        12px;
+
+    color: #39323c;
+
+    background:
+        #ffffff;
+
+    border:
+        1px solid
+        #ddd2e1;
+
+    border-radius: 8px;
+
+    outline: none;
+
+    font-family:
+        "Poppins",
+        sans-serif;
+
+    font-size: 11px;
+
+    cursor: pointer;
+
+    transition:
+        border-color .2s ease,
+        box-shadow .2s ease;
+}
+
+
+.config-page
+.config-select:focus {
+    border-color:
+        #8c00d9;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(140, 0, 217, .07);
+}
+
+
+/* =========================================================
+   FORMULÁRIO
+========================================================= */
+
+.config-page
+.config-form {
+    position: relative;
+
+    z-index: 2;
+
+    display: block !important;
+
+    width: 100% !important;
+
+    margin: 0 !important;
+
+    padding: 0 !important;
+}
+
+
+/* =========================================================
+   FOTO DE PERFIL
+========================================================= */
+
+.config-page
+.config-photo-row {
+    display: flex !important;
+
+    width: 100% !important;
+
+    align-items: center !important;
+
+    gap: 28px !important;
+
+    margin:
+        0
+        0
+        22px !important;
+
+    padding:
+        0
+        0
+        22px !important;
+
+    border-bottom:
+        1px solid
+        #efebf0 !important;
+
+    background:
+        transparent !important;
+}
+
+
+.config-page
+.config-photo {
+    width: 92px !important;
+    height: 92px !important;
+
+    min-width: 92px !important;
+    min-height: 92px !important;
+
+    max-width: 92px !important;
+    max-height: 92px !important;
+
+    flex:
+        0 0 92px !important;
+
+    overflow: hidden;
+
+    margin: 0 !important;
+
+    padding: 0 !important;
+
+    border:
+        3px solid
+        #8c00d9 !important;
+
+    border-radius:
+        50% !important;
+
+    background:
+        #eeeeef;
+
+    box-shadow:
+        0 0 0 5px
+        rgba(140, 0, 217, .07);
+}
+
+
+.config-page
+.config-photo img,
+
+.config-page
+#preview-foto-perfil {
+    display: block !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    min-width: 100% !important;
+    min-height: 100% !important;
+
+    max-width: 100% !important;
+    max-height: 100% !important;
+
+    margin: 0 !important;
+
+    padding: 0 !important;
+
+    border: 0 !important;
+
+    border-radius:
+        50% !important;
+
+    object-fit:
+        cover !important;
+
+    object-position:
+        center !important;
+}
+
+
+.config-page
+.config-photo-content {
+    flex: 1;
+
+    min-width: 0;
+
+    margin: 0 !important;
+
+    padding: 0 !important;
+
+    background:
+        transparent !important;
+}
+
+
+.config-page
+.config-photo-content strong {
+    display: block;
+
+    margin-bottom: 4px;
+
+    color: #403744;
+
+    font-size: 13px;
+
+    font-weight: 700;
+}
+
+
+.config-page
+.config-photo-content p {
+    margin:
+        0
+        0
+        10px;
+
+    color: #8a828e;
+
+    font-size: 11px;
+
+    line-height: 1.55;
+}
+
+
+/* =========================================================
+   INPUT DE ARQUIVO
+========================================================= */
+
+.config-page
+.config-file-wrapper {
+    width: 100% !important;
+
+    max-width: 720px !important;
+}
+
+
+.config-page
+.config-file-wrapper
+input[type="file"] {
+    display: block;
+
+    width: 100% !important;
+
+    min-height: 44px;
+
+    padding: 5px;
+
+    color: #6d6570;
+
+    background:
+        #faf8fb;
+
+    border:
+        1px solid
+        #ddd3e1;
+
+    border-radius: 8px;
+
+    outline: none;
+
+    font-family:
+        "Poppins",
+        sans-serif;
+
+    font-size: 11px;
+
+    transition:
+        border-color .2s ease,
+        box-shadow .2s ease;
+}
+
+
+.config-page
+.config-file-wrapper
+input[type="file"]:focus {
+    border-color:
+        #8c00d9;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(140, 0, 217, .07);
+}
+
+
+.config-page
+.config-file-wrapper
+input[type="file"]::file-selector-button {
+    height: 32px;
+
+    margin-right: 12px;
+
+    padding:
+        0
+        14px;
+
+    color: #ffffff;
+
+    background: #2b2530;
+
+    border: 0;
+
+    border-radius: 6px;
+
+    font-family:
+        "Poppins",
+        sans-serif;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background-color .2s ease;
+}
+
+
+.config-page
+.config-file-wrapper
+input[type="file"]::file-selector-button:hover {
+    background:
+        #8c00d9;
+}
+
+
+/* =========================================================
+   CAMPOS DA CONTA
+========================================================= */
+
+.config-page
+.config-form-grid {
+    display: grid !important;
+
+    width: 100% !important;
+
+    grid-template-columns:
+        repeat(
+            2,
+            minmax(0, 1fr)
+        ) !important;
+
+    column-gap:
+        28px !important;
+
+    row-gap:
+        18px !important;
+
+    margin: 0 !important;
+
+    padding: 0 !important;
+
+    background:
+        transparent !important;
+}
+
+
+.config-page
+.config-form-field {
+    display: flex !important;
+
+    width: 100% !important;
+
+    min-width: 0;
+
+    flex-direction: column;
+
+    margin: 0 !important;
+
+    padding: 0 !important;
+
+    background:
+        transparent !important;
+}
+
+
+.config-page
+.config-form-field label {
+    display: block;
+
+    margin:
+        0
+        0
+        7px;
+
+    color: #433a47;
+
+    font-size: 11px;
+
+    font-weight: 700;
+}
+
+
+.config-page
+.config-form-field input,
+
+.config-page
+.config-form-field select,
+
+.config-page
+.config-form-field textarea {
+    display: block;
+
+    width: 100% !important;
+
+    height: 44px;
+
+    margin: 0;
+
+    padding:
+        0
+        12px;
+
+    color: #373139;
+
+    background:
+        #ffffff;
+
+    border:
+        1px solid
+        #ddd4e1;
+
+    border-radius: 8px;
+
+    outline: none;
+
+    font-family:
+        "Poppins",
+        sans-serif;
+
+    font-size: 11px;
+
+    transition:
+        border-color .2s ease,
+        box-shadow .2s ease,
+        background-color .2s ease;
+}
+
+
+.config-page
+.config-form-field textarea {
+    height: auto;
+
+    min-height: 95px;
+
+    padding-top: 10px;
+    padding-bottom: 10px;
+
+    resize: vertical;
+}
+
+
+.config-page
+.config-form-field input:focus,
+
+.config-page
+.config-form-field select:focus,
+
+.config-page
+.config-form-field textarea:focus {
+    border-color:
+        #8c00d9;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(140, 0, 217, .07);
+}
+
+
+/* =========================================================
+   ERROS
+========================================================= */
+
+.config-page
+.config-field-error {
+    display: block;
+
+    margin-top: 5px;
+
+    color: #b83244;
+
+    font-size: 10px;
+}
+
+
+.config-page
+.config-form-error {
+    width: 100%;
+
+    margin-bottom: 16px;
+
+    padding:
+        11px
+        13px;
+
+    color: #a42b3c;
+
+    background:
+        #fff3f5;
+
+    border:
+        1px solid
+        #f0cbd1;
+
+    border-radius: 8px;
+}
+
+
+.config-page
+.config-form-error p {
+    margin: 0;
+
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   BOTÃO SALVAR
+========================================================= */
+
+.config-page
+.config-form-actions {
+    display: flex;
+
+    width: 100%;
+
+    margin:
+        24px
+        0
+        0;
+
+    padding: 0;
+}
+
+
+.config-page
+.config-save-button {
+    min-width: 185px;
+
+    height: 44px;
+
+    padding:
+        0
+        22px;
+
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            135deg,
+            #500069,
+            #8c00d9
+        );
+
+    border: 0;
+
+    border-radius: 8px;
+
+    font-family:
+        "Poppins",
+        sans-serif;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 8px 18px
+        rgba(103, 0, 147, .16);
+
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease;
+}
+
+
+.config-page
+.config-save-button:hover {
+    transform:
+        translateY(-2px);
+
+    box-shadow:
+        0 12px 23px
+        rgba(103, 0, 147, .23);
+}
+
+
+/* =========================================================
+   LOGOUT
+========================================================= */
+
+.config-page
+.config-logout-row {
+    position: relative;
+
+    z-index: 2;
+
+    display: flex !important;
+
+    width: 100%;
+
+    align-items: center;
+
+    justify-content:
+        space-between;
+
+    gap: 25px;
+}
+
+
+.config-page
+.config-logout-text {
+    display: flex;
+
+    flex: 1;
+
+    flex-direction: column;
+
+    gap: 4px;
+}
+
+
+.config-page
+.config-logout-text strong {
+    color: #403744;
+
+    font-size: 13px;
+
+    font-weight: 700;
+}
+
+
+.config-page
+.config-logout-text span {
+    color: #8a828e;
+
+    font-size: 11px;
+}
+
+
+.config-page
+.config-logout-button {
+    display: inline-flex;
+
+    min-width: 105px;
+
+    height: 42px;
+
+    align-items: center;
+    justify-content: center;
+
+    padding:
+        0
+        18px;
+
+    color: #9b2538;
+
+    background:
+        #fff8f9;
+
+    border:
+        1px solid
+        #e9b9c1;
+
+    border-radius: 8px;
+
+    text-decoration: none;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    transition:
+        transform .2s ease,
+        color .2s ease,
+        background-color .2s ease;
+}
+
+
+.config-page
+.config-logout-button:hover {
+    transform:
+        translateY(-2px);
+
+    color: #ffffff;
+
+    background:
+        #b52d43;
+
+    border-color:
+        #b52d43;
+}
+
+
+/* =========================================================
+   MENSAGENS
+========================================================= */
+
+.config-page
+.config-messages {
+    width: 100%;
+
+    margin-bottom: 18px;
+}
+
+
+.config-page
+.config-message {
+    width: 100%;
+
+    margin-bottom: 8px;
+
+    padding:
+        11px
+        14px;
+
+    border-radius: 8px;
+
+    font-size: 11px;
+}
+
+
+.config-page
+.config-message.success {
+    color: #25723b;
+
+    background:
+        #edf8f0;
+
+    border:
+        1px solid
+        #c9e8d1;
+}
+
+
+.config-page
+.config-message.error {
+    color: #a92b2b;
+
+    background:
+        #fff1f1;
+
+    border:
+        1px solid
+        #f0caca;
+}
+
+
+/* =========================================================
+   FOCO / ACESSIBILIDADE
+========================================================= */
+
+.config-page
+button:focus-visible,
+
+.config-page
+a:focus-visible,
+
+.config-page
+select:focus-visible,
+
+.config-page
+input:focus-visible {
+    outline:
+        3px solid
+        rgba(140, 0, 217, .18);
+
+    outline-offset: 2px;
+}
+
+
+/* =========================================================
+   MODO ESCURO
+========================================================= */
+
+body.dark-mode
+.config-header {
+    border-color:
+        #39343d;
+}
+
+
+body.dark-mode
+.config-header h1 {
+    color: #f5f3f6;
+}
+
+
+body.dark-mode
+.config-header p {
+    color: #aaa2ad;
+}
+
+
+body.dark-mode
+.config-page
+.config-section-title {
+    color: #cc8cf0;
+}
+
+
+body.dark-mode
+.config-page
+.config-card {
+    background:
+        #242228 !important;
+
+    border-color:
+        #3d3741 !important;
+
+    box-shadow:
+        none !important;
+}
+
+
+body.dark-mode
+.config-page
+.config-card-heading h2,
+
+body.dark-mode
+.config-page
+.config-option-text strong,
+
+body.dark-mode
+.config-page
+.config-photo-content strong,
+
+body.dark-mode
+.config-page
+.config-form-field label,
+
+body.dark-mode
+.config-page
+.config-logout-text strong {
+    color: #f1eef2;
+}
+
+
+body.dark-mode
+.config-page
+.config-card-heading p,
+
+body.dark-mode
+.config-page
+.config-option-text span,
+
+body.dark-mode
+.config-page
+.config-photo-content p,
+
+body.dark-mode
+.config-page
+.config-logout-text span {
+    color: #aaa2ad;
+}
+
+
+body.dark-mode
+.config-page
+.config-option,
+
+body.dark-mode
+.config-page
+.config-photo-row {
+    border-color:
+        #3c3740 !important;
+}
+
+
+body.dark-mode
+.config-page
+.config-theme-buttons {
+    background:
+        #1c1a1f;
+
+    border-color:
+        #413a46;
+}
+
+
+body.dark-mode
+.config-page
+.config-theme-button {
+    color: #c6c0c9;
+}
+
+
+body.dark-mode
+.config-page
+.config-theme-button:hover {
+    background:
+        #302c34;
+}
+
+
+body.dark-mode
+.config-page
+.config-select,
+
+body.dark-mode
+.config-page
+.config-form-field input,
+
+body.dark-mode
+.config-page
+.config-form-field select,
+
+body.dark-mode
+.config-page
+.config-form-field textarea,
+
+body.dark-mode
+.config-page
+.config-file-wrapper
+input[type="file"] {
+    color: #eeeaf0;
+
+    background:
+        #1d1b20;
+
+    border-color:
+        #49424e;
+}
+
+
+body.dark-mode
+.config-page
+.config-photo {
+    background:
+        #302d33;
+}
+
+
+/* =========================================================
+   RESPONSIVIDADE
+========================================================= */
+
+@media (max-width: 1000px) {
+
+    .config-page {
+        padding-left: 24px !important;
+        padding-right: 24px !important;
+    }
+
+}
+
+
+@media (max-width: 850px) {
+
+    .config-page
+    .config-section:first-of-type {
+        grid-template-columns:
+            1fr !important;
+    }
+
+
+    .config-page
+    .config-section:first-of-type
+    .config-section-title {
+        grid-column:
+            1 !important;
+    }
+
+
+    .config-page
+    .config-form-grid {
+        grid-template-columns:
+            1fr !important;
+    }
+
+}
+
+
+@media (max-width: 700px) {
+
+    .config-header {
+        padding:
+            82px
+            0
+            22px !important;
+    }
+
+
+    .config-header::after {
+        left: 0;
+        right: auto;
+
+        top: 0;
+    }
+
+
+    .config-page
+    .config-option {
+        align-items:
+            flex-start !important;
+
+        flex-direction:
+            column !important;
+
+        gap:
+            13px !important;
+    }
+
+
+    .config-page
+    .config-theme-buttons {
+        width: 100%;
+    }
+
+
+    .config-page
+    .config-theme-button {
+        flex: 1;
+
+        min-width: 0;
+    }
+
+
+    .config-page
+    .config-select {
+        width: 100%;
+    }
+
+}
+
+
+@media (max-width: 550px) {
+
+    .config-page {
+        padding:
+            0
+            16px
+            45px !important;
+    }
+
+
+    .config-page
+    .config-card {
+        padding:
+            21px
+            18px !important;
+    }
+
+
+    .config-page
+    .config-photo-row {
+        align-items:
+            flex-start !important;
+
+        flex-direction:
+            column !important;
+    }
+
+
+    .config-page
+    .config-photo {
+        width: 86px !important;
+        height: 86px !important;
+
+        min-width: 86px !important;
+        min-height: 86px !important;
+
+        max-width: 86px !important;
+        max-height: 86px !important;
+
+        flex:
+            0 0 86px !important;
+    }
+
+
+    .config-page
+    .config-save-button {
+        width: 100%;
+    }
+
+
+    .config-page
+    .config-logout-row {
+        align-items:
+            flex-start !important;
+
+        flex-direction:
+            column !important;
+    }
+
+
+    .config-page
+    .config-logout-button {
+        width: 100%;
+    }
+
+}
+
+/* =========================================================
+   CONFIGURAÇÕES — DARK MODE UNIFICADO
+========================================================= */
+html[data-theme="escuro"] .config-header {
+    border-color: #2f2f38 !important;
+}
+html[data-theme="escuro"] .config-header h1,
+html[data-theme="escuro"] .config-card-heading h2,
+html[data-theme="escuro"] .config-option-text strong,
+html[data-theme="escuro"] .config-photo-content strong,
+html[data-theme="escuro"] .config-form-field label,
+html[data-theme="escuro"] .config-logout-text strong {
+    color: #f4f1f5 !important;
+}
+html[data-theme="escuro"] .config-header p,
+html[data-theme="escuro"] .config-card-heading p,
+html[data-theme="escuro"] .config-option-text span,
+html[data-theme="escuro"] .config-photo-content p,
+html[data-theme="escuro"] .config-logout-text span {
+    color: #9b939f !important;
+}
+html[data-theme="escuro"] .config-section-title {
+    color: #cf8cff !important;
+}
+html[data-theme="escuro"] .config-card {
+    background: #1b1b22 !important;
+    border-color: #34343e !important;
+    box-shadow: 0 9px 22px rgba(0,0,0,.18) !important;
+}
+html[data-theme="escuro"] .config-option,
+html[data-theme="escuro"] .config-photo-row {
+    border-color: #2b2b34 !important;
+}
+html[data-theme="escuro"] .config-theme-buttons {
+    background: #15151b !important;
+    border-color: #34343e !important;
+}
+html[data-theme="escuro"] .config-theme-button {
+    color: #c9c2cd !important;
+}
+html[data-theme="escuro"] .config-theme-button:hover {
+    background: #25252e !important;
+    color: #ffffff !important;
+}
+html[data-theme="escuro"] .config-theme-button.active {
+    background: linear-gradient(135deg, #6c1492, #a23be2) !important;
+    color: #ffffff !important;
+}
+html[data-theme="escuro"] .config-select,
+html[data-theme="escuro"] .config-form-field input,
+html[data-theme="escuro"] .config-form-field select,
+html[data-theme="escuro"] .config-form-field textarea,
+html[data-theme="escuro"] .config-file-wrapper input[type="file"] {
+    background: #15151b !important;
+    color: #f4f1f5 !important;
+    border-color: #41414b !important;
+}
+html[data-theme="escuro"] .config-photo {
+    background: #25252e !important;
+}
+html[data-theme="escuro"] .config-file-wrapper input[type="file"]::file-selector-button {
+    background: #2a2830 !important;
+    color: #ffffff !important;
+}
+

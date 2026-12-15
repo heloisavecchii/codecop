@@ -1,0 +1,466 @@
+/* =========================================
+   CONFIGURAÇÕES GERAIS
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #171722;
+    color: #222222;
+}
+
+html[data-theme="escuro"] body {
+    background-color: #111827;
+    background-image: none;
+    color: #f3f4f6;
+}
+
+
+/* =========================================
+   FUNDO
+========================================= */
+
+body {
+    background-image: url("/static/app/login_fundo.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+html[data-theme="escuro"] .registro-card {
+    background-color: rgba(17, 24, 39, 0.96);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.55);
+}
+
+html[data-theme="escuro"] .registro-card h1,
+html[data-theme="escuro"] .registro-subtitle,
+html[data-theme="escuro"] .registro-card label,
+html[data-theme="escuro"] .registro-card input::placeholder,
+html[data-theme="escuro"] .registro-card p,
+html[data-theme="escuro"] .registro-card a {
+    color: #f3f4f6;
+}
+
+html[data-theme="escuro"] .registro-card input[type="email"],
+html[data-theme="escuro"] .registro-card input[type="password"],
+html[data-theme="escuro"] .registro-card input[type="text"] {
+    background-color: #1f2937;
+    border-color: #374151;
+    color: #f9fafb;
+}
+
+html[data-theme="escuro"] .registro-card input[type="radio"] + label {
+    color: #e5e7eb;
+}
+
+html[data-theme="escuro"] .registro-card button {
+    background: #7c3aed;
+    color: #fff;
+}
+
+
+/* =========================================
+   PÁGINA
+========================================= */
+
+.registro-page {
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 30px;
+}
+
+
+/* =========================================
+   CARD
+========================================= */
+
+.registro-card {
+    width: 610px;
+
+    background-color: rgba(255, 255, 255, 0.97);
+
+    border-radius: 28px;
+
+    padding: 40px 65px 45px;
+
+    text-align: center;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.35);
+
+    transform: scale(1);
+
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+.registro-card:hover {
+    transform: scale(1.02);
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.35),
+        0 0 20px rgba(140, 0, 217, 0.25);
+}
+
+
+/* =========================================
+   LOGO
+========================================= */
+
+.registro-logo {
+    width: 155px;
+    height: auto;
+
+    display: block;
+
+    margin: 0 auto 15px;
+}
+
+
+/* =========================================
+   TÍTULO
+========================================= */
+
+.registro-card h1 {
+    font-size: 30px;
+    font-weight: 700;
+
+    color: #20212a;
+
+    margin-bottom: 6px;
+}
+
+
+/* =========================================
+   SUBTÍTULO
+========================================= */
+
+.registro-subtitle {
+    font-size: 15px;
+    font-weight: 400;
+
+    color: #8a8a8f;
+
+    margin-bottom: 28px;
+}
+
+
+/* =========================================
+   FORMULÁRIO
+========================================= */
+
+.registro-card form {
+    width: 100%;
+    text-align: left;
+}
+
+
+/* =========================================
+   LABELS
+========================================= */
+
+.registro-card label {
+    display: block;
+
+    margin-bottom: 10px;
+    margin-top: 10px;
+
+    font-size: 15px;
+    font-weight: 500;
+
+    color: #38383e;
+}
+
+
+/* =========================================
+   CAMPOS
+========================================= */
+
+.registro-card input[type="email"],
+.registro-card input[type="password"],
+.registro-card input[type="text"] {
+    width: 100%;
+    height: 43px;
+
+    padding: 0 20px;
+
+    border: 1px solid #d8d8dc;
+    border-radius: 6px;
+
+    background-color: #ffffff;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+
+    color: #333333;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+.registro-card input[type="email"]:focus,
+.registro-card input[type="password"]:focus,
+.registro-card input[type="text"]:focus {
+    border-color: #8c00d9;
+
+    box-shadow:
+        0 0 0 2px rgba(140, 0, 217, 0.10);
+}
+
+
+/* =========================================
+   PLACEHOLDER
+========================================= */
+
+.registro-card input::placeholder {
+    color: #b0b0b5;
+}
+
+
+/* =========================================
+   CAMPO DE PERFIL
+========================================= */
+
+.registro-card ul {
+    list-style: none;
+
+    padding: 0;
+    margin: 0 0 18px;
+}
+
+
+/* Cada opção de rádio */
+
+.registro-card li {
+    margin-bottom: 8px;
+}
+
+
+/* Radio */
+
+.registro-card input[type="radio"] {
+    width: 15px;
+    height: 15px;
+
+    margin-right: 6px;
+
+    vertical-align: middle;
+
+    accent-color: #8c00d9;
+}
+
+
+/* Texto do radio */
+
+.registro-card input[type="radio"] + label {
+    display: inline;
+
+    font-size: 12px;
+    font-weight: 500;
+
+    color: #55555c;
+}
+
+
+/* =========================================
+   ERROS DO DJANGO
+========================================= */
+
+.errorlist {
+    list-style: none;
+
+    padding: 0;
+    margin: 5px 0 8px;
+}
+
+.errorlist li {
+    color: #b00020;
+
+    font-size: 10px;
+    font-weight: 400;
+}
+
+
+/* =========================================
+   BOTÃO
+========================================= */
+
+.registro-card button {
+    width: 100%;
+    height: 44px;
+
+    margin-top: 8px;
+
+    border: none;
+    border-radius: 6px;
+
+    background-color: #8a00c4;
+
+    color: #ffffff;
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.3s ease,
+        transform 0.2s ease;
+}
+
+
+.registro-card button:hover {
+    background-color: #7200b2;
+
+    transform: translateY(-1px);
+}
+
+
+.registro-card button:active {
+    transform: translateY(0);
+}
+
+
+/* =========================================
+   LINK PARA LOGIN
+========================================= */
+
+.login-link {
+    margin-top: 18px;
+
+    text-align: center;
+}
+
+
+.login-link p {
+    font-size: 11px;
+
+    color: #8a8a8f;
+}
+
+
+.login-link a {
+    color: #8c00d9;
+
+    font-weight: 700;
+
+    text-decoration: none;
+
+    transition: color 0.2s ease;
+}
+
+
+.login-link a:hover {
+    color: #7200b2;
+
+    text-decoration: underline;
+}
+
+
+@media (max-width: 700px) {
+
+    .registro-page {
+        padding: 20px;
+    }
+
+    .registro-card {
+        width: 100%;
+        max-width: 560px;
+
+        padding: 35px 35px 40px;
+    }
+}
+
+
+@media (max-width: 500px) {
+
+    .registro-card {
+        padding: 30px 25px 35px;
+
+        border-radius: 20px;
+    }
+
+    .registro-logo {
+        width: 135px;
+    }
+
+    .registro-card h1 {
+        font-size: 27px;
+    }
+
+    .registro-subtitle {
+        font-size: 14px;
+    }
+}
+.form-row {
+    display: flex;
+
+    gap: 16px;
+}
+
+
+.form-row .form-group {
+    flex: 1;
+
+    min-width: 0;
+}
+
+
+.form-group-responsavel {
+    margin-top: 6px;
+    margin-bottom: 6px;
+    padding: 14px 16px 4px;
+
+    background-color: #f7f3fb;
+
+    border: 1px solid #e6d9f2;
+    border-radius: 10px;
+
+    display: none;
+}
+
+
+.responsavel-titulo {
+    margin-bottom: 4px;
+
+    color: #7200b2;
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+
+    text-transform: uppercase;
+}
+
+
+@media (max-width: 500px) {
+
+    .form-row {
+        flex-direction: column;
+
+        gap: 0;
+    }
+}

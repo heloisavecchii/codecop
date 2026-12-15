@@ -1,0 +1,42 @@
+{% extends "App/homealuno.html" %}
+{% load static %}
+
+{% block title %}CODECOP - Envio Concluído{% endblock %}
+{% block active_atividades %}active{% endblock %}
+
+{% block main %}
+<div class="envio-concluido-page">
+    <section class="envio-concluido-card">
+        <div class="envio-concluido-icon" aria-hidden="true">✓</div>
+
+        <h2>ENVIO CONCLUÍDO!</h2>
+        <p class="envio-concluido-subtitle">Sua atividade foi enviada com sucesso.</p>
+
+        <div class="envio-concluido-info">
+            <div class="envio-concluido-atividade">
+                <div class="envio-concluido-file-icon" aria-hidden="true">&lt;/&gt;</div>
+                <div class="envio-concluido-atividade-texto">
+                    <span>ATIVIDADE</span>
+                    <strong>{{ atividade.titulo|default:"Atividade enviada" }}</strong>
+                </div>
+            </div>
+
+            <div class="envio-concluido-data">
+                <span class="envio-concluido-calendar" aria-hidden="true">▣</span>
+                <span>Enviada em {{ data_envio|default:"agora" }}</span>
+            </div>
+        </div>
+
+        <div class="envio-concluido-actions">
+            <a href="{% url 'atividades_aluno' %}"
+               class="envio-concluido-btn envio-concluido-btn-primary">
+                VOLTAR PARA ATIVIDADES
+            </a>
+            <a href="{% url 'homealuno' %}"
+               class="envio-concluido-btn envio-concluido-btn-secondary">
+                IR PARA INÍCIO
+            </a>
+        </div>
+    </section>
+</div>
+{% endblock %}

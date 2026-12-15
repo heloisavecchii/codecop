@@ -1,0 +1,2098 @@
+{% extends "App/homeprofessor.html" %}
+{% load static %}
+
+{% block title %}
+    CODECOP - Relatórios
+{% endblock %}
+
+{% block active_relatorios %}
+    active
+{% endblock %}
+
+{% block main %}
+
+<style>
+
+    /* =========================================================
+       PÁGINA
+       ========================================================= */
+
+    .relatorios-page {
+        width: 100%;
+        min-width: 0;
+    }
+
+
+    /* =========================================================
+       CABEÇALHO
+       ========================================================= */
+
+    .relatorios-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+
+        gap: 24px;
+
+        margin-bottom: 28px;
+    }
+
+
+    .relatorios-header-texto {
+        max-width: 760px;
+    }
+
+
+    .relatorios-kicker {
+        display: inline-block;
+
+        margin-bottom: 8px;
+
+        color: #7d00b5;
+
+        font-family: 'Poppins', sans-serif;
+
+        font-size: 9px;
+        font-weight: 800;
+
+        letter-spacing: .10em;
+
+        text-transform: uppercase;
+    }
+
+
+    .relatorios-header h2 {
+        margin: 0;
+
+        color: #1d1b20;
+
+        font-family: 'Poppins', sans-serif;
+
+        font-size: 40px;
+        font-weight: 800;
+
+        line-height: 1;
+
+        letter-spacing: -0.04em;
+    }
+
+
+    .relatorios-header p {
+        margin: 13px 0 0;
+
+        color: #77717c;
+
+        font-family: 'Poppins', sans-serif;
+
+        font-size: 12px;
+
+        line-height: 1.7;
+    }
+
+
+    .relatorios-header-periodo {
+        min-width: 125px;
+
+        padding: 14px 16px;
+
+        border: 1px solid #dfd8e2;
+        border-radius: 13px;
+
+        background: #ffffff;
+
+        box-shadow:
+            0 7px 18px rgba(31, 18, 36, .05);
+
+        text-align: right;
+    }
+
+
+    .relatorios-header-periodo span {
+        display: block;
+
+        color: #938c97;
+
+        font-size: 8px;
+        font-weight: 700;
+
+        letter-spacing: .05em;
+
+        text-transform: uppercase;
+    }
+
+
+    .relatorios-header-periodo strong {
+        display: block;
+
+        margin-top: 3px;
+
+        color: #252228;
+
+        font-size: 18px;
+        font-weight: 800;
+    }
+
+
+    /* =========================================================
+       CARDS DE RESUMO
+       ========================================================= */
+
+    .relatorio-cards {
+        display: grid;
+
+        grid-template-columns:
+            repeat(4, minmax(0, 1fr));
+
+        gap: 16px;
+
+        margin-bottom: 20px;
+    }
+
+
+    .relatorio-card {
+        position: relative;
+
+        min-height: 135px;
+
+        display: flex;
+        align-items: center;
+
+        gap: 15px;
+
+        padding: 22px;
+
+        overflow: hidden;
+
+        background: #ffffff;
+
+        border: 1px solid #e1dce4;
+        border-radius: 16px;
+
+        box-shadow:
+            0 7px 19px rgba(30, 18, 36, .05);
+
+        transition:
+            transform .25s ease,
+            box-shadow .25s ease,
+            border-color .25s ease;
+    }
+
+
+    .relatorio-card::before {
+        content: "";
+
+        position: absolute;
+
+        top: 0;
+        left: 0;
+
+        width: 100%;
+        height: 4px;
+
+        background:
+            linear-gradient(
+                90deg,
+                #080808,
+                #2a2a2a,
+                #7d00b5
+            );
+    }
+
+
+    .relatorio-card:hover {
+        transform: translateY(-5px);
+
+        border-color: #cbbad3;
+
+        box-shadow:
+            0 14px 27px rgba(31, 16, 39, .09);
+    }
+
+
+    .relatorio-card-icon {
+        width: 48px;
+        height: 48px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        flex-shrink: 0;
+
+        border-radius: 13px;
+
+        background: #f4eef7;
+
+        color: #59007f;
+
+        font-size: 18px;
+        font-weight: 800;
+    }
+
+
+    .relatorio-card-content {
+        min-width: 0;
+
+        display: flex;
+        flex-direction: column;
+    }
+
+
+    .relatorio-card-label {
+        color: #6d6571;
+
+        font-size: 8px;
+        font-weight: 800;
+
+        letter-spacing: .04em;
+
+        text-transform: uppercase;
+    }
+
+
+    .relatorio-card-number {
+        margin-top: 4px;
+
+        color: #111111;
+
+        font-size: 28px;
+        font-weight: 800;
+
+        line-height: 1.05;
+    }
+
+
+    .relatorio-card-description {
+        margin-top: 5px;
+
+        color: #8e8792;
+
+        font-size: 8.5px;
+    }
+
+
+    /* =========================================================
+       ÁREA PRINCIPAL
+       ========================================================= */
+
+    .relatorios-top {
+        display: grid;
+
+        grid-template-columns:
+            minmax(0, 1.65fr)
+            minmax(290px, .75fr);
+
+        gap: 18px;
+
+        margin-bottom: 20px;
+    }
+
+
+    .relatorio-panel {
+        min-width: 0;
+
+        overflow: hidden;
+
+        background: #ffffff;
+
+        border: 1px solid #e1dde4;
+        border-radius: 18px;
+
+        box-shadow:
+            0 8px 22px rgba(31, 18, 37, .055);
+    }
+
+
+/* =========================================================
+   GRÁFICO — CARVÃO E AMETISTA
+   Mantém contraste consistente no modo claro e no modo escuro.
+   ========================================================= */
+
+.grafico-panel {
+    min-height: 440px;
+    background: #1d1928;
+    border: 1px solid #332b43;
+    box-shadow: 0 14px 32px rgba(21, 14, 32, .20);
+}
+
+.grafico-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 23px 25px 10px;
+    background: linear-gradient(135deg, #211b2d, #191622);
+}
+
+.grafico-header-tag {
+    display: block;
+    margin-bottom: 5px;
+    color: #bba7ed;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+}
+
+.grafico-header h3 {
+    margin: 0;
+    color: #fbf9ff;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.grafico-header p {
+    margin: 5px 0 0;
+    color: #bdb5ca;
+    font-size: 9px;
+    line-height: 1.6;
+}
+
+.grafico-legenda-topo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 7px;
+    color: #e0d9ed;
+    font-size: 8px;
+    white-space: nowrap;
+}
+
+.grafico-legenda-linha {
+    width: 26px;
+    height: 4px;
+    border-radius: 10px;
+    background: #b9a2ff;
+    box-shadow: 0 0 12px rgba(185, 162, 255, .22);
+}
+
+.grafico-area {
+    position: relative;
+    width: 100%;
+    height: 350px;
+    padding: 4px 12px 14px;
+    background: #1d1928;
+}
+
+#grafico-desempenho {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+}
+
+.grafico-grid {
+    stroke: #3a3248;
+    stroke-width: 1;
+}
+
+.grafico-label-y,
+.grafico-label-x {
+    fill: #c3bbd1;
+    font-family: 'Poppins', sans-serif;
+    font-size: 9px;
+}
+
+.grafico-linha {
+    fill: none;
+    stroke: #b9a2ff;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 4px 8px rgba(185, 162, 255, .16));
+}
+
+.grafico-ponto {
+    fill: #e0d6ff;
+    stroke: #1d1928;
+    stroke-width: 3;
+    cursor: pointer;
+    transition: r .18s ease, fill .18s ease, stroke .18s ease, filter .18s ease;
+}
+
+.grafico-ponto:hover {
+    fill: #ffffff;
+    stroke: #b9a2ff;
+    stroke-width: 3.5;
+    filter: drop-shadow(0 0 8px rgba(185, 162, 255, .42));
+}
+
+.grafico-haste {
+    stroke: #b9a2ff;
+    stroke-width: 1;
+    stroke-opacity: .14;
+}
+
+.grafico-vazio {
+    display: none;
+    position: absolute;
+    inset: 0;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    color: #c3bbd1;
+    font-size: 10px;
+    text-align: center;
+    pointer-events: none;
+}
+
+.grafico-tooltip {
+    position: absolute;
+    z-index: 20;
+    display: none;
+    min-width: 135px;
+    max-width: 230px;
+    padding: 11px 13px;
+    border: 1px solid #d8caff;
+    border-radius: 10px;
+    background: #faf8ff;
+    color: #211b2d;
+    font-family: 'Poppins', sans-serif;
+    font-size: 8px;
+    line-height: 1.5;
+    pointer-events: none;
+    box-shadow: 0 12px 25px rgba(0, 0, 0, .28);
+    transform: translate(-50%, -118%);
+}
+
+.grafico-tooltip strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #292137;
+    font-size: 10px;
+    overflow-wrap: anywhere;
+}
+
+.grafico-tooltip span {
+    display: block;
+    margin-top: 2px;
+    color: #655a76;
+}
+
+/* =========================================================
+       ATIVIDADES RECENTES
+       ========================================================= */
+
+    .atividades-relatorio-panel {
+        min-height: 440px;
+    }
+
+
+    .relatorio-panel-title {
+        padding: 22px 22px 14px;
+
+        border-bottom: 1px solid #efebf0;
+    }
+
+
+    .relatorio-panel-title span {
+        display: block;
+
+        margin-bottom: 5px;
+
+        color: #7a00ae;
+
+        font-size: 8px;
+        font-weight: 800;
+
+        letter-spacing: .07em;
+
+        text-transform: uppercase;
+    }
+
+
+    .relatorio-panel-title h3 {
+        margin: 0;
+
+        color: #342e37;
+
+        font-size: 13px;
+        font-weight: 800;
+    }
+
+
+    .relatorio-atividade-lista {
+        padding: 5px 20px 18px;
+    }
+
+
+    .relatorio-atividade-item {
+        display: flex;
+
+        align-items: flex-start;
+
+        gap: 12px;
+
+        padding: 14px 2px;
+
+        border-bottom: 1px solid #eee9f0;
+
+        color: inherit;
+        text-decoration: none;
+        cursor: pointer;
+
+        transition:
+            padding-left .2s ease,
+            background-color .2s ease;
+    }
+
+    .relatorio-atividade-item:focus-visible {
+        outline: 2px solid #7200a8;
+        outline-offset: 3px;
+        border-radius: 6px;
+    }
+
+
+    .relatorio-atividade-item:hover {
+        padding-left: 7px;
+
+        background: #faf8fb;
+    }
+
+
+    .relatorio-atividade-item:last-child {
+        border-bottom: 0;
+    }
+
+
+    .atividade-indicador {
+        width: 10px;
+        height: 10px;
+
+        margin-top: 4px;
+
+        flex-shrink: 0;
+
+        border-radius: 50%;
+
+        background: #000000;
+
+        box-shadow:
+            0 0 0 4px #eeeeef;
+    }
+
+
+    .relatorio-atividade-conteudo strong {
+        display: block;
+
+        color: #3a353d;
+
+        font-size: 10px;
+        font-weight: 700;
+    }
+
+
+    .relatorio-atividade-conteudo span {
+        display: block;
+
+        margin-top: 3px;
+
+        color: #8c8590;
+
+        font-size: 8px;
+    }
+
+
+    .relatorio-atividade-envios {
+        margin-top: 6px !important;
+
+        color: #62008b !important;
+
+        font-weight: 700;
+    }
+
+
+    /* =========================================================
+       ÁREA INFERIOR
+       ========================================================= */
+
+    .relatorios-inferior {
+        display: grid;
+
+        grid-template-columns:
+            1.2fr .8fr;
+
+        gap: 18px;
+    }
+
+
+    .relatorio-info-card {
+        padding: 25px;
+
+        background: #ffffff;
+
+        border: 1px solid #e2dde5;
+        border-radius: 17px;
+
+        box-shadow:
+            0 7px 20px rgba(31, 18, 37, .05);
+    }
+
+
+    .relatorio-info-card h3 {
+        margin: 0 0 7px;
+
+        color: #302b33;
+
+        font-size: 13px;
+        font-weight: 800;
+    }
+
+
+    .relatorio-info-card p {
+        margin: 0;
+
+        color: #817985;
+
+        font-size: 9.5px;
+
+        line-height: 1.7;
+    }
+
+
+    .progresso-visual {
+        margin-top: 20px;
+    }
+
+
+    .progresso-barra {
+        height: 8px;
+
+        overflow: hidden;
+
+        border-radius: 20px;
+
+        background: #eeeeef;
+    }
+
+
+    .progresso-preenchimento {
+        height: 100%;
+
+        border-radius: inherit;
+
+        background: #000000;
+    }
+
+
+    .progresso-legenda {
+        display: flex;
+
+        justify-content: space-between;
+
+        gap: 15px;
+
+        margin-top: 8px;
+
+        color: #8c8590;
+
+        font-size: 8px;
+    }
+
+
+    .relatorio-destaque {
+        background:
+            linear-gradient(
+                135deg,
+                #090909,
+                #1d1d1d
+            );
+
+        color: #ffffff;
+    }
+
+
+    .relatorio-destaque span {
+        color: #aaa5ad;
+
+        font-size: 8px;
+        font-weight: 700;
+
+        letter-spacing: .06em;
+
+        text-transform: uppercase;
+    }
+
+
+    .relatorio-destaque strong {
+        display: block;
+
+        margin: 8px 0 5px;
+
+        color: #ffffff;
+
+        font-size: 38px;
+        font-weight: 800;
+    }
+
+
+    .relatorio-destaque p {
+        color: #c8c2ca;
+    }
+
+
+    /* =========================================================
+       RESPONSIVO
+       ========================================================= */
+
+    @media (max-width: 1050px) {
+
+        .relatorio-cards {
+            grid-template-columns:
+                repeat(2, 1fr);
+        }
+
+        .relatorios-top,
+        .relatorios-inferior {
+            grid-template-columns: 1fr;
+        }
+
+    }
+
+
+    @media (max-width: 650px) {
+
+        .relatorios-header {
+            flex-direction: column;
+        }
+
+        .relatorios-header h2 {
+            font-size: 31px;
+        }
+
+        .relatorios-header-periodo {
+            width: 100%;
+
+            text-align: left;
+        }
+
+        .relatorio-cards {
+            grid-template-columns: 1fr;
+        }
+
+        .grafico-header {
+            flex-direction: column;
+        }
+
+    }
+
+
+
+/* =========================================================
+   FILTROS DO RELATÓRIO
+   ========================================================= */
+
+.relatorios-filtros-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+    margin: 0 0 20px;
+    padding: 21px 23px;
+    background: #ffffff;
+    border: 1px solid #e1dce5;
+    border-radius: 18px;
+    box-shadow: 0 8px 22px rgba(31, 18, 37, .045);
+}
+
+.relatorios-filtros-cabecalho {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.relatorios-filtros-cabecalho span {
+    display: block;
+    margin-bottom: 5px;
+    color: #7551a4;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.relatorios-filtros-cabecalho h3 {
+    margin: 0;
+    color: #292431;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.relatorios-filtros-cabecalho p {
+    margin: 5px 0 0;
+    color: #817989;
+    font-size: 9px;
+    line-height: 1.6;
+}
+
+.relatorio-filtro-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.relatorio-filtro-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 10px 16px;
+    border: 1px solid #e0d9e8;
+    border-radius: 11px;
+    background: #faf8fc;
+    color: #4c4358;
+    font-family: 'Poppins', sans-serif;
+    font-size: 10px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: transform .18s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+.relatorio-filtro-tab:hover {
+    transform: translateY(-1px);
+    border-color: #b9a2d2;
+    background: #f3edf9;
+}
+
+.relatorio-filtro-tab.active {
+    border-color: #292237;
+    background: #292237;
+    color: #ffffff;
+    box-shadow: 0 6px 14px rgba(41, 34, 55, .16);
+}
+
+.relatorio-selecao-form {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 11px;
+    padding-top: 15px;
+    border-top: 1px solid #eee9f2;
+}
+
+.relatorio-selecao-campo {
+    display: flex;
+    flex: 1 1 260px;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.relatorio-selecao-campo label {
+    color: #5c5366;
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.relatorio-selecao-campo select {
+    width: 100%;
+    min-height: 42px;
+    padding: 0 12px;
+    border: 1px solid #ddd5e5;
+    border-radius: 10px;
+    outline: none;
+    background: #ffffff;
+    color: #302a38;
+    font-family: 'Poppins', sans-serif;
+    font-size: 10px;
+}
+
+.relatorio-selecao-campo select:focus {
+    border-color: #9d83c7;
+    box-shadow: 0 0 0 3px rgba(125, 0, 181, .10);
+}
+
+.relatorio-filtro-aplicar {
+    min-height: 42px;
+    padding: 0 18px;
+    border: 1px solid #292237;
+    border-radius: 10px;
+    background: #292237;
+    color: #ffffff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 10px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.relatorio-filtro-aplicar:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(41, 34, 55, .18);
+}
+
+.relatorio-filtro-vazio {
+    margin: 0;
+    color: #817989;
+    font-size: 9px;
+    line-height: 1.6;
+}
+
+.relatorio-escopo-atual {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #776c85;
+    font-size: 9px;
+    line-height: 1.5;
+}
+
+.relatorio-escopo-atual::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #8f72bd;
+}
+
+.relatorio-aluno-nota {
+    display: inline-flex !important;
+    align-items: center;
+    width: fit-content;
+    margin-top: 7px !important;
+    padding: 4px 7px;
+    border-radius: 6px;
+    background: #f0eafb;
+    color: #62448f !important;
+    font-size: 8px !important;
+    font-weight: 800;
+}
+
+html[data-theme="escuro"] .relatorios-header h2,
+html[data-theme="escuro"] .relatorio-card-number {
+    color: #f7f3fc;
+}
+
+html[data-theme="escuro"] .relatorios-header p,
+html[data-theme="escuro"] .relatorio-card-label,
+html[data-theme="escuro"] .relatorio-card-description {
+    color: #bcb3c9;
+}
+
+html[data-theme="escuro"] .relatorios-header-periodo,
+html[data-theme="escuro"] .relatorio-card,
+html[data-theme="escuro"] .relatorio-panel:not(.grafico-panel),
+html[data-theme="escuro"] .relatorio-info-card,
+html[data-theme="escuro"] .relatorios-filtros-panel {
+    background: #211d2a;
+    border-color: #393144;
+    color: #f2edf9;
+}
+
+html[data-theme="escuro"] .relatorios-header-periodo strong,
+html[data-theme="escuro"] .relatorio-panel-title h3,
+html[data-theme="escuro"] .relatorio-atividade-conteudo strong,
+html[data-theme="escuro"] .relatorio-info-card h3,
+html[data-theme="escuro"] .relatorios-filtros-cabecalho h3 {
+    color: #f2edf9;
+}
+
+html[data-theme="escuro"] .relatorio-panel-title,
+html[data-theme="escuro"] .relatorio-atividade-item,
+html[data-theme="escuro"] .relatorio-selecao-form {
+    border-color: #393144;
+}
+
+html[data-theme="escuro"] .relatorio-atividade-item:hover {
+    background: #2b2536;
+}
+
+html[data-theme="escuro"] .relatorio-info-card p,
+html[data-theme="escuro"] .relatorio-atividade-conteudo span,
+html[data-theme="escuro"] .relatorios-filtros-cabecalho p,
+html[data-theme="escuro"] .relatorio-escopo-atual,
+html[data-theme="escuro"] .relatorio-filtro-vazio {
+    color: #bcb3c9;
+}
+
+html[data-theme="escuro"] .relatorio-filtro-tab {
+    border-color: #443951;
+    background: #2b2536;
+    color: #e8e0f4;
+}
+
+html[data-theme="escuro"] .relatorio-filtro-tab:hover {
+    background: #372c47;
+    border-color: #776094;
+}
+
+html[data-theme="escuro"] .relatorio-filtro-tab.active,
+html[data-theme="escuro"] .relatorio-filtro-aplicar {
+    border-color: #b9a2ff;
+    background: #b9a2ff;
+    color: #211a30;
+}
+
+html[data-theme="escuro"] .relatorio-selecao-form {
+    border-top-color: #393144;
+}
+
+html[data-theme="escuro"] .relatorio-selecao-campo label {
+    color: #d5cbe4;
+}
+
+html[data-theme="escuro"] .relatorio-selecao-campo select {
+    border-color: #4a4058;
+    background: #191622;
+    color: #f2edf9;
+}
+
+html[data-theme="escuro"] .relatorio-aluno-nota {
+    background: #3a2d50;
+    color: #e0d3ff !important;
+}
+
+@media (max-width: 650px) {
+    .relatorios-filtros-panel { padding: 17px; }
+    .relatorios-filtros-cabecalho { flex-direction: column; }
+    .relatorio-filtro-tabs { display: grid; grid-template-columns: 1fr; }
+    .relatorio-filtro-tab { width: 100%; }
+    .relatorio-selecao-form { align-items: stretch; flex-direction: column; }
+    .relatorio-filtro-aplicar { width: 100%; }
+    .grafico-area { height: 300px; padding-right: 5px; padding-left: 5px; }
+}
+
+</style>
+
+
+<div class="relatorios-page">
+
+    <!-- =====================================================
+         CABEÇALHO
+         ===================================================== -->
+
+    <header class="relatorios-header">
+
+        <div class="relatorios-header-texto">
+
+            <span class="relatorios-kicker">
+                <span data-pt="Análise de desempenho" data-en="Performance analysis">Análise de desempenho</span>
+            </span>
+
+            <h2>
+                <span data-pt="RELATÓRIOS" data-en="REPORTS">RELATÓRIOS</span>
+            </h2>
+
+            <p>
+                <span data-pt="Acompanhe dados reais das suas turmas, entregas e correções realizadas no CODECOP." data-en="Track real data from your classes, submissions and corrections performed in CODECOP.">Acompanhe dados reais das suas turmas, entregas e correções realizadas no CODECOP.</span>
+            </p>
+
+        </div>
+
+
+        <div class="relatorios-header-periodo">
+
+            <span>
+                <span data-pt="Período analisado" data-en="Analyzed period">Período analisado</span>
+            </span>
+
+            <strong>
+                {{ periodo_grafico|default:ano_grafico|default:"—" }}
+            </strong>
+
+        </div>
+
+    </header>
+
+    <section class="relatorios-filtros-panel" aria-label="Filtros do relatório">
+        <div class="relatorios-filtros-cabecalho">
+            <div>
+                <span data-pt="Personalize a análise" data-en="Customize the analysis">Personalize a análise</span>
+                <h3><span data-pt="Escolha quais dados deseja visualizar" data-en="Choose which data to view">Escolha quais dados deseja visualizar</span></h3>
+                <p><span data-pt="Alterne entre uma visão consolidada, o desempenho de uma turma ou a trajetória individual de um aluno." data-en="Switch between an overall view, class performance, or an individual student’s progress.">Alterne entre uma visão consolidada, o desempenho de uma turma ou a trajetória individual de um aluno.</span></p>
+            </div>
+            <div class="relatorio-escopo-atual" data-scope-pt="{{ resumo_filtro|escape }}">{{ resumo_filtro }}</div>
+        </div>
+
+        <nav class="relatorio-filtro-tabs" aria-label="Tipo de relatório">
+            <a class="relatorio-filtro-tab {% if filtro_modo == 'geral' %}active{% endif %}" href="{% url 'relatorios_professor' %}?filtro=geral" {% if filtro_modo == 'geral' %}aria-current="page"{% endif %}>
+                <span aria-hidden="true">▦</span> <span data-pt="Geral" data-en="Overview">Geral</span>
+            </a>
+            <a class="relatorio-filtro-tab {% if filtro_modo == 'turma' %}active{% endif %}" href="{% url 'relatorios_professor' %}?filtro=turma" {% if filtro_modo == 'turma' %}aria-current="page"{% endif %}>
+                <span aria-hidden="true">▤</span> <span data-pt="Por turma" data-en="By class">Por turma</span>
+            </a>
+            <a class="relatorio-filtro-tab {% if filtro_modo == 'aluno' %}active{% endif %}" href="{% url 'relatorios_professor' %}?filtro=aluno" {% if filtro_modo == 'aluno' %}aria-current="page"{% endif %}>
+                <span aria-hidden="true">♙</span> <span data-pt="Por aluno" data-en="By student">Por aluno</span>
+            </a>
+        </nav>
+
+        {% if filtro_modo == 'turma' %}
+            <form method="get" class="relatorio-selecao-form">
+                <input type="hidden" name="filtro" value="turma">
+                <div class="relatorio-selecao-campo">
+                    <label for="relatorio-turma"><span data-pt="Turma sob sua orientação" data-en="Class under your supervision">Turma sob sua orientação</span></label>
+                    <select id="relatorio-turma" name="turma_id" required>
+                        <option value="" {% if not turma_selecionada %}selected{% endif %} disabled data-pt="Selecione uma turma..." data-en="Select a class...">Selecione uma turma...</option>
+                        {% for turma in turmas_filtro %}
+                            <option value="{{ turma.id_turma }}" {% if turma_selecionada and turma.id_turma == turma_selecionada.id_turma %}selected{% endif %}>{{ turma.nome }}{% if turma.ano_semestre %} · {{ turma.ano_semestre }}{% endif %}</option>
+                        {% empty %}
+                            <option value="" disabled data-pt="Nenhuma turma cadastrada" data-en="No classes registered">Nenhuma turma cadastrada</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <button type="submit" class="relatorio-filtro-aplicar"><span data-pt="Aplicar filtro" data-en="Apply filter">Aplicar filtro</span></button>
+            </form>
+        {% elif filtro_modo == 'aluno' %}
+            <form method="get" class="relatorio-selecao-form">
+                <input type="hidden" name="filtro" value="aluno">
+                <div class="relatorio-selecao-campo">
+                    <label for="relatorio-aluno"><span data-pt="Aluno matriculado em suas turmas" data-en="Student enrolled in your classes">Aluno matriculado em suas turmas</span></label>
+                    <select id="relatorio-aluno" name="aluno_id" required>
+                        <option value="" {% if not aluno_selecionado %}selected{% endif %} disabled data-pt="Selecione um aluno..." data-en="Select a student...">Selecione um aluno...</option>
+                        {% for aluno in alunos_filtro %}
+                            <option value="{{ aluno.id_usuario }}" {% if aluno_selecionado and aluno.id_usuario == aluno_selecionado.id_usuario %}selected{% endif %}>{{ aluno.nome_completo|default:aluno.email }}{% if aluno.email %} · {{ aluno.email }}{% endif %}</option>
+                        {% empty %}
+                            <option value="" disabled data-pt="Nenhum aluno vinculado às suas turmas" data-en="No students enrolled in your classes">Nenhum aluno vinculado às suas turmas</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <button type="submit" class="relatorio-filtro-aplicar"><span data-pt="Analisar aluno" data-en="Analyze student">Analisar aluno</span></button>
+            </form>
+        {% endif %}
+    </section>
+
+    {% if not escopo_pronto %}
+        <div class="relatorio-info-card" style="margin-bottom:20px;">
+            <h3><span data-pt="Selecione um filtro para continuar" data-en="Select a filter to continue">Selecione um filtro para continuar</span></h3>
+            <p>{% if filtro_modo == 'turma' %}<span data-pt="Escolha uma turma e clique em “Aplicar filtro” para ver os indicadores e as notas apenas dessa turma." data-en="Choose a class and click “Apply filter” to see its indicators and grades.">Escolha uma turma e clique em “Aplicar filtro” para ver os indicadores e as notas apenas dessa turma.</span>{% else %}<span data-pt="Escolha um aluno e clique em “Analisar aluno” para acompanhar suas notas e evolução ao longo das atividades." data-en="Choose a student and click “Analyze student” to track their grades and progress.">Escolha um aluno e clique em “Analisar aluno” para acompanhar suas notas e evolução ao longo das atividades.</span>{% endif %}</p>
+        </div>
+    {% endif %}
+
+
+    <!-- =====================================================
+         INDICADORES
+         ===================================================== -->
+
+    <section class="relatorio-cards">
+
+        <div class="relatorio-card">
+
+            <div class="relatorio-card-icon">
+                #
+            </div>
+
+            <div class="relatorio-card-content">
+
+                <span class="relatorio-card-label">
+                    {% if filtro_modo == 'aluno' %}<span data-pt="ENTREGAS DO ALUNO" data-en="STUDENT SUBMISSIONS">ENTREGAS DO ALUNO</span>{% elif filtro_modo == 'turma' %}<span data-pt="ENTREGAS DA TURMA" data-en="CLASS SUBMISSIONS">ENTREGAS DA TURMA</span>{% else %}<span data-pt="ENTREGAS" data-en="SUBMISSIONS">ENTREGAS</span>{% endif %}
+                </span>
+
+                <strong class="relatorio-card-number">
+                    {{ total_envios|default:"0" }}
+                </strong>
+
+                <span class="relatorio-card-description">
+                    <span data-pt="recebidas no total" data-en="received in total">recebidas no total</span>
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="relatorio-card">
+
+            <div class="relatorio-card-icon">
+                ✓
+            </div>
+
+            <div class="relatorio-card-content">
+
+                <span class="relatorio-card-label">
+                    <span data-pt="ANALISADAS" data-en="ANALYZED">ANALISADAS</span>
+                </span>
+
+                <strong class="relatorio-card-number">
+                    {{ total_analisados|default:"0" }}
+                </strong>
+
+                <span class="relatorio-card-description">
+                    <span data-pt="correções concluídas" data-en="completed corrections">correções concluídas</span>
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="relatorio-card">
+
+            <div class="relatorio-card-icon">
+                Ø
+            </div>
+
+            <div class="relatorio-card-content">
+
+                <span class="relatorio-card-label">
+                    {% if filtro_modo == 'aluno' %}<span data-pt="MÉDIA DO ALUNO" data-en="STUDENT AVERAGE">MÉDIA DO ALUNO</span>{% elif filtro_modo == 'turma' %}<span data-pt="MÉDIA DA TURMA" data-en="CLASS AVERAGE">MÉDIA DA TURMA</span>{% else %}<span data-pt="MÉDIA GERAL" data-en="OVERALL AVERAGE">MÉDIA GERAL</span>{% endif %}
+                </span>
+
+                <strong class="relatorio-card-number">
+                    {{ media_turma|default:"0"|floatformat:2 }}
+                </strong>
+
+                <span class="relatorio-card-description">
+                    <span data-pt="de 10" data-en="out of 10">de 10</span>
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="relatorio-card">
+
+            <div class="relatorio-card-icon">
+                %
+            </div>
+
+            <div class="relatorio-card-content">
+
+                <span class="relatorio-card-label">
+                    <span data-pt="CORREÇÕES" data-en="CORRECTIONS">CORREÇÕES</span>
+                </span>
+
+                <strong class="relatorio-card-number">
+                    {{ progresso|default:"0" }}%
+                </strong>
+
+                <span class="relatorio-card-description">
+                    {% if filtro_modo == 'aluno' %}<span data-pt="das entregas corrigidas" data-en="of graded submissions">das entregas corrigidas</span>{% elif filtro_modo == 'turma' %}<span data-pt="das entregas da turma" data-en="of class submissions">das entregas da turma</span>{% else %}<span data-pt="das entregas analisadas" data-en="of analyzed submissions">das entregas analisadas</span>{% endif %}
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         GRÁFICO + ATIVIDADES
+         ===================================================== -->
+
+    <section class="relatorios-top">
+
+
+        <!-- GRÁFICO -->
+
+        <div class="relatorio-panel grafico-panel">
+
+            <div class="grafico-header">
+
+                <div>
+
+                    <span class="grafico-header-tag">
+                        <span data-pt="Desempenho acadêmico" data-en="Academic performance">Desempenho acadêmico</span>
+                    </span>
+
+                    <h3 class="grafico-texto-dinamico" data-pt="{{ grafico_titulo|escape }}">
+                        {{ grafico_titulo }}
+                    </h3>
+
+                    <p class="grafico-texto-dinamico" data-pt="{{ grafico_descricao|escape }}">
+                        {{ grafico_descricao }}
+                    </p>
+
+                </div>
+
+
+                <div class="grafico-legenda-topo">
+
+                    <span class="grafico-legenda-linha"></span>
+
+                    <span class="grafico-texto-dinamico" data-pt="{{ grafico_legenda|escape }}">{{ grafico_legenda }}</span>
+
+                </div>
+
+            </div>
+
+
+            <div
+                class="grafico-area"
+                id="graficoArea"
+            >
+
+                <svg
+                    id="grafico-desempenho"
+                    viewBox="0 0 760 315"
+                    preserveAspectRatio="none"
+                    aria-label="Gráfico de desempenho"
+                >
+                </svg>
+
+
+                <div
+                    class="grafico-vazio"
+                    id="graficoVazio"
+                >
+                    {% if filtro_modo == 'aluno' %}<span data-pt="Este aluno ainda não possui notas corrigidas para exibir." data-en="This student has no graded submissions to display yet.">Este aluno ainda não possui notas corrigidas para exibir.</span>{% else %}<span data-pt="Ainda não há notas analisadas neste período." data-en="There are no graded submissions in this period yet.">Ainda não há notas analisadas neste período.</span>{% endif %}
+                </div>
+
+
+                <div
+                    class="grafico-tooltip"
+                    id="graficoTooltip"
+                >
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ATIVIDADES RECENTES -->
+
+        <aside class="relatorio-panel atividades-relatorio-panel">
+
+            <div class="relatorio-panel-title">
+                <span>{% if filtro_modo == 'aluno' %}<span data-pt="Acompanhamento individual" data-en="Individual tracking">Acompanhamento individual</span>{% else %}<span data-pt="Visão rápida" data-en="Quick overview">Visão rápida</span>{% endif %}</span>
+                <h3>{% if filtro_modo == 'aluno' %}<span data-pt="Desempenho por atividade" data-en="Performance by activity">Desempenho por atividade</span>{% else %}<span data-pt="Atividades recentes" data-en="Recent activities">Atividades recentes</span>{% endif %}</h3>
+            </div>
+
+            <div class="relatorio-atividade-lista">
+                {% if filtro_modo == 'aluno' and escopo_pronto %}
+                    {% for item in desempenho_aluno %}
+                        <a class="relatorio-atividade-item"
+                           href="{% url 'espaco_correcao' %}?atividade={{ item.id_atividade }}&amp;envio={{ item.id_envio }}"
+                           aria-label="Abrir correção de {{ item.titulo }} para o envio selecionado">
+                            <span class="atividade-indicador" aria-hidden="true"></span>
+                            <div class="relatorio-atividade-conteudo">
+                                <strong>{{ item.titulo }}</strong>
+                                <span>{{ item.turma }} · {{ item.data }}</span>
+                                {% if item.tem_nota %}
+                                    <span class="relatorio-aluno-nota"><span data-pt="Nota:" data-en="Grade:">Nota:</span> {{ item.nota|floatformat:2 }} / 10</span>
+                                {% else %}
+                                    <span class="relatorio-atividade-envios">{{ item.status }} · <span data-pt="aguardando nota" data-en="awaiting grade">aguardando nota</span></span>
+                                {% endif %}
+                            </div>
+                        </a>
+                    {% empty %}
+                        <div class="correcoes-empty"><p><span data-pt="Este aluno ainda não enviou atividades nas suas turmas." data-en="This student has not submitted any activities in your classes yet.">Este aluno ainda não enviou atividades nas suas turmas.</span></p></div>
+                    {% endfor %}
+                {% elif filtro_modo != 'aluno' %}
+                    {% for atividade in atividades_recentes %}
+                        <a class="relatorio-atividade-item"
+                           href="{% url 'espaco_correcao' %}?atividade={{ atividade.id_atividade }}"
+                           aria-label="Abrir espaço de correção da atividade {{ atividade.titulo }}">
+                            <span class="atividade-indicador" aria-hidden="true"></span>
+                            <div class="relatorio-atividade-conteudo">
+                                <strong>{{ atividade.titulo }}</strong>
+                                <span>{{ atividade.id_turma.nome }} · {{ atividade.get_status_display }}</span>
+                                <span class="relatorio-atividade-envios">{{ atividade.total_envios|default:"0" }} <span data-pt="entrega(s)" data-en="submission(s)">entrega(s)</span></span>
+                            </div>
+                        </a>
+                    {% empty %}
+                        <div class="correcoes-empty"><p><span data-pt="Nenhuma atividade cadastrada neste escopo." data-en="No activities found for this selection.">Nenhuma atividade cadastrada neste escopo.</span></p></div>
+                    {% endfor %}
+                {% else %}
+                    <div class="correcoes-empty"><p><span data-pt="Selecione um aluno para ver seu histórico." data-en="Select a student to view their history.">Selecione um aluno para ver seu histórico.</span></p></div>
+                {% endif %}
+            </div>
+
+        </aside>
+
+    </section>
+
+
+    <!-- =====================================================
+         PARTE INFERIOR
+         ===================================================== -->
+
+    <section class="relatorios-inferior">
+
+        <div class="relatorio-info-card">
+
+            <h3>
+                <span data-pt="Progresso das correções" data-en="Correction progress">Progresso das correções</span>
+            </h3>
+
+            <p>
+                <span data-pt="Relação entre todas as entregas recebidas e aquelas que já foram analisadas." data-en="Relationship between all received submissions and those already analyzed.">Relação entre todas as entregas recebidas e aquelas que já foram analisadas.</span>
+            </p>
+
+
+            <div class="progresso-visual">
+
+                <div class="progresso-barra">
+
+                    <div
+                        class="progresso-preenchimento"
+                        style="width: {{ progresso|default:'0' }}%;"
+                    >
+                    </div>
+
+                </div>
+
+
+                <div class="progresso-legenda">
+
+                    <span>
+                        {{ total_analisados|default:"0" }}
+                        analisada(s)
+                    </span>
+
+                    <span>
+                        {{ envios_pendentes|default:"0" }}
+                        pendente(s)
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="relatorio-info-card relatorio-destaque">
+
+            <span>
+                {% if filtro_modo == 'aluno' %}<span data-pt="Maior nota registrada" data-en="Highest recorded grade">Maior nota registrada</span>{% else %}<span data-pt="Melhor média mensal" data-en="Best monthly average">Melhor média mensal</span>{% endif %}
+            </span>
+
+            <strong>
+                {{ melhor_media|default:"0"|floatformat:2 }}
+            </strong>
+
+            <p>
+                {% if filtro_modo == 'aluno' %}<span data-pt="Maior nota normalizada registrada entre as atividades avaliadas deste aluno." data-en="Highest normalized grade recorded among this student’s assessed activities.">Maior nota normalizada registrada entre as atividades avaliadas deste aluno.</span>{% else %}<span data-pt="Maior média registrada entre os meses com análises em {{ ano_grafico }}." data-en="Highest average recorded among months with analyses in {{ ano_grafico }}.">Maior média registrada entre os meses com análises em {{ ano_grafico }}.</span>{% endif %}
+            </p>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<!-- =========================================================
+     DADOS DO GRÁFICO
+     ========================================================= -->
+
+{{ grafico_meses|json_script:"grafico-meses" }}
+{{ grafico_medias|json_script:"grafico-medias" }}
+{{ grafico_quantidades|json_script:"grafico-quantidades" }}
+{{ grafico_detalhes|json_script:"grafico-detalhes" }}
+
+
+<script>
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+        const svg =
+            document.getElementById(
+                "grafico-desempenho"
+            );
+
+        const area =
+            document.getElementById(
+                "graficoArea"
+            );
+
+        const tooltip =
+            document.getElementById(
+                "graficoTooltip"
+            );
+
+        const vazio =
+            document.getElementById(
+                "graficoVazio"
+            );
+
+
+        const mesesElement =
+            document.getElementById(
+                "grafico-meses"
+            );
+
+        const mediasElement =
+            document.getElementById(
+                "grafico-medias"
+            );
+
+        const quantidadesElement =
+            document.getElementById(
+                "grafico-quantidades"
+            );
+
+        const detalhesElement =
+            document.getElementById(
+                "grafico-detalhes"
+            );
+
+
+        const meses =
+            mesesElement
+                ? JSON.parse(
+                    mesesElement.textContent
+                )
+                : [];
+
+
+        const medias =
+            mediasElement
+                ? JSON.parse(
+                    mediasElement.textContent
+                )
+                : [];
+
+
+        const quantidades =
+            quantidadesElement
+                ? JSON.parse(
+                    quantidadesElement.textContent
+                )
+                : [];
+
+        const detalhes =
+            detalhesElement
+                ? JSON.parse(
+                    detalhesElement.textContent
+                )
+                : [];
+
+
+        const NS =
+            "http://www.w3.org/2000/svg";
+
+
+        const largura = 760;
+        const altura = 315;
+
+        const esquerda = 48;
+        const direita = 18;
+        const topo = 22;
+        const inferior = 48;
+
+        const larguraUtil =
+            largura -
+            esquerda -
+            direita;
+
+        const alturaUtil =
+            altura -
+            topo -
+            inferior;
+
+
+        /* =====================================================
+           FUNÇÃO AUXILIAR
+           ===================================================== */
+
+        function criarElemento(
+            nome,
+            atributos
+        ) {
+
+            const elemento =
+                document.createElementNS(
+                    NS,
+                    nome
+                );
+
+
+            Object.entries(
+                atributos
+            ).forEach(
+                function (
+                    entrada
+                ) {
+
+                    elemento.setAttribute(
+                        entrada[0],
+                        entrada[1]
+                    );
+
+                }
+            );
+
+
+            return elemento;
+
+        }
+
+
+        /* =====================================================
+           GRADE HORIZONTAL
+           ===================================================== */
+
+        for (
+            let valor = 0;
+            valor <= 10;
+            valor += 2
+        ) {
+
+            const y =
+                topo +
+                alturaUtil -
+                (
+                    valor / 10
+                ) * alturaUtil;
+
+
+            const linha =
+                criarElemento(
+                    "line",
+                    {
+                        x1: esquerda,
+                        x2:
+                            largura -
+                            direita,
+                        y1: y,
+                        y2: y,
+                        class:
+                            "grafico-grid"
+                    }
+                );
+
+
+            svg.appendChild(
+                linha
+            );
+
+
+            const texto =
+                criarElemento(
+                    "text",
+                    {
+                        x:
+                            esquerda -
+                            11,
+                        y:
+                            y + 3,
+                        "text-anchor":
+                            "end",
+                        class:
+                            "grafico-label-y"
+                    }
+                );
+
+
+            texto.textContent =
+                valor;
+
+
+            svg.appendChild(
+                texto
+            );
+
+        }
+
+
+        /* =====================================================
+           MESES
+           ===================================================== */
+
+        meses.forEach(
+            function (
+                mes,
+                indice
+            ) {
+
+                const divisor =
+                    Math.max(
+                        meses.length - 1,
+                        1
+                    );
+
+
+                const x =
+                    esquerda +
+                    (
+                        indice /
+                        divisor
+                    ) *
+                    larguraUtil;
+
+
+                const texto =
+                    criarElemento(
+                        "text",
+                        {
+                            x: x,
+                            y:
+                                altura -
+                                16,
+                            "text-anchor":
+                                "middle",
+                            class:
+                                "grafico-label-x"
+                        }
+                    );
+
+
+                texto.textContent =
+                    mes;
+
+
+                svg.appendChild(
+                    texto
+                );
+
+            }
+        );
+
+
+        /* =====================================================
+           CRIA OS PONTOS COM DADOS REAIS
+           ===================================================== */
+
+        const pontos = [];
+
+
+        medias.forEach(
+            function (
+                media,
+                indice
+            ) {
+
+                if (
+                    media === null ||
+                    media === undefined
+                ) {
+
+                    return;
+
+                }
+
+
+                const divisor =
+                    Math.max(
+                        meses.length - 1,
+                        1
+                    );
+
+
+                const x =
+                    esquerda +
+                    (
+                        indice /
+                        divisor
+                    ) *
+                    larguraUtil;
+
+
+                const valor =
+                    Math.max(
+                        0,
+                        Math.min(
+                            10,
+                            Number(
+                                media
+                            )
+                        )
+                    );
+
+
+                const y =
+                    topo +
+                    alturaUtil -
+                    (
+                        valor /
+                        10
+                    ) *
+                    alturaUtil;
+
+
+                pontos.push({
+                    x: x,
+                    y: y,
+                    valor: valor,
+                    indice: indice
+                });
+
+            }
+        );
+
+
+        /* =====================================================
+           SEM DADOS
+           ===================================================== */
+
+        if (
+            pontos.length === 0
+        ) {
+
+            vazio.style.display =
+                "flex";
+
+            return;
+
+        }
+
+
+        /* =====================================================
+           HASTES VERTICAIS
+           ===================================================== */
+
+        pontos.forEach(
+            function (
+                ponto
+            ) {
+
+                const haste =
+                    criarElemento(
+                        "line",
+                        {
+                            x1:
+                                ponto.x,
+                            x2:
+                                ponto.x,
+                            y1:
+                                ponto.y,
+                            y2:
+                                topo +
+                                alturaUtil,
+                            class:
+                                "grafico-haste"
+                        }
+                    );
+
+
+                svg.appendChild(
+                    haste
+                );
+
+            }
+        );
+
+
+        /* =====================================================
+           LINHA PRETA
+           ===================================================== */
+
+        if (
+            pontos.length >= 2
+        ) {
+
+            const path =
+                criarElemento(
+                    "path",
+                    {
+                        class:
+                            "grafico-linha"
+                    }
+                );
+
+
+            let d =
+                "M " +
+                pontos[0].x +
+                " " +
+                pontos[0].y;
+
+
+            for (
+                let i = 1;
+                i <
+                pontos.length;
+                i++
+            ) {
+
+                d +=
+                    " L " +
+                    pontos[i].x +
+                    " " +
+                    pontos[i].y;
+
+            }
+
+
+            path.setAttribute(
+                "d",
+                d
+            );
+
+
+            svg.appendChild(
+                path
+            );
+
+        }
+
+
+        /* =====================================================
+           PONTOS
+           ===================================================== */
+
+        pontos.forEach(
+            function (
+                ponto
+            ) {
+
+                const circulo =
+                    criarElemento(
+                        "circle",
+                        {
+                            cx:
+                                ponto.x,
+                            cy:
+                                ponto.y,
+                            r:
+                                5.5,
+                            class:
+                                "grafico-ponto"
+                        }
+                    );
+
+
+                circulo.addEventListener(
+                    "mouseenter",
+                    function () {
+
+                        circulo.setAttribute(
+                            "r",
+                            7.5
+                        );
+
+
+                        const quantidade =
+                            quantidades[
+                                ponto.indice
+                            ] || 0;
+
+
+                        tooltip.replaceChildren();
+
+                        const tituloTooltip = document.createElement("strong");
+                        tituloTooltip.textContent =
+                            detalhes[ponto.indice] || meses[ponto.indice] || (localStorage.getItem("codecop-idioma") === "en" ? "Details" : "Detalhes");
+                        tooltip.appendChild(tituloTooltip);
+
+                        const notaTooltip = document.createElement("span");
+                        notaTooltip.textContent = (localStorage.getItem("codecop-idioma") === "en" ? "Average grade: " : "Nota média: ") + ponto.valor.toFixed(2) + " / 10";
+                        tooltip.appendChild(notaTooltip);
+
+                        const quantidadeTooltip = document.createElement("span");
+                        quantidadeTooltip.textContent = quantidade +
+                            (localStorage.getItem("codecop-idioma") === "en" ? (quantidade === 1 ? " assessment" : " assessments") : (quantidade === 1 ? " avaliação" : " avaliações"));
+                        tooltip.appendChild(quantidadeTooltip);
+
+
+                        const rect =
+                            area
+                            .getBoundingClientRect();
+
+
+                        const escalaX =
+                            rect.width /
+                            largura;
+
+
+                        const escalaY =
+                            rect.height /
+                            altura;
+
+
+                        tooltip.style.left =
+                            (
+                                ponto.x *
+                                escalaX
+                            ) +
+                            "px";
+
+
+                        tooltip.style.top =
+                            (
+                                ponto.y *
+                                escalaY
+                            ) +
+                            "px";
+
+
+                        tooltip.style.display =
+                            "block";
+
+                    }
+                );
+
+
+                circulo.addEventListener(
+                    "mouseleave",
+                    function () {
+
+                        circulo.setAttribute(
+                            "r",
+                            5.5
+                        );
+
+
+                        tooltip.style.display =
+                            "none";
+
+                    }
+                );
+
+
+                svg.appendChild(
+                    circulo
+                );
+
+            }
+        );
+
+    }
+);
+
+</script>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const escopo = document.querySelector('.relatorio-escopo-atual');
+    if (!escopo) return;
+    const original = escopo.dataset.scopePt || escopo.textContent.trim();
+    function traduzirEscopo() {
+        const en = localStorage.getItem('codecop-idioma') === 'en';
+        document.querySelectorAll('option[data-pt][data-en]').forEach(function (opt) { opt.textContent = en ? opt.dataset.en : opt.dataset.pt; });
+        if (localStorage.getItem('codecop-idioma') !== 'en') { escopo.textContent = original; return; }
+        escopo.textContent = original
+            .replace(/Visão consolidada/gi, 'Consolidated overview')
+            .replace(/Visão geral/gi, 'Overview')
+            .replace(/Todas as turmas/gi, 'All classes')
+            .replace(/Todas as atividades/gi, 'All activities')
+            .replace(/Selecione uma turma/gi, 'Select a class')
+            .replace(/Selecione um aluno/gi, 'Select a student')
+            .replace(/Turma selecionada/gi, 'Selected class')
+            .replace(/Aluno selecionado/gi, 'Selected student')
+            .replace(/Turma:/gi, 'Class:')
+            .replace(/Aluno:/gi, 'Student:');
+    }
+    traduzirEscopo();
+    document.addEventListener('codecop:idiomaAlterado', traduzirEscopo);
+});
+</script>
+
+<!-- Tradução dos textos dinâmicos do gráfico enviados pelo Django -->
+<script>
+(function () {
+    const traducoesGrafico = {
+        "Média mensal das notas": "Monthly average grades",
+        "Média das correções concluídas, normalizada para uma escala de 0 a 10.": "Average of completed assessments, normalized to a scale from 0 to 10.",
+        "Média das avaliações": "Assessment average"
+    };
+
+    function atualizarGraficoIdioma() {
+        const idioma = localStorage.getItem("codecop-idioma") || "pt";
+        document.querySelectorAll(".grafico-texto-dinamico[data-pt]").forEach(function (elemento) {
+            const original = elemento.dataset.pt;
+            elemento.textContent = idioma === "en"
+                ? (traducoesGrafico[original.trim()] || original)
+                : original;
+        });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", atualizarGraficoIdioma);
+    } else {
+        atualizarGraficoIdioma();
+    }
+    document.addEventListener("codecop:idiomaAlterado", atualizarGraficoIdioma);
+})();
+</script>
+
+{% endblock %}

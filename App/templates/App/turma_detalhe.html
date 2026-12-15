@@ -1,0 +1,357 @@
+{% extends "App/homeprofessor.html" %}
+{% load static %}
+
+
+{% block title %}
+    CODECOP - {{ turma.nome }}
+{% endblock %}
+
+
+{% block active_turmas %}
+    active
+{% endblock %}
+
+
+{% block main %}
+
+<div class="criar-atividade-page">
+
+    <!-- =========================================
+         CABEÇALHO
+    ========================================== -->
+
+    <div class="criar-atividade-header">
+
+        <h2>
+            {{ turma.nome|upper }}
+        </h2>
+
+        <p>
+
+            {{ turma.ano_semestre }} ·
+
+            <span
+                data-pt="código de acesso"
+                data-en="access code"
+            >
+                código de acesso
+            </span>
+
+            <strong>
+                {{ turma.codigo_acesso|default:"—" }}
+            </strong>
+
+        </p>
+
+    </div>
+
+
+    <!-- =========================================
+         MENSAGENS
+    ========================================== -->
+
+    {% if messages %}
+
+        <div class="messages">
+
+            {% for message in messages %}
+
+                <p>
+                    {{ message }}
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- =========================================
+         INFORMAÇÕES DA TURMA
+    ========================================== -->
+
+    {% if turma.descricao %}
+
+        <div class="turma-detalhe-descricao">
+
+            <p>
+                {{ turma.descricao }}
+            </p>
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- =========================================
+         AÇÕES DA TURMA
+    ========================================== -->
+
+    <div class="turma-detalhe-acoes">
+
+        <!-- EDITAR TURMA -->
+
+        <a
+            href="{% url 'editar_turma' turma.id_turma %}"
+            class="turma-btn-editar"
+            data-pt="Editar turma"
+            data-en="Edit class"
+        >
+            Editar turma
+        </a>
+
+
+        <!-- EXCLUIR TURMA -->
+
+        <form
+            method="POST"
+            action="{% url 'excluir_turma' turma.id_turma %}"
+            id="form-excluir-turma-detalhe-{{ turma.id_turma }}"
+        >
+
+            {% csrf_token %}
+
+            <button
+                type="button"
+                class="turma-btn-excluir abrir-modal-exclusao"
+                data-form-id="form-excluir-turma-detalhe-{{ turma.id_turma }}"
+                data-tipo-exclusao="turma"
+                data-nome="{{ turma.nome|escape }}"
+                data-pt="Excluir turma"
+                data-en="Delete class"
+            >
+                Excluir turma
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- =========================================
+         LISTA DE ALUNOS
+    ========================================== -->
+
+    <div class="turmas-lista-header">
+
+        <h3
+            data-pt="ALUNOS MATRICULADOS"
+            data-en="ENROLLED STUDENTS"
+        >
+            ALUNOS MATRICULADOS
+        </h3>
+
+        <span>
+
+            {{ lista_alunos|length }}
+
+            <span
+                data-pt="aluno(s)"
+                data-en="student(s)"
+            >
+                aluno(s)
+            </span>
+
+        </span>
+
+    </div>
+
+
+    {% if lista_alunos %}
+
+        <section class="alunos-tabela alunos-tabela-com-acoes">
+
+            <!-- =====================================
+                 CABEÇALHO DA TABELA
+            ====================================== -->
+
+            <div class="alunos-tabela-header">
+
+                <span
+                    data-pt="ALUNO"
+                    data-en="STUDENT"
+                >
+                    ALUNO
+                </span>
+
+                <span
+                    data-pt="ENTROU EM"
+                    data-en="JOINED ON"
+                >
+                    ENTROU EM
+                </span>
+
+                <span
+                    data-pt="ENTREGUES"
+                    data-en="SUBMITTED"
+                >
+                    ENTREGUES
+                </span>
+
+                <span
+                    data-pt="PENDENTES"
+                    data-en="PENDING"
+                >
+                    PENDENTES
+                </span>
+
+                <span
+                    data-pt="AÇÕES"
+                    data-en="ACTIONS"
+                >
+                    AÇÕES
+                </span>
+
+            </div>
+
+
+            <!-- =====================================
+                 ALUNOS
+            ====================================== -->
+
+            {% for item in lista_alunos %}
+
+                <div class="alunos-tabela-row">
+
+                    <!-- NOME -->
+
+                    <span class="aluno-email">
+
+                        {{ item.aluno.nome_completo|default:item.aluno.email }}
+
+                    </span>
+
+
+                    <!-- DATA DE ENTRADA -->
+
+                    <span>
+
+                        {{ item.data_ingresso|date:"d/m/Y" }}
+
+                    </span>
+
+
+                    <!-- ENTREGUES -->
+
+                    <span>
+
+                        {{ item.enviados }}
+
+                        <span
+                            data-pt="de"
+                            data-en="of"
+                        >
+                            de
+                        </span>
+
+                        {{ total_atividades }}
+
+                    </span>
+
+
+                    <!-- PENDENTES -->
+
+                    <span
+                        class="{% if item.pendentes %}aluno-pendente{% endif %}"
+                    >
+                        {{ item.pendentes }}
+                    </span>
+
+
+                    <!-- =================================
+                         REMOVER ALUNO
+                    ================================== -->
+
+                    <div class="aluno-acoes">
+
+                        <form
+                            method="POST"
+                            action="{% url 'remover_aluno_turma' turma.id_turma item.aluno.id_usuario %}"
+                            id="form-remover-aluno-{{ turma.id_turma }}-{{ item.aluno.id_usuario }}"
+                        >
+
+                            {% csrf_token %}
+
+                            <button
+                                type="button"
+                                class="btn-remover-aluno abrir-modal-exclusao"
+                                data-form-id="form-remover-aluno-{{ turma.id_turma }}-{{ item.aluno.id_usuario }}"
+                                data-tipo-exclusao="aluno"
+                                data-nome="{{ item.aluno.nome_completo|default:item.aluno.email|escape }}"
+                                data-turma="{{ turma.nome|escape }}"
+                                data-pt="Remover"
+                                data-en="Remove"
+                            >
+                                Remover
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+
+    {% else %}
+
+        <!-- =========================================
+             NENHUM ALUNO
+        ========================================== -->
+
+        <div class="turmas-vazio">
+
+            <p>
+
+                <span
+                    data-pt="Nenhum aluno entrou ainda. Passe o código"
+                    data-en="No students have joined yet. Share the code"
+                >
+                    Nenhum aluno entrou ainda. Passe o código
+                </span>
+
+                <strong>
+                    {{ turma.codigo_acesso|default:"—" }}
+                </strong>
+
+                <span
+                    data-pt="para a turma."
+                    data-en="with the class."
+                >
+                    para a turma.
+                </span>
+
+            </p>
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- =========================================
+         VOLTAR
+    ========================================== -->
+
+    <div class="atividade-form-actions">
+
+        <a
+            href="{% url 'turmas_professor' %}"
+            class="btn-cancelar"
+            data-pt="VOLTAR"
+            data-en="BACK"
+        >
+            VOLTAR
+        </a>
+
+    </div>
+
+</div>
+
+
+{% include "App/partials/modal_confirmacao_exclusao.html" %}
+
+{% endblock %}

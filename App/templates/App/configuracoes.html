@@ -1,0 +1,850 @@
+{% extends base_template %}
+{% load static %}
+
+{% block title %}
+Configurações | CODECOP
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'app/css/configuracoes.css' %}">
+{% endblock %}
+
+{% block active_configuracoes %}
+active
+{% endblock %}
+
+{% block main %}
+
+<div class="config-page">
+
+    <div class="config-container">
+
+
+        <!-- =====================================================
+             CABEÇALHO
+        ====================================================== -->
+
+        <header class="config-header">
+
+            <h1
+                data-pt="Configurações"
+                data-en="Settings"
+            >
+                Configurações
+            </h1>
+
+            <p
+                data-pt="Personalize sua conta e suas preferências."
+                data-en="Customize your account and preferences."
+            >
+                Personalize sua conta e suas preferências.
+            </p>
+
+        </header>
+
+
+        <!-- =====================================================
+             MENSAGENS DO DJANGO
+        ====================================================== -->
+
+        {% if messages %}
+
+            <div class="config-messages">
+
+                {% for message in messages %}
+
+                    <div class="config-message {{ message.tags }}">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- =====================================================
+             PREFERÊNCIAS
+        ====================================================== -->
+
+        <section class="config-section">
+
+            <h3
+                class="config-section-title"
+                data-pt="Preferências"
+                data-en="Preferences"
+            >
+                Preferências
+            </h3>
+
+
+            <!-- =================================================
+                 APARÊNCIA
+            ================================================== -->
+
+            <div class="config-card">
+
+                <div class="config-card-heading">
+
+                    <h2
+                        data-pt="Aparência"
+                        data-en="Appearance"
+                    >
+                        Aparência
+                    </h2>
+
+                    <p
+                        data-pt="Escolha como o CODECOP será exibido."
+                        data-en="Choose how CODECOP will be displayed."
+                    >
+                        Escolha como o CODECOP será exibido.
+                    </p>
+
+                </div>
+
+
+                <div class="config-option">
+
+                    <div class="config-option-text">
+
+                        <strong
+                            data-pt="Tema do sistema"
+                            data-en="System theme"
+                        >
+                            Tema do sistema
+                        </strong>
+
+                        <span
+                            data-pt="Escolha entre o modo claro e o modo escuro."
+                            data-en="Choose between light mode and dark mode."
+                        >
+                            Escolha entre o modo claro e o modo escuro.
+                        </span>
+
+                    </div>
+
+
+                    <div class="config-theme-buttons">
+
+                        <button
+                            type="button"
+                            id="tema-claro"
+                            class="config-theme-button"
+                            data-pt="Claro"
+                            data-en="Light"
+                        >
+                            Claro
+                        </button>
+
+                        <button
+                            type="button"
+                            id="tema-escuro"
+                            class="config-theme-button"
+                            data-pt="Escuro"
+                            data-en="Dark"
+                        >
+                            Escuro
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 IDIOMA
+            ================================================== -->
+
+            <div class="config-card config-card-spacing">
+
+                <div class="config-card-heading">
+
+                    <h2
+                        data-pt="Idioma"
+                        data-en="Language"
+                    >
+                        Idioma
+                    </h2>
+
+                    <p
+                        data-pt="Escolha o idioma utilizado no sistema."
+                        data-en="Choose the language used in the system."
+                    >
+                        Escolha o idioma utilizado no sistema.
+                    </p>
+
+                </div>
+
+
+                <div class="config-option">
+
+                    <div class="config-option-text">
+
+                        <strong
+                            data-pt="Idioma do sistema"
+                            data-en="System language"
+                        >
+                            Idioma do sistema
+                        </strong>
+
+                        <span
+                            data-pt="A preferência será utilizada nas páginas do CODECOP."
+                            data-en="This preference will be used on CODECOP pages."
+                        >
+                            A preferência será utilizada nas páginas do CODECOP.
+                        </span>
+
+                    </div>
+
+
+                    <select
+                        id="idioma"
+                        class="config-select"
+                        aria-label="Idioma"
+                    >
+                        <option value="pt">
+                            Português
+                        </option>
+
+                        <option value="en">
+                            English
+                        </option>
+                    </select>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             INFORMAÇÕES DA CONTA
+        ====================================================== -->
+
+        <section class="config-section">
+
+            <h3
+                class="config-section-title"
+                data-pt="Perfil"
+                data-en="Profile"
+            >
+                Perfil
+            </h3>
+
+
+            <div class="config-card">
+
+                <div class="config-card-heading">
+
+                    <h2
+                        data-pt="Informações da conta"
+                        data-en="Account information"
+                    >
+                        Informações da conta
+                    </h2>
+
+                    <p
+                        data-pt="Altere sua foto e suas informações pessoais."
+                        data-en="Change your photo and personal information."
+                    >
+                        Altere sua foto e suas informações pessoais.
+                    </p>
+
+                </div>
+
+
+                <form
+                    method="POST"
+                    enctype="multipart/form-data"
+                    class="config-form"
+                >
+
+                    {% csrf_token %}
+
+
+                    <!-- =============================================
+                         ERROS GERAIS
+                    ============================================== -->
+
+                    {% if form.non_field_errors %}
+
+                        <div class="config-form-error">
+
+                            {% for error in form.non_field_errors %}
+                                <p>{{ error }}</p>
+                            {% endfor %}
+
+                        </div>
+
+                    {% endif %}
+
+
+                    <!-- =============================================
+                         FOTO DE PERFIL
+                         SOMENTE UMA VEZ
+                    ============================================== -->
+
+                    <div class="config-photo-row">
+
+                        <div class="config-photo">
+
+                            {% if perfil and perfil.foto_perfil %}
+
+                                <img
+                                    id="preview-foto-perfil"
+                                    src="{{ perfil.foto_perfil.url }}"
+                                    alt="Foto de perfil"
+                                >
+
+                            {% else %}
+
+                                <img
+                                    id="preview-foto-perfil"
+                                    src="{% static 'imagens/perfil.svg' %}"
+                                    alt="Foto de perfil"
+                                >
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <div class="config-photo-content">
+
+                            <strong
+                                data-pt="Foto de perfil"
+                                data-en="Profile picture"
+                            >
+                                Foto de perfil
+                            </strong>
+
+                            <p
+                                data-pt="Escolha uma imagem para utilizar no seu perfil."
+                                data-en="Choose an image to use as your profile picture."
+                            >
+                                Escolha uma imagem para utilizar no seu perfil.
+                            </p>
+
+
+                            <div class="config-file-wrapper">
+
+                                {{ form.foto_perfil }}
+
+                            </div>
+
+
+                            {% for error in form.foto_perfil.errors %}
+
+                                <span class="config-field-error">
+                                    {{ error }}
+                                </span>
+
+                            {% endfor %}
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- =============================================
+                         CAMPOS
+                    ============================================== -->
+
+                    <div class="config-form-grid">
+
+
+                        <!-- NOME -->
+
+                        <div class="config-form-field">
+
+                            <label for="{{ form.nome_completo.id_for_label }}">
+
+                                <span
+                                    data-pt="Nome completo"
+                                    data-en="Full name"
+                                >
+                                    Nome completo
+                                </span>
+
+                            </label>
+
+                            {{ form.nome_completo }}
+
+                            {% for error in form.nome_completo.errors %}
+                                <span class="config-field-error">
+                                    {{ error }}
+                                </span>
+                            {% endfor %}
+
+                        </div>
+
+
+                        <!-- E-MAIL -->
+
+                        <div class="config-form-field">
+
+                            <label for="{{ form.email.id_for_label }}">
+
+                                <span
+                                    data-pt="E-mail"
+                                    data-en="Email"
+                                >
+                                    E-mail
+                                </span>
+
+                            </label>
+
+                            {{ form.email }}
+
+                            {% for error in form.email.errors %}
+                                <span class="config-field-error">
+                                    {{ error }}
+                                </span>
+                            {% endfor %}
+
+                        </div>
+
+
+                        <!-- CPF -->
+
+                        <div class="config-form-field">
+
+                            <label for="{{ form.cpf.id_for_label }}">
+
+                                <span
+                                    data-pt="CPF"
+                                    data-en="CPF"
+                                >
+                                    CPF
+                                </span>
+
+                            </label>
+
+                            {{ form.cpf }}
+
+                            {% for error in form.cpf.errors %}
+                                <span class="config-field-error">
+                                    {{ error }}
+                                </span>
+                            {% endfor %}
+
+                        </div>
+
+
+                        <!-- ENDEREÇO -->
+
+                        <div class="config-form-field">
+
+                            <label for="{{ form.endereco.id_for_label }}">
+
+                                <span
+                                    data-pt="Endereço"
+                                    data-en="Address"
+                                >
+                                    Endereço
+                                </span>
+
+                            </label>
+
+                            {{ form.endereco }}
+
+                            {% for error in form.endereco.errors %}
+                                <span class="config-field-error">
+                                    {{ error }}
+                                </span>
+                            {% endfor %}
+
+                        </div>
+
+
+                        <!-- =========================================
+                             CAMPOS SOMENTE PARA ALUNO
+                        ========================================== -->
+
+                        {% if perfil and perfil.tipo_perfil == "aluno" %}
+
+                            <div class="config-form-field">
+
+                                <label for="{{ form.nome_responsavel.id_for_label }}">
+
+                                    <span
+                                        data-pt="Nome do responsável"
+                                        data-en="Guardian name"
+                                    >
+                                        Nome do responsável
+                                    </span>
+
+                                </label>
+
+                                {{ form.nome_responsavel }}
+
+                                {% for error in form.nome_responsavel.errors %}
+                                    <span class="config-field-error">
+                                        {{ error }}
+                                    </span>
+                                {% endfor %}
+
+                            </div>
+
+
+                            <div class="config-form-field">
+
+                                <label for="{{ form.telefone_responsavel.id_for_label }}">
+
+                                    <span
+                                        data-pt="Telefone do responsável"
+                                        data-en="Guardian phone"
+                                    >
+                                        Telefone do responsável
+                                    </span>
+
+                                </label>
+
+                                {{ form.telefone_responsavel }}
+
+                                {% for error in form.telefone_responsavel.errors %}
+                                    <span class="config-field-error">
+                                        {{ error }}
+                                    </span>
+                                {% endfor %}
+
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- =============================================
+                         SALVAR
+                    ============================================== -->
+
+                    <div class="config-form-actions">
+
+                        <button
+                            type="submit"
+                            class="config-save-button"
+                            data-pt="Salvar alterações"
+                            data-en="Save changes"
+                        >
+                            Salvar alterações
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             CONTA
+        ====================================================== -->
+
+        <section class="config-section">
+
+            <h3
+                class="config-section-title"
+                data-pt="Conta"
+                data-en="Account"
+            >
+                Conta
+            </h3>
+
+
+            <div class="config-card">
+
+                <div class="config-logout-row">
+
+                    <div class="config-logout-text">
+
+                        <strong
+                            data-pt="Sair da conta"
+                            data-en="Sign out"
+                        >
+                            Sair da conta
+                        </strong>
+
+                        <span
+                            data-pt="Encerre sua sessão atual no CODECOP."
+                            data-en="End your current CODECOP session."
+                        >
+                            Encerre sua sessão atual no CODECOP.
+                        </span>
+
+                    </div>
+
+
+                    <a
+                        href="{% url 'logout' %}"
+                        class="config-logout-button"
+                        data-pt="Sair"
+                        data-en="Sign out"
+                    >
+                        Sair
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     JAVASCRIPT ESPECÍFICO DAS CONFIGURAÇÕES
+========================================================== -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const botaoClaro =
+        document.getElementById("tema-claro");
+
+    const botaoEscuro =
+        document.getElementById("tema-escuro");
+
+    const idiomaSelect =
+        document.getElementById("idioma");
+
+    const inputFoto =
+        document.getElementById("id_foto_perfil");
+
+    const previewFoto =
+        document.getElementById("preview-foto-perfil");
+
+
+    /* =====================================================
+       TEMA
+    ====================================================== */
+
+    const temaAtual =
+        localStorage.getItem("codecop-tema") || "claro";
+
+
+    function atualizarBotoesTema(tema) {
+
+        if (botaoClaro) {
+            botaoClaro.classList.toggle(
+                "active",
+                tema === "claro"
+            );
+        }
+
+        if (botaoEscuro) {
+            botaoEscuro.classList.toggle(
+                "active",
+                tema === "escuro"
+            );
+        }
+
+    }
+
+
+    atualizarBotoesTema(temaAtual);
+
+
+    if (botaoClaro) {
+
+        botaoClaro.addEventListener("click", function () {
+
+            localStorage.setItem(
+                "codecop-tema",
+                "claro"
+            );
+
+
+            if (typeof alterarTema === "function") {
+
+                alterarTema("claro");
+
+            } else {
+
+                document.body.classList.remove(
+                    "dark-mode"
+                );
+
+            }
+
+
+            atualizarBotoesTema("claro");
+
+        });
+
+    }
+
+
+    if (botaoEscuro) {
+
+        botaoEscuro.addEventListener("click", function () {
+
+            localStorage.setItem(
+                "codecop-tema",
+                "escuro"
+            );
+
+
+            if (typeof alterarTema === "function") {
+
+                alterarTema("escuro");
+
+            } else {
+
+                document.body.classList.add(
+                    "dark-mode"
+                );
+
+            }
+
+
+            atualizarBotoesTema("escuro");
+
+        });
+
+    }
+
+
+    /* =====================================================
+       IDIOMA
+    ====================================================== */
+
+    const idiomaAtual =
+        localStorage.getItem("codecop-idioma") || "pt";
+
+
+    if (idiomaSelect) {
+        idiomaSelect.value = idiomaAtual;
+    }
+
+
+    function aplicarIdiomaLocal(idioma) {
+
+        document
+            .querySelectorAll("[data-pt][data-en]")
+            .forEach(function (elemento) {
+
+                if (idioma === "en") {
+                    elemento.textContent =
+                        elemento.dataset.en;
+                } else {
+                    elemento.textContent =
+                        elemento.dataset.pt;
+                }
+
+            });
+
+    }
+
+
+    if (typeof alterarIdioma === "function") {
+
+        alterarIdioma(idiomaAtual);
+
+    } else {
+
+        aplicarIdiomaLocal(idiomaAtual);
+
+    }
+
+
+    if (idiomaSelect) {
+
+        idiomaSelect.addEventListener(
+            "change",
+            function () {
+
+                const idioma =
+                    this.value;
+
+
+                localStorage.setItem(
+                    "codecop-idioma",
+                    idioma
+                );
+
+
+                if (
+                    typeof alterarIdioma
+                    === "function"
+                ) {
+
+                    alterarIdioma(idioma);
+
+                } else {
+
+                    aplicarIdiomaLocal(idioma);
+
+                }
+
+            }
+        );
+
+    }
+
+
+    /* =====================================================
+       PREVIEW DA FOTO
+    ====================================================== */
+
+    if (inputFoto && previewFoto) {
+
+        inputFoto.addEventListener(
+            "change",
+            function () {
+
+                const arquivo =
+                    this.files &&
+                    this.files[0];
+
+
+                if (!arquivo) {
+                    return;
+                }
+
+
+                if (
+                    !arquivo.type.startsWith("image/")
+                ) {
+                    return;
+                }
+
+
+                const reader =
+                    new FileReader();
+
+
+                reader.onload =
+                    function (event) {
+
+                        previewFoto.src =
+                            event.target.result;
+
+                    };
+
+
+                reader.readAsDataURL(
+                    arquivo
+                );
+
+            }
+        );
+
+    }
+
+});
+
+</script>
+
+{% endblock %}

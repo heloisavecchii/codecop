@@ -1,0 +1,36 @@
+.chat-ia-page { width:100%;max-width:1130px;margin:0 auto;color:#27212e;font-family:Poppins,sans-serif; }
+.chat-ia-heading {display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:23px}
+.chat-ia-eyebrow {font-size:10px;color:#8500bb;font-weight:800;letter-spacing:.1em}
+.chat-ia-heading h2 {font-weight:800;font-size:clamp(27px,4vw,42px);letter-spacing:-.04em;margin:7px 0;color:#26152d}
+.chat-ia-heading p {color:#756d7a;font-size:12px;line-height:1.7}
+.chat-ia-status {border:1px solid #e3d6e8;border-radius:30px;padding:10px 14px;font-size:10px;font-weight:800;white-space:nowrap;background:#fff}
+.chat-ia-dot {display:inline-block;width:8px;height:8px;border-radius:50%;background:#7f00b8;margin-right:5px}
+.chat-ia-panel {border:1px solid #dfd4e6;border-radius:20px;background:#fff;box-shadow:0 15px 35px #2e0a3a12;overflow:hidden}
+.chat-ia-panel-top {display:flex;align-items:center;gap:12px;padding:16px 22px;border-bottom:1px solid #ede6f1}
+.chat-ia-avatar {background:linear-gradient(135deg,#260631,#9700d7);color:white;border-radius:12px;font-weight:800;padding:13px 10px;font-size:15px}
+.chat-ia-panel-title {display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+.chat-ia-panel-title strong{font-size:13px}.chat-ia-panel-title span{font-size:10px;color:#81748a}
+.chat-ia-clear {border:1px solid #ddd0e6;background:#faf7fc;color:#5f3473;border-radius:10px;padding:11px 14px;font-size:10px;font-weight:700;cursor:pointer}
+.chat-ia-messages {height:clamp(300px,49vh,520px);overflow-y:auto;padding:25px 22px;display:flex;flex-direction:column;gap:14px;background:linear-gradient(#fff,#fcf9fd)}
+.chat-ia-message {display:flex;max-width:87%}.chat-ia-message.user {align-self:flex-end}.chat-ia-message.assistant {align-self:flex-start}
+.chat-ia-bubble{padding:13px 16px;border-radius:15px;background:#f0e9f5;color:#30203c;font-size:12px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
+.chat-ia-message.user .chat-ia-bubble{background:#690099;color:#fff;border-bottom-right-radius:4px}
+.chat-ia-message.assistant .chat-ia-bubble{border-bottom-left-radius:4px}
+.chat-ia-sugestoes{display:flex;gap:8px;padding:14px 20px 3px;flex-wrap:wrap}
+.chat-ia-sugestoes button{border:1px solid #ded1e6;border-radius:50px;background:#fcf9fd;padding:8px 12px;color:#6a287d;font-size:10px;font-family:inherit;cursor:pointer}
+.chat-ia-form {display:flex;align-items:end;gap:10px;padding:14px 20px 7px}
+.chat-ia-form textarea{flex:1;min-width:0;resize:vertical;min-height:55px;max-height:180px;padding:13px;border:1px solid #d9cde2;border-radius:12px;font:12px/1.6 Poppins,sans-serif;outline:none;background:#fff;color:#30203c}
+.chat-ia-form textarea:focus{border-color:#8c00d9;box-shadow:0 0 0 3px #8c00d91a}
+.chat-ia-form button{height:55px;padding:0 22px;border:0;border-radius:12px;color:#fff;background:linear-gradient(135deg,#54006f,#9400cf);cursor:pointer;font:700 11px Poppins,sans-serif}
+.chat-ia-form button:disabled{opacity:.65;cursor:wait}.chat-ia-error{padding:0 20px;color:#b92f46;font-size:11px}
+.chat-ia-note{padding:10px 20px 17px;font-size:10px;color:#827987}.chat-ia-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+html[data-theme="escuro"] .chat-ia-page{color:#f4eff8}
+html[data-theme="escuro"] .chat-ia-heading h2{color:#f5eafa}
+html[data-theme="escuro"] .chat-ia-heading p,html[data-theme="escuro"] .chat-ia-panel-title span,html[data-theme="escuro"] .chat-ia-note{color:#bcb0c9}
+html[data-theme="escuro"] .chat-ia-panel,html[data-theme="escuro"] .chat-ia-status {background:#211b2b;border-color:#45364f;color:#f8effd}
+html[data-theme="escuro"] .chat-ia-panel-top{border-color:#45364f}
+html[data-theme="escuro"] .chat-ia-messages{background:linear-gradient(#221a2c,#1b1725)}
+html[data-theme="escuro"] .chat-ia-message.assistant .chat-ia-bubble{background:#382b48;color:#f1e6fa}
+html[data-theme="escuro"] .chat-ia-clear,html[data-theme="escuro"] .chat-ia-sugestoes button{background:#30263b;color:#e9cefa;border-color:#554360}
+html[data-theme="escuro"] .chat-ia-form textarea{background:#181420;color:#f4edfa;border-color:#554360}
+@media(max-width:650px){.chat-ia-heading{align-items:start;flex-direction:column}.chat-ia-panel-top{padding:13px}.chat-ia-messages{padding:16px;height:45vh}.chat-ia-form{padding:12px}.chat-ia-form button{padding:0 13px}.chat-ia-message{max-width:95%}}

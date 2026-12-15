@@ -1,0 +1,1075 @@
+{% extends "App/homeprofessor.html" %}
+{% load static %}
+
+{% block title %}
+    {% if modo_edicao %}CODECOP - Editar Atividade{% else %}CODECOP - Criar Atividade{% endif %}
+{% endblock %}
+
+{% block active_criar %}
+    {% if not modo_edicao %}active{% endif %}
+{% endblock %}
+
+{% block active_atividades %}
+    {% if modo_edicao %}active{% endif %}
+{% endblock %}
+
+{% block main %}
+
+<style>
+
+    /* =========================================================
+       PÁGINA
+       ========================================================= */
+
+    .criar-atividade-page {
+        width: 100%;
+    }
+
+
+    /* =========================================================
+       CABEÇALHO
+       ========================================================= */
+
+    .criar-atividade-header {
+        position: relative;
+
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+
+        gap: 25px;
+
+        margin-bottom: 28px;
+    }
+
+
+    .criar-atividade-header-texto {
+        max-width: 760px;
+    }
+
+
+    .criar-atividade-kicker {
+        display: inline-block;
+
+        margin-bottom: 8px;
+
+        color: #7f00b8;
+
+        font-family: 'Poppins', sans-serif;
+
+        font-size: 9px;
+        font-weight: 800;
+
+        letter-spacing: .10em;
+
+        text-transform: uppercase;
+    }
+
+
+    .criar-atividade-header h2 {
+        margin: 0;
+
+        color: #1f1d22;
+
+        font-family: 'Poppins', sans-serif;
+
+        font-size: 40px;
+        font-weight: 800;
+
+        line-height: 1;
+
+        letter-spacing: -0.04em;
+    }
+
+
+    .criar-atividade-header p {
+        margin: 13px 0 0;
+
+        max-width: 650px;
+
+        color: #77717c;
+
+        font-family: 'Poppins', sans-serif;
+
+        font-size: 12px;
+
+        line-height: 1.7;
+    }
+
+
+    /* detalhe lateral */
+
+    .criar-atividade-header-detalhe {
+        width: 66px;
+        height: 66px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        flex-shrink: 0;
+
+        border-radius: 18px;
+
+        background:
+            linear-gradient(
+                135deg,
+                #2b073f,
+                #70009d,
+                #9700dc
+            );
+
+        color: #ffffff;
+
+        font-family: 'Poppins', sans-serif;
+
+        font-size: 26px;
+        font-weight: 700;
+
+        box-shadow:
+            0 10px 22px rgba(77, 5, 104, .18);
+
+        transition:
+            transform .25s ease,
+            box-shadow .25s ease;
+    }
+
+
+    .criar-atividade-header-detalhe:hover {
+        transform:
+            translateY(-4px)
+            rotate(3deg);
+
+        box-shadow:
+            0 15px 28px rgba(77, 5, 104, .24);
+    }
+
+
+    /* =========================================================
+       CARD PRINCIPAL
+       ========================================================= */
+
+    .criar-atividade-card {
+        position: relative;
+
+        width: 100%;
+
+        padding: 32px 34px 30px;
+
+        overflow: hidden;
+
+        background: #ffffff;
+
+        border: 1px solid #e3dce6;
+
+        border-radius: 18px;
+
+        box-shadow:
+            0 10px 26px rgba(37, 16, 46, .055);
+
+        transition:
+            box-shadow .28s ease,
+            border-color .28s ease;
+    }
+
+
+    .criar-atividade-card:hover {
+        border-color: #d4c3dc;
+
+        box-shadow:
+            0 15px 32px rgba(37, 16, 46, .08);
+    }
+
+
+    .criar-atividade-card::before {
+        content: "";
+
+        position: absolute;
+
+        top: 0;
+        left: 0;
+
+        width: 100%;
+        height: 5px;
+
+        background:
+            linear-gradient(
+                90deg,
+                #240530,
+                #570075,
+                #9500dc
+            );
+    }
+
+
+    /* =========================================================
+       FORMULÁRIO
+       ========================================================= */
+
+    .atividade-form-row {
+        display: grid;
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 18px;
+    }
+
+
+    .atividade-form-group {
+        flex: 1;
+
+        margin-bottom: 19px;
+    }
+
+
+    .atividade-form-group label {
+        display: block;
+
+        margin-bottom: 7px;
+
+        color: #5f5664;
+
+        font-family: 'Poppins', sans-serif;
+
+        font-size: 9px;
+        font-weight: 800;
+
+        letter-spacing: .035em;
+
+        text-transform: uppercase;
+    }
+
+
+    .atividade-form-group input,
+    .atividade-form-group textarea,
+    .atividade-form-group select {
+        width: 100%;
+
+        border: 1px solid #d9d6dd;
+
+        border-radius: 9px;
+
+        background: #ffffff;
+
+        color: #353139;
+
+        font-family: 'Poppins', sans-serif;
+
+        font-size: 11px;
+
+        outline: none;
+
+        transition:
+            border-color .2s ease,
+            box-shadow .2s ease,
+            background-color .2s ease;
+    }
+
+
+    .atividade-form-group input,
+    .atividade-form-group select {
+        min-height: 47px;
+
+        padding: 0 13px;
+    }
+
+
+    .atividade-form-group textarea {
+        min-height: 125px;
+
+        resize: vertical;
+
+        padding: 13px;
+    }
+
+
+    .atividade-form-group input::placeholder,
+    .atividade-form-group textarea::placeholder {
+        color: #aaa5ae;
+    }
+
+
+    .atividade-form-group input:focus,
+    .atividade-form-group textarea:focus,
+    .atividade-form-group select:focus {
+        border-color: #8c00d9;
+
+        background: #ffffff;
+
+        box-shadow:
+            0 0 0 3px rgba(140, 0, 217, .08);
+    }
+
+
+    /* =========================================================
+       ERROS
+       ========================================================= */
+
+    .field-errors {
+        display: flex;
+
+        flex-direction: column;
+
+        gap: 3px;
+
+        margin-top: 5px;
+    }
+
+
+    .field-errors span,
+    .form-errors p {
+        color: #b42e3d;
+
+        font-family: 'Poppins', sans-serif;
+
+        font-size: 9px;
+    }
+
+
+    .messages {
+        margin-bottom: 18px;
+    }
+
+
+    .messages p {
+        margin: 0;
+
+        padding: 12px 14px;
+
+        border: 1px solid #decde6;
+
+        border-left: 4px solid #7f00b8;
+
+        border-radius: 9px;
+
+        background: #fbf7fd;
+
+        color: #5f5664;
+
+        font-size: 10px;
+    }
+
+
+    /* =========================================================
+       ARQUIVO
+       ========================================================= */
+
+    .atividade-form-group input[type="file"] {
+        min-height: 70px;
+
+        display: flex;
+
+        align-items: center;
+
+        padding: 10px;
+
+        border: 1px solid #ddd8e0;
+
+        border-radius: 10px;
+
+        background: #fafafa;
+    }
+
+
+    .atividade-form-group input[type="file"]::file-selector-button {
+        min-height: 40px;
+
+        margin-right: 14px;
+
+        padding: 0 16px;
+
+        border: 0;
+
+        border-radius: 8px;
+
+        background:
+            linear-gradient(
+                135deg,
+                #490561,
+                #7c00b4,
+                #9500de
+            );
+
+        color: #ffffff;
+
+        font-family: 'Poppins', sans-serif;
+
+        font-size: 9px;
+        font-weight: 700;
+
+        cursor: pointer;
+
+        transition:
+            transform .2s ease,
+            filter .2s ease;
+    }
+
+
+    .atividade-form-group input[type="file"]::file-selector-button:hover {
+        filter: brightness(1.08);
+    }
+
+
+    /* =========================================================
+       ÁREA INFORMATIVA
+       ========================================================= */
+
+    .atividade-upload-info {
+        display: flex;
+
+        align-items: center;
+
+        gap: 14px;
+
+        margin-top: -2px;
+        margin-bottom: 22px;
+
+        padding: 14px 16px;
+
+        border: 1px solid #e4dce8;
+
+        border-radius: 11px;
+
+        background: #faf9fb;
+    }
+
+
+    .atividade-upload-icon {
+        width: 38px;
+        height: 38px;
+
+        display: flex;
+
+        align-items: center;
+        justify-content: center;
+
+        flex-shrink: 0;
+
+        border-radius: 9px;
+
+        background:
+            linear-gradient(
+                135deg,
+                #f1e3f8,
+                #e6cff1
+            );
+    }
+
+
+    .atividade-upload-icon img {
+        width: 18px;
+        height: 18px;
+
+        object-fit: contain;
+    }
+
+
+    .atividade-upload-info strong {
+        display: block;
+
+        margin-bottom: 2px;
+
+        color: #433848;
+
+        font-size: 10px;
+        font-weight: 700;
+    }
+
+
+    .atividade-upload-info p {
+        margin: 0;
+
+        color: #8a818f;
+
+        font-size: 9px;
+
+        line-height: 1.5;
+    }
+
+
+    /* =========================================================
+       BOTÕES
+       ========================================================= */
+
+    .atividade-form-actions {
+        display: flex;
+
+        justify-content: flex-end;
+
+        gap: 10px;
+
+        margin-top: 6px;
+        padding-top: 22px;
+
+        border-top: 1px solid #ece7ee;
+    }
+
+
+    .btn-cancelar,
+    .atividade-form-actions button {
+        min-height: 44px;
+
+        display: inline-flex;
+
+        align-items: center;
+        justify-content: center;
+
+        padding: 0 20px;
+
+        border-radius: 9px;
+
+        font-family: 'Poppins', sans-serif;
+
+        font-size: 9px;
+        font-weight: 700;
+
+        text-decoration: none;
+
+        cursor: pointer;
+
+        transition:
+            transform .2s ease,
+            box-shadow .2s ease,
+            background-color .2s ease;
+    }
+
+
+    .btn-cancelar {
+        border: 1px solid #d8d3dc;
+
+        background: #ffffff;
+
+        color: #716a76;
+    }
+
+
+    .btn-cancelar:hover {
+        background: #f7f4f8;
+
+        transform: translateY(-2px);
+    }
+
+
+    .atividade-form-actions button {
+        border: 0;
+
+        background:
+            linear-gradient(
+                135deg,
+                #350548,
+                #7100a1,
+                #9700df
+            );
+
+        color: #ffffff;
+
+        box-shadow:
+            0 7px 16px rgba(86, 4, 117, .18);
+    }
+
+
+    .atividade-form-actions button:hover {
+        transform: translateY(-2px);
+
+        box-shadow:
+            0 11px 21px rgba(86, 4, 117, .24);
+    }
+
+
+    /* =========================================================
+       RESPONSIVIDADE
+       ========================================================= */
+
+    @media (max-width: 760px) {
+
+        .criar-atividade-header {
+            flex-direction: column;
+        }
+
+        .criar-atividade-header-detalhe {
+            display: none;
+        }
+
+        .atividade-form-row {
+            grid-template-columns: 1fr;
+        }
+
+        .criar-atividade-card {
+            padding: 26px 20px;
+        }
+
+    }
+
+
+    @media (max-width: 520px) {
+
+        .criar-atividade-header h2 {
+            font-size: 31px;
+        }
+
+        .atividade-form-actions {
+            flex-direction: column;
+        }
+
+        .btn-cancelar,
+        .atividade-form-actions button {
+            width: 100%;
+        }
+
+    }
+
+
+/* Seletor de arquivos bilíngue: input real preservado para o Django */
+.codecop-upload-control { position:relative; display:flex; align-items:center; gap:14px; min-height:70px; width:100%; padding:10px; border:1px solid #ddd8e0; border-radius:10px; background:#fafafa; overflow:hidden; }
+.codecop-upload-control input[type="file"] { position:absolute; inset:0; width:100%; height:100%; min-height:0; margin:0; padding:0; opacity:0; cursor:pointer; z-index:2; }
+.codecop-upload-control:focus-within { outline:2px solid #8c00d9; outline-offset:2px; }
+.codecop-upload-button { display:inline-flex; flex-shrink:0; align-items:center; justify-content:center; min-height:40px; padding:0 16px; border-radius:8px; background:linear-gradient(135deg,#490561,#7c00b4,#9500de); color:#fff; font-size:9px; font-weight:700; }
+.codecop-upload-name { font-size:11px; color:#615968; overflow-wrap:anywhere; }
+html[data-theme="escuro"] .codecop-upload-control { background:#211d2a; border-color:#494055; }
+html[data-theme="escuro"] .codecop-upload-name { color:#eee6f5; }
+@media (max-width:500px) { .codecop-upload-control { gap:10px; flex-wrap:wrap; } }
+</style>
+
+
+<div class="criar-atividade-page">
+
+    <!-- =====================================================
+         CABEÇALHO
+         ===================================================== -->
+
+    <header class="criar-atividade-header">
+
+        <div class="criar-atividade-header-texto">
+
+            <span class="criar-atividade-kicker">
+                <span data-pt="Planejamento acadêmico" data-en="Academic planning">Planejamento acadêmico</span>
+            </span>
+
+            <h2>
+                {% if modo_edicao %}
+                    <span data-pt="EDITAR ATIVIDADE" data-en="EDIT ACTIVITY">EDITAR ATIVIDADE</span>
+                {% else %}
+                    <span data-pt="CRIAR ATIVIDADE" data-en="CREATE ACTIVITY">CRIAR ATIVIDADE</span>
+                {% endif %}
+            </h2>
+
+            <p>
+                {% if modo_edicao %}
+                    <span data-pt="Atualize somente os campos necessários. As alterações serão salvas nesta atividade, sem precisar excluí-la e criá-la novamente." data-en="Update only the fields you need. Changes will be saved to this activity without deleting and recreating it.">Atualize somente os campos necessários. As alterações serão salvas nesta atividade, sem precisar excluí-la e criá-la novamente.</span>
+                {% else %}
+                    <span data-pt="Configure uma nova atividade para sua turma, defina linguagem, prazo, nota e materiais de apoio em um único formulário." data-en="Set up a new activity for your class, define the language, deadline, grade and supporting materials in a single form.">Configure uma nova atividade para sua turma, defina linguagem, prazo, nota e materiais de apoio em um único formulário.</span>
+                {% endif %}
+            </p>
+
+        </div>
+
+
+        <div
+            class="criar-atividade-header-detalhe"
+            aria-hidden="true"
+        >
+            {% if modo_edicao %}✎{% else %}+{% endif %}
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         FORMULÁRIO
+         ===================================================== -->
+
+    <section class="criar-atividade-card">
+
+        <form
+            method="POST"
+            enctype="multipart/form-data"
+        >
+
+            {% csrf_token %}
+
+
+            {% if messages %}
+
+                <div class="messages">
+
+                    {% for message in messages %}
+
+                        <p>
+                            {{ message }}
+                        </p>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+
+            {% if form.non_field_errors %}
+
+                <div class="form-errors">
+
+                    {% for error in form.non_field_errors %}
+
+                        <p>
+                            {{ error }}
+                        </p>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+
+            <!-- NOME DA ATIVIDADE -->
+
+            <div class="atividade-form-group">
+
+                <label for="{{ form.titulo.id_for_label }}">
+                    <span data-pt="NOME DA ATIVIDADE" data-en="ACTIVITY NAME">NOME DA ATIVIDADE</span>
+                </label>
+
+                {{ form.titulo }}
+
+                {% if form.titulo.errors %}
+
+                    <div class="field-errors">
+
+                        {% for error in form.titulo.errors %}
+
+                            <span>
+                                {{ error }}
+                            </span>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- TURMA -->
+
+            <div class="atividade-form-group">
+
+                <label for="{{ form.id_turma.id_for_label }}">
+                    <span data-pt="TURMA" data-en="CLASS">TURMA</span>
+                </label>
+
+                {{ form.id_turma }}
+
+                {% if form.id_turma.errors %}
+
+                    <div class="field-errors">
+
+                        {% for error in form.id_turma.errors %}
+
+                            <span>
+                                {{ error }}
+                            </span>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- DESCRIÇÃO -->
+
+            <div class="atividade-form-group">
+
+                <label for="{{ form.descricao.id_for_label }}">
+                    <span data-pt="DESCRIÇÃO DA ATIVIDADE" data-en="ACTIVITY DESCRIPTION">DESCRIÇÃO DA ATIVIDADE</span>
+                </label>
+
+                {{ form.descricao }}
+
+                {% if form.descricao.errors %}
+
+                    <div class="field-errors">
+
+                        {% for error in form.descricao.errors %}
+
+                            <span>
+                                {{ error }}
+                            </span>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- PRAZO + LINGUAGEM -->
+
+            <div class="atividade-form-row">
+
+                <div class="atividade-form-group">
+
+                    <label for="{{ form.data_entrega.id_for_label }}">
+                        <span data-pt="PRAZO DE ENTREGA" data-en="SUBMISSION DEADLINE">PRAZO DE ENTREGA</span>
+                    </label>
+
+                    {{ form.data_entrega }}
+
+                    {% if form.data_entrega.errors %}
+
+                        <div class="field-errors">
+
+                            {% for error in form.data_entrega.errors %}
+
+                                <span>
+                                    {{ error }}
+                                </span>
+
+                            {% endfor %}
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+
+                <div class="atividade-form-group">
+
+                    <label for="{{ form.id_linguagem.id_for_label }}">
+                        <span data-pt="TIPO DE LINGUAGEM" data-en="LANGUAGE TYPE">TIPO DE LINGUAGEM</span>
+                    </label>
+
+                    {{ form.id_linguagem }}
+
+                    {% if form.id_linguagem.errors %}
+
+                        <div class="field-errors">
+
+                            {% for error in form.id_linguagem.errors %}
+
+                                <span>
+                                    {{ error }}
+                                </span>
+
+                            {% endfor %}
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            <!-- NOTA + LOCAL DE ENVIO -->
+
+            <div class="atividade-form-row">
+
+                <div class="atividade-form-group">
+
+                    <label for="{{ form.nota_maxima.id_for_label }}">
+                        <span data-pt="NOTA MÁXIMA" data-en="MAXIMUM GRADE">NOTA MÁXIMA</span>
+                    </label>
+
+                    {{ form.nota_maxima }}
+
+                    {% if form.nota_maxima.errors %}
+
+                        <div class="field-errors">
+
+                            {% for error in form.nota_maxima.errors %}
+
+                                <span>
+                                    {{ error }}
+                                </span>
+
+                            {% endfor %}
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+
+                <div class="atividade-form-group">
+
+                    <label for="{{ form.local_envio.id_for_label }}">
+                        <span data-pt="LOCAL PARA ENVIAR ARQUIVO" data-en="FILE SUBMISSION LOCATION">LOCAL PARA ENVIAR ARQUIVO</span>
+                    </label>
+
+                    {{ form.local_envio }}
+
+                    {% if form.local_envio.errors %}
+                        <div class="field-errors">
+                            {% for error in form.local_envio.errors %}<span>{{ error }}</span>{% endfor %}
+                        </div>
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            <!-- ARQUIVO -->
+
+            <div class="atividade-form-group">
+
+                <label for="{{ form.arquivo_atividade.id_for_label }}">
+                    <span data-pt="ARQUIVO DA ATIVIDADE" data-en="ACTIVITY FILE">ARQUIVO DA ATIVIDADE</span>
+                </label>
+
+                <div class="codecop-upload-control">
+                    {{ form.arquivo_atividade }}
+                    <span class="codecop-upload-button" aria-hidden="true" data-pt="Escolher arquivo" data-en="Choose file">Escolher arquivo</span>
+                    <span class="codecop-upload-name" aria-hidden="true" data-empty-pt="Nenhum arquivo selecionado" data-empty-en="No file selected">Nenhum arquivo selecionado</span>
+                </div>
+
+                {% if form.arquivo_atividade.errors %}
+                    <div class="field-errors">
+                        {% for error in form.arquivo_atividade.errors %}<span>{{ error }}</span>{% endfor %}
+                    </div>
+                {% endif %}
+
+            </div>
+
+
+            <!-- INFORMAÇÃO DO UPLOAD -->
+
+            <div class="atividade-upload-info">
+
+                <div class="atividade-upload-icon">
+
+                    <img
+                        src="{% static '/imagens/upload_arquivo.svg' %}"
+                        alt="Arquivo"
+                    >
+
+                </div>
+
+
+                <div>
+
+                    <strong>
+                        <span data-pt="Arquivo da atividade" data-en="Activity file">Arquivo da atividade</span>
+                    </strong>
+
+                    <p>
+                        {% if modo_edicao and atividade.arquivo_atividade %}
+                            <span data-pt="Arquivo atual:" data-en="Current file:">Arquivo atual:</span>
+                            <a href="{{ atividade.arquivo_atividade.url }}" target="_blank" rel="noopener">{{ atividade.arquivo_atividade.name }}</a>
+                            <span data-pt="Selecione outro arquivo somente se quiser substituir o atual." data-en="Choose another file only if you want to replace the current one.">Selecione outro arquivo somente se quiser substituir o atual.</span>
+                        {% else %}
+                            <span data-pt="Se necessário, selecione um arquivo para disponibilizar aos alunos." data-en="If necessary, select a file to make available to students.">Se necessário, selecione um arquivo para disponibilizar aos alunos.</span>
+                        {% endif %}
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- GABARITO PARA CORREÇÃO -->
+
+            <div class="atividade-form-group">
+
+                <label for="{{ form.arquivo_gabarito.id_for_label }}">
+                    <span data-pt="ARQUIVO DO GABARITO" data-en="ANSWER KEY FILE">ARQUIVO DO GABARITO</span>
+                </label>
+
+                <div class="codecop-upload-control">
+                    {{ form.arquivo_gabarito }}
+                    <span class="codecop-upload-button" aria-hidden="true" data-pt="Escolher arquivo" data-en="Choose file">Escolher arquivo</span>
+                    <span class="codecop-upload-name" aria-hidden="true" data-empty-pt="Nenhum arquivo selecionado" data-empty-en="No file selected">Nenhum arquivo selecionado</span>
+                </div>
+
+                {% if form.arquivo_gabarito.errors %}
+                    <div class="field-errors">
+                        {% for error in form.arquivo_gabarito.errors %}<span>{{ error }}</span>{% endfor %}
+                    </div>
+                {% endif %}
+
+            </div>
+
+            <div class="atividade-upload-info">
+                <div class="atividade-upload-icon">
+                    <img src="{% static '/imagens/upload_arquivo.svg' %}" alt="Gabarito">
+                </div>
+                <div>
+                    <strong>
+                        <span data-pt="Gabarito usado na correção" data-en="Answer key used for grading">Gabarito usado na correção</span>
+                    </strong>
+                    <p>
+                        {% if atividade.gabarito and atividade.gabarito.arquivo_gabarito %}
+                            <span data-pt="Arquivo atual:" data-en="Current file:">Arquivo atual:</span>
+                            <a href="{{ atividade.gabarito.arquivo_gabarito.url }}" target="_blank" rel="noopener">{{ atividade.gabarito.arquivo_gabarito.name|cut:"gabaritos/" }}</a>
+                            <span data-pt="Selecione outro arquivo somente se quiser substituir o gabarito atual." data-en="Choose another file only if you want to replace the current answer key.">Selecione outro arquivo somente se quiser substituir o gabarito atual.</span>
+                        {% else %}
+                            <span data-pt="Selecione o arquivo com o código de referência para que ele seja carregado automaticamente no Espaço de Correção." data-en="Choose the reference code file so it is loaded automatically in the Correction Space.">Selecione o arquivo com o código de referência para que ele seja carregado automaticamente no Espaço de Correção.</span>
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+
+
+            <!-- AÇÕES -->
+
+            <div class="atividade-form-actions">
+
+                <a
+                    href="{% url 'atividades_professor' %}"
+                    class="btn-cancelar"
+                >
+                    <span data-pt="CANCELAR" data-en="CANCEL">CANCELAR</span>
+                </a>
+
+
+                <button type="submit">
+                    {% if modo_edicao %}
+                        <span data-pt="SALVAR ALTERAÇÕES" data-en="SAVE CHANGES">SALVAR ALTERAÇÕES</span>
+                    {% else %}
+                        <span data-pt="CRIAR ATIVIDADE" data-en="CREATE ACTIVITY">CRIAR ATIVIDADE</span>
+                    {% endif %}
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</div>
+
+
+<script>
+// Mantém o nome do arquivo sincronizado com PT/EN, sem modificar o input original.
+(function () {
+    function atualizarUploads() {
+        const idioma = localStorage.getItem('codecop-idioma') === 'en' ? 'en' : 'pt';
+        document.querySelectorAll('.codecop-upload-control').forEach(function (controle) {
+            const input = controle.querySelector('input[type="file"]');
+            const nome = controle.querySelector('.codecop-upload-name');
+            if (!input || !nome) return;
+            const arquivo = input.files && input.files[0];
+            nome.textContent = arquivo ? arquivo.name : (idioma === 'en' ? nome.dataset.emptyEn : nome.dataset.emptyPt);
+        });
+    }
+    document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('.codecop-upload-control input[type="file"]').forEach(function (input) {
+            input.addEventListener('change', atualizarUploads);
+        });
+        atualizarUploads();
+    });
+    document.addEventListener('codecop:idiomaAlterado', atualizarUploads);
+})();
+</script>
+{% endblock %}

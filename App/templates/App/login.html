@@ -1,0 +1,225 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#120b1e">
+    <title>CODECOP - Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'app/css/login.css' %}">
+</head>
+<body class="login-landing-body">
+    <main class="login-layout">
+        <!-- APRESENTAÇÃO: aproximadamente 75% da largura em telas grandes -->
+        <section class="login-showcase" aria-labelledby="apresentacao-titulo">
+            <div class="showcase-pattern" aria-hidden="true"></div>
+            <div class="showcase-glow showcase-glow-1" aria-hidden="true"></div>
+            <div class="showcase-glow showcase-glow-2" aria-hidden="true"></div>
+
+            <div class="showcase-content">
+                <header class="showcase-header">
+                    <div class="showcase-brand">
+                        <img class="showcase-original-logo" src="{% static '/imagens/logo2.png' %}" alt="" aria-hidden="true">
+                        <span>CODECOP<span class="brand-period">.</span></span>
+                    </div>
+                    <div class="showcase-header-right">
+                        <span class="showcase-header-caption" data-pt="PLATAFORMA DE ATIVIDADES E APRENDIZAGEM" data-en="ACTIVITIES AND LEARNING PLATFORM">PLATAFORMA DE ATIVIDADES E APRENDIZAGEM</span>
+                        <button type="button" id="login-language-toggle" class="login-language-toggle" aria-label="Switch language to English" title="Switch language to English">
+                            <span class="language-globe" aria-hidden="true">◎</span>
+                            <span id="login-language-next">EN</span>
+                            <span class="language-arrows" aria-hidden="true">⇄</span>
+                        </button>
+                    </div>
+                </header>
+
+                <div class="showcase-intro">
+                    <div class="showcase-eyebrow"><span class="eyebrow-dot"></span><span data-pt="APRENDER • PROGRAMAR • EVOLUIR" data-en="LEARN • CODE • GROW">APRENDER • PROGRAMAR • EVOLUIR</span></div>
+                    <h1 id="apresentacao-titulo"><span data-pt="O código é seu." data-en="Your code.">O código é seu.</span><strong data-pt="A evolução também." data-en="Your progress.">A evolução também.</strong></h1>
+                    <p data-pt="Um espaço para professores criarem desafios, alunos praticarem programação e cada entrega se tornar uma oportunidade de aprendizado." data-en="A space for teachers to create challenges, students to practice coding, and every submission to become a learning opportunity.">Um espaço para professores criarem desafios, alunos praticarem programação e cada entrega se tornar uma oportunidade de aprendizado.</p>
+                </div>
+
+                <div class="showcase-bottom">
+                    <div class="showcase-features" aria-label="Recursos da plataforma">
+                        <article class="feature-item">
+                            <span class="feature-symbol" aria-hidden="true">01</span>
+                            <div><h2 data-pt="Turmas organizadas" data-en="Organized classes">Turmas organizadas</h2><p data-pt="Atividades e prazos em um só lugar." data-en="Activities and deadlines in one place.">Atividades e prazos em um só lugar.</p></div>
+                        </article>
+                        <article class="feature-item">
+                            <span class="feature-symbol" aria-hidden="true">02</span>
+                            <div><h2 data-pt="Envio de códigos" data-en="Code submissions">Envio de códigos</h2><p data-pt="Da resolução à entrega com praticidade." data-en="From solving to submitting, made simple.">Da resolução à entrega com praticidade.</p></div>
+                        </article>
+                        <article class="feature-item">
+                            <span class="feature-symbol" aria-hidden="true">03</span>
+                            <div><h2 data-pt="Correção e feedback" data-en="Review and feedback">Correção e feedback</h2><p data-pt="Acompanhe o desempenho e veja onde melhorar." data-en="Track progress and see where to improve.">Acompanhe o desempenho e veja onde melhorar.</p></div>
+                        </article>
+                    </div>
+
+                    <div class="showcase-video-section">
+                        <div class="video-meta"><span class="video-chip"><span class="video-chip-dot"></span><span data-pt="VISÃO GERAL" data-en="OVERVIEW">VISÃO GERAL</span></span><span data-pt="Veja o fluxo de uma atividade" data-en="See an activity workflow">Veja o fluxo de uma atividade</span></div>
+                        <div class="video-shell">
+                            <div class="codecop-video-frame" id="codecop-video-frame">
+                                <!-- GIF funciona sem autoplay e continua em loop se o MP4 falhar. -->
+                                <img class="codecop-video-fallback" src="{% static 'app/video/codecop_demo_fallback.gif' %}" alt="Animação das etapas do CODECOP: turma, envio e correção">
+                                <video id="codecop-demo-video" class="showcase-video" autoplay muted loop playsinline preload="auto" disablepictureinpicture poster="{% static 'app/video/codecop_demo_loop_poster.png' %}" aria-label="Demonstração do fluxo de atividades do CODECOP">
+                                    <source src="{% static 'app/video/codecop_demo_loop.mp4' %}" type="video/mp4">
+                                </video>
+                            </div>
+                        </div>
+                        <p class="video-disclaimer" data-pt="Animação ilustrativa das etapas da plataforma." data-en="Illustrative animation of the platform workflow.">Animação ilustrativa das etapas da plataforma.</p>
+                    </div>
+                </div>
+                <footer class="showcase-footer"><span data-pt="CODECOP · Aprendizagem em programação" data-en="CODECOP · Learning to code">CODECOP · Aprendizagem em programação</span><span>© CODECOP</span></footer>
+            </div>
+        </section>
+
+        <!-- ACESSO: formulário Django original, com aparência renovada -->
+        <section class="login-access" aria-labelledby="login-titulo">
+            <div class="access-content">
+                <div class="access-mobile-brand"><span aria-hidden="true">&lt;/&gt;</span> CODECOP.</div>
+                <div class="access-topline"><span class="access-topline-mark" aria-hidden="true"></span><span data-pt="ÁREA DE ACESSO" data-en="SIGN IN AREA">ÁREA DE ACESSO</span></div>
+                <div class="access-heading"><h2 id="login-titulo" data-pt="Bem-vindo de volta." data-en="Welcome back.">Bem-vindo de volta.</h2><p data-pt="Entre na sua conta para continuar seu aprendizado." data-en="Sign in to continue your learning journey.">Entre na sua conta para continuar seu aprendizado.</p></div>
+
+                <div class="login-card">
+                    <form method="POST" action="{% url 'login' %}">
+                        {% csrf_token %}
+                        {% if form.non_field_errors %}
+                            <div class="messages" role="alert">
+                                {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+                            </div>
+                        {% endif %}
+
+                        <div class="form-group">
+                            <label for="id_username" data-pt="E-MAIL" data-en="EMAIL">E-MAIL</label>
+                            <input type="email" id="id_username" name="username" value="{{ form.username.value|default_if_none:'' }}" placeholder="Digite seu e-mail" data-placeholder-pt="Digite seu e-mail" data-placeholder-en="Enter your email" autocomplete="username" inputmode="email" required>
+                            {% if form.username.errors %}<div class="field-errors">{% for error in form.username.errors %}<p>{{ error }}</p>{% endfor %}</div>{% endif %}
+                        </div>
+                        <div class="form-group">
+                            <div class="password-label-row"><label for="id_password" data-pt="SENHA" data-en="PASSWORD">SENHA</label><a href="{% url 'password_reset' %}" data-pt="Esqueceu a senha?" data-en="Forgot password?">Esqueceu a senha?</a></div>
+                            <div class="password-control">
+                                <input type="password" id="id_password" name="password" placeholder="Digite sua senha" data-placeholder-pt="Digite sua senha" data-placeholder-en="Enter your password" autocomplete="current-password" required>
+                                <button type="button" class="password-toggle" id="password-toggle" aria-controls="id_password" aria-pressed="false" aria-label="Mostrar senha" data-aria-pt="Mostrar senha" data-aria-en="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                            </div>
+                            {% if form.password.errors %}<div class="field-errors">{% for error in form.password.errors %}<p>{{ error }}</p>{% endfor %}</div>{% endif %}
+                        </div>
+
+                        <button type="submit" class="login-submit"><span data-pt="ENTRAR NA PLATAFORMA" data-en="SIGN IN TO PLATFORM">ENTRAR NA PLATAFORMA</span><span aria-hidden="true">→</span></button>
+                    </form>
+                </div>
+                <div class="access-separator"><span data-pt="NOVO POR AQUI?" data-en="NEW HERE?">NOVO POR AQUI?</span></div>
+                <a href="{% url 'registro' %}" class="register-button"><span data-pt="CRIAR MINHA CONTA" data-en="CREATE MY ACCOUNT">CRIAR MINHA CONTA</span><span aria-hidden="true">↗</span></a>
+                <div class="access-caption"><span class="caption-dot" aria-hidden="true"></span><p data-pt="Um ambiente para alunos e professores evoluírem juntos." data-en="A place for students and teachers to grow together.">Um ambiente para alunos e professores evoluírem juntos.</p></div>
+            </div>
+            <div class="access-footer"><span>CODECOP</span><span data-pt="Aprenda. Pratique. Evolua." data-en="Learn. Practice. Grow.">Aprenda. Pratique. Evolua.</span></div>
+        </section>
+    </main>
+
+    <script src="{% static 'app/preferencias.js' %}"></script>
+    <script>
+        // Alterna o idioma na própria página, utilizando o mecanismo do CODECOP.
+        document.addEventListener('DOMContentLoaded', function () {
+            const botao = document.getElementById('login-language-toggle');
+            const proximo = document.getElementById('login-language-next');
+            if (!botao || !proximo) return;
+
+            function idiomaAtual() {
+                try {
+                    return localStorage.getItem('codecop-idioma') === 'en' ? 'en' : 'pt';
+                } catch (erro) {
+                    return document.documentElement.lang === 'en' ? 'en' : 'pt';
+                }
+            }
+
+            function atualizarBotao() {
+                const ingles = idiomaAtual() === 'en';
+                proximo.textContent = ingles ? 'PT' : 'EN';
+                const acessibilidade = ingles ? 'Mudar idioma para português' : 'Switch language to English';
+                botao.setAttribute('aria-label', acessibilidade);
+                botao.title = acessibilidade;
+                document.title = ingles ? 'CODECOP - Sign in' : 'CODECOP - Login';
+            }
+
+            botao.addEventListener('click', function () {
+                const novoIdioma = idiomaAtual() === 'en' ? 'pt' : 'en';
+                if (typeof window.alterarIdioma === 'function') {
+                    window.alterarIdioma(novoIdioma);
+                } else {
+                    try { localStorage.setItem('codecop-idioma', novoIdioma); } catch (erro) {}
+                    document.documentElement.lang = novoIdioma === 'en' ? 'en' : 'pt-br';
+                    document.querySelectorAll('[data-pt][data-en]').forEach(function (elemento) {
+                        if (!elemento.children.length) elemento.textContent = elemento.getAttribute('data-' + novoIdioma);
+                    });
+                    document.querySelectorAll('[data-placeholder-pt][data-placeholder-en]').forEach(function (elemento) {
+                        elemento.placeholder = elemento.getAttribute('data-placeholder-' + novoIdioma);
+                    });
+                }
+                atualizarBotao();
+            });
+            document.addEventListener('codecop:idiomaAlterado', atualizarBotao);
+            atualizarBotao();
+        });
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const toggle = document.getElementById('password-toggle');
+            const input = document.getElementById('id_password');
+            if (!toggle || !input) return;
+            toggle.addEventListener('click', function () {
+                const revelar = input.type === 'password';
+                input.type = revelar ? 'text' : 'password';
+                toggle.setAttribute('aria-pressed', String(revelar));
+                const idioma = localStorage.getItem('codecop-idioma') === 'en' ? 'en' : 'pt';
+                toggle.setAttribute('aria-label', revelar ? (idioma === 'en' ? 'Hide password' : 'Ocultar senha') : (idioma === 'en' ? 'Show password' : 'Mostrar senha'));
+            });
+            document.addEventListener('codecop:idiomaAlterado', function () {
+                const idioma = localStorage.getItem('codecop-idioma') === 'en' ? 'en' : 'pt';
+                toggle.setAttribute('aria-label', input.type === 'text' ? (idioma === 'en' ? 'Hide password' : 'Ocultar senha') : (idioma === 'en' ? 'Show password' : 'Mostrar senha'));
+            });
+        });
+    </script>
+    <script>
+        // Reprodução automática do MP4; se falhar, o GIF animado continua visível.
+        (function () {
+            const video = document.getElementById('codecop-demo-video');
+            const frame = document.getElementById('codecop-video-frame');
+            if (!video || !frame) return;
+
+            video.muted = true;
+            video.defaultMuted = true;
+            video.loop = true;
+            video.autoplay = true;
+            video.playsInline = true;
+
+            function iniciar() {
+                if (document.hidden) return;
+                const promessa = video.play();
+                if (promessa && typeof promessa.catch === 'function') {
+                    promessa.catch(function (erro) {
+                        frame.classList.remove('video-playing');
+                        console.warn('CODECOP: reprodução do MP4 indisponível; usando GIF.', erro);
+                    });
+                }
+            }
+            video.addEventListener('playing', function () {
+                frame.classList.add('video-playing');
+            });
+            video.addEventListener('pause', function () {
+                frame.classList.remove('video-playing');
+            });
+            video.addEventListener('error', function () {
+                frame.classList.remove('video-playing');
+                console.warn('CODECOP: erro de vídeo. Verifique /static/app/video/codecop_demo_loop.mp4');
+            });
+            video.addEventListener('canplay', iniciar);
+            document.addEventListener('visibilitychange', iniciar);
+            window.addEventListener('pageshow', iniciar);
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', iniciar, { once: true });
+            } else iniciar();
+        })();
+    </script>
+</body>
+</html>

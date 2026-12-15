@@ -1,0 +1,177 @@
+{# Modal reutilizável do CODECOP: use .abrir-modal-exclusao nos botões e informe data-form-id. #}
+<div class="modal-exclusao-overlay" id="modalConfirmacaoExclusao" aria-hidden="true">
+    <div class="modal-exclusao-card" role="dialog" aria-modal="true" aria-labelledby="tituloModalConfirmacaoExclusao">
+        <div class="modal-exclusao-topo">
+            <div class="modal-exclusao-icone">!</div>
+            <button
+                type="button"
+                class="modal-exclusao-fechar"
+                id="fecharModalConfirmacaoExclusao"
+                aria-label="Fechar"
+                data-aria-pt="Fechar"
+                data-aria-en="Close"
+            >×</button>
+        </div>
+
+        <span class="modal-exclusao-tag" data-pt="CONFIRMAÇÃO" data-en="CONFIRMATION">CONFIRMAÇÃO</span>
+        <h3
+            class="modal-exclusao-titulo"
+            id="tituloModalConfirmacaoExclusao"
+            data-pt="Confirmar exclusão?"
+            data-en="Confirm deletion?"
+        >Confirmar exclusão?</h3>
+
+        <p class="modal-exclusao-texto">
+            <span id="textoAntesRegistroExclusao" data-pt="Tem certeza que deseja excluir" data-en="Are you sure you want to delete">Tem certeza que deseja excluir</span>
+            <strong id="nomeRegistroExclusao"></strong><span id="textoDepoisRegistroExclusao">?</span>
+        </p>
+
+        <p
+            class="modal-exclusao-aviso"
+            id="avisoRegistroExclusao"
+            data-pt="Esta ação não poderá ser desfeita."
+            data-en="This action cannot be undone."
+        >Esta ação não poderá ser desfeita.</p>
+
+        <div class="modal-exclusao-acoes">
+            <button
+                type="button"
+                class="modal-exclusao-btn modal-exclusao-cancelar"
+                id="cancelarModalConfirmacaoExclusao"
+                data-pt="Cancelar"
+                data-en="Cancel"
+            >Cancelar</button>
+
+            <button
+                type="button"
+                class="modal-exclusao-btn modal-exclusao-confirmar"
+                id="confirmarModalConfirmacaoExclusao"
+                data-pt="Excluir"
+                data-en="Delete"
+            >Excluir</button>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const modal = document.getElementById("modalConfirmacaoExclusao");
+    const titulo = document.getElementById("tituloModalConfirmacaoExclusao");
+    const textoAntes = document.getElementById("textoAntesRegistroExclusao");
+    const nomeRegistro = document.getElementById("nomeRegistroExclusao");
+    const textoDepois = document.getElementById("textoDepoisRegistroExclusao");
+    const aviso = document.getElementById("avisoRegistroExclusao");
+    const botaoFechar = document.getElementById("fecharModalConfirmacaoExclusao");
+    const botaoCancelar = document.getElementById("cancelarModalConfirmacaoExclusao");
+    const botaoConfirmar = document.getElementById("confirmarModalConfirmacaoExclusao");
+
+    let formularioAtual = null;
+
+    function definirTexto(elemento, portugues, ingles) {
+        if (!elemento) return;
+
+        elemento.setAttribute("data-pt", portugues);
+        elemento.setAttribute("data-en", ingles);
+
+        const idioma = localStorage.getItem("codecop-idioma") || "pt";
+        elemento.textContent = idioma === "en" ? ingles : portugues;
+    }
+
+    function fecharModal() {
+        if (!modal) return;
+        modal.classList.remove("ativo");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("modal-aberto");
+        formularioAtual = null;
+        if (botaoConfirmar) botaoConfirmar.disabled = false;
+    }
+
+    document.querySelectorAll(".abrir-modal-exclusao").forEach(function (botao) {
+        botao.addEventListener("click", function () {
+            if (!modal) return;
+
+            formularioAtual = document.getElementById(botao.dataset.formId);
+            if (!formularioAtual) return;
+
+            const tipo = botao.dataset.tipoExclusao || "atividade";
+
+            if (tipo === "cancelar_envio") {
+                const atividade = botao.dataset.atividade || "esta atividade";
+
+                definirTexto(titulo, "Cancelar envio?", "Cancel submission?");
+                definirTexto(textoAntes, "Tem certeza que deseja cancelar o envio da atividade", "Are you sure you want to cancel the submission for activity");
+                nomeRegistro.textContent = ' "' + atividade + '"';
+                definirTexto(textoDepois, "?", "?");
+                definirTexto(aviso, "O arquivo enviado será removido. Você poderá enviar outro arquivo enquanto o prazo estiver aberto.", "The submitted file will be removed. You can upload another file while the deadline is open.");
+                definirTexto(botaoConfirmar, "Cancelar envio", "Cancel submission");
+            } else if (tipo === "envio") {
+                const aluno = botao.dataset.aluno || "aluno";
+                const atividade = botao.dataset.atividade || "atividade";
+
+                definirTexto(titulo, "Excluir envio?", "Delete submission?");
+                definirTexto(textoAntes, "Tem certeza que deseja excluir o envio de", "Are you sure you want to delete the submission from");
+                nomeRegistro.textContent = ' "' + aluno + '"';
+                definirTexto(textoDepois, ' da atividade "' + atividade + '"?', ' for activity "' + atividade + '"?');
+                definirTexto(aviso, "Esta ação não poderá ser desfeita. O aluno poderá enviar novamente se o prazo estiver aberto.", "This action cannot be undone. The student can submit again while the deadline is open.");
+                definirTexto(botaoConfirmar, "Excluir envio", "Delete submission");
+            } else if (tipo === "turma") {
+                const nome = botao.dataset.nome || "esta turma";
+
+                definirTexto(titulo, "Excluir turma?", "Delete class?");
+                definirTexto(textoAntes, "Tem certeza que deseja excluir a turma", "Are you sure you want to delete the class");
+                nomeRegistro.textContent = ' "' + nome + '"';
+                definirTexto(textoDepois, "?", "?");
+                definirTexto(aviso, "Os alunos serão removidos da turma e as atividades vinculadas a ela também serão excluídas. Esta ação não poderá ser desfeita.", "Students will be removed from the class and its linked activities will also be deleted. This action cannot be undone.");
+                definirTexto(botaoConfirmar, "Excluir turma", "Delete class");
+            } else if (tipo === "aluno") {
+                const nome = botao.dataset.nome || "este aluno";
+                const turma = botao.dataset.turma || "esta turma";
+
+                definirTexto(titulo, "Remover aluno?", "Remove student?");
+                definirTexto(textoAntes, "Tem certeza que deseja remover", "Are you sure you want to remove");
+                nomeRegistro.textContent = ' "' + nome + '"';
+                definirTexto(textoDepois, ' da turma "' + turma + '"?', ' from class "' + turma + '"?');
+                definirTexto(aviso, "A conta do aluno não será excluída. Ele apenas perderá o vínculo com esta turma.", "The student's account will not be deleted. Only their membership in this class will be removed.");
+                definirTexto(botaoConfirmar, "Remover aluno", "Remove student");
+            } else {
+                const nome = botao.dataset.nome || "esta atividade";
+
+                definirTexto(titulo, "Excluir atividade?", "Delete activity?");
+                definirTexto(textoAntes, "Tem certeza que deseja excluir a atividade", "Are you sure you want to delete the activity");
+                nomeRegistro.textContent = ' "' + nome + '"';
+                definirTexto(textoDepois, "?", "?");
+                definirTexto(aviso, "Todas as entregas, notas, análises e o gabarito vinculados também serão excluídos. Esta ação não poderá ser desfeita.", "All linked submissions, grades, analyses and the answer key will also be deleted. This action cannot be undone.");
+                definirTexto(botaoConfirmar, "Excluir atividade", "Delete activity");
+            }
+
+            modal.classList.add("ativo");
+            modal.setAttribute("aria-hidden", "false");
+            document.body.classList.add("modal-aberto");
+            if (botaoConfirmar) botaoConfirmar.disabled = false;
+        });
+    });
+
+    if (botaoFechar) botaoFechar.addEventListener("click", fecharModal);
+    if (botaoCancelar) botaoCancelar.addEventListener("click", fecharModal);
+
+    if (modal) {
+        modal.addEventListener("click", function (event) {
+            if (event.target === modal) fecharModal();
+        });
+    }
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && modal && modal.classList.contains("ativo")) {
+            fecharModal();
+        }
+    });
+
+    if (botaoConfirmar) {
+        botaoConfirmar.addEventListener("click", function () {
+            if (!formularioAtual) return;
+            botaoConfirmar.disabled = true;
+            formularioAtual.submit();
+        });
+    }
+});
+</script>

@@ -1,0 +1,404 @@
+{% extends "App/homealuno.html" %}
+{% load static %}
+
+{% block title %}
+    CODECOP - Enviar Atividade
+{% endblock %}
+
+{% block active_atividades %}
+    active
+{% endblock %}
+
+{% block main %}
+
+<div class="envio-atividade-page">
+
+    <a class="envio-voltar-link" href="{% url 'atividades_aluno' %}">
+    <span aria-hidden="true">←</span>
+    <span data-pt="Voltar para Minhas Atividades" data-en="Back to My Activities">Voltar para Minhas Atividades</span>
+</a>
+
+
+    <!-- =========================================
+         CABEÇALHO
+    ========================================== -->
+
+    <div class="envio-atividade-header">
+
+        <h2
+            data-pt="ENVIO DA ATIVIDADE"
+            data-en="ACTIVITY SUBMISSION"
+        >
+            ENVIO DA ATIVIDADE
+        </h2>
+
+        <p
+            data-pt="Envie sua solução dentro do prazo estabelecido."
+            data-en="Submit your solution within the established deadline."
+        >
+            Envie sua solução dentro do prazo estabelecido.
+        </p>
+
+    </div>
+
+
+    <!-- =========================================
+         CONTEÚDO
+    ========================================== -->
+
+    <div class="envio-atividade-layout">
+
+
+        <!-- =====================================
+             CARD DE ENVIO
+        ====================================== -->
+
+        <section class="envio-card">
+
+            {% if atividade %}
+
+                {% if envio_atividade %}
+
+                    <div class="upload-area envio-atual-area">
+                        <div class="upload-icon">
+                            <img
+                                src="{% static 'imagens/atividade_concluida.svg' %}"
+                                alt="Atividade enviada"
+                                data-alt-pt="Atividade enviada"
+                                data-alt-en="Submitted activity"
+                            >
+                        </div>
+
+                        <strong
+                            class="upload-title"
+                            data-pt="Arquivo enviado"
+                            data-en="Submitted file"
+                        >Arquivo enviado</strong>
+
+                        <span class="upload-subtitle envio-nome-arquivo">
+                            {{ envio_atividade.arquivo_cod.name }}
+                        </span>
+
+                        <span class="selected-file">
+                            Enviado em {{ envio_atividade.data_envio|date:"d/m/Y H:i" }}
+                        </span>
+                    </div>
+
+                    {% if pode_editar_envio %}
+                        <form
+                            method="POST"
+                            action="{% url 'cancelar_envio_aluno' atividade.id_atividade %}"
+                            class="envio-cancelar-form"
+                            id="form-cancelar-envio-{{ atividade.id_atividade }}"
+                        >
+                            {% csrf_token %}
+                            <button
+                                type="button"
+                                class="btn-cancelar-envio abrir-modal-exclusao"
+                                data-form-id="form-cancelar-envio-{{ atividade.id_atividade }}"
+                                data-tipo-exclusao="cancelar_envio"
+                                data-atividade="{{ atividade.titulo|escape }}"
+                            >
+                                <span aria-hidden="true">×</span>
+                                <span data-pt="CANCELAR ENVIO" data-en="CANCEL SUBMISSION">CANCELAR ENVIO</span>
+                            </button>
+                        </form>
+                    {% else %}
+                        <div class="envio-substituir-container">
+                            <p
+                                class="envio-substituir-ajuda envio-bloqueado-ajuda"
+                                data-pt="Este envio já foi corrigido pelo professor. Não é mais possível cancelar ou atualizar o arquivo."
+                                data-en="This submission has already been graded by the teacher. You can no longer cancel or update the file."
+                            >Este envio já foi corrigido pelo professor. Não é mais possível cancelar ou atualizar o arquivo.</p>
+                        </div>
+                    {% endif %}
+
+                {% elif prazo_encerrado and not envio_cancelado %}
+
+                    <div class="upload-area">
+                        <strong class="upload-title" data-pt="Prazo encerrado" data-en="Deadline closed">Prazo encerrado</strong>
+                        <span class="upload-subtitle" data-pt="Não é mais possível enviar esta atividade." data-en="This activity can no longer be submitted.">Não é mais possível enviar esta atividade.</span>
+                    </div>
+
+                {% elif not atividade.id_linguagem %}
+
+                    <div class="upload-area">
+                        <strong class="upload-title" data-pt="Linguagem não definida" data-en="Language not specified">Linguagem não definida</strong>
+                        <span class="upload-subtitle" data-pt="O professor precisa definir a linguagem antes do envio." data-en="The teacher must define the language before submission.">O professor precisa definir a linguagem antes do envio.</span>
+                    </div>
+
+                {% else %}
+
+                    <form
+                        method="POST"
+                        enctype="multipart/form-data"
+                        action="{% url 'envio_atividade_aluno' atividade.id_atividade %}"
+                    >
+                        {% csrf_token %}
+
+                        <label for="arquivo" class="upload-area">
+                            <div class="upload-icon">
+                                <img src="{% static 'imagens/upload_arquivo.svg' %}" alt="Enviar arquivo" data-alt-pt="Enviar arquivo" data-alt-en="Upload file">
+                            </div>
+
+                            <strong class="upload-title" data-pt="Arraste e solte seu arquivo aqui" data-en="Drag and drop your file here">Arraste e solte seu arquivo aqui</strong>
+                            <span class="upload-subtitle" data-pt="ou escolha um arquivo do seu computador" data-en="or choose a file from your computer">ou escolha um arquivo do seu computador</span>
+                            <span class="upload-button" data-pt="ESCOLHER ARQUIVO" data-en="CHOOSE FILE">ESCOLHER ARQUIVO</span>
+                            <span class="selected-file" id="selected-file" data-pt="Nenhum arquivo selecionado" data-en="No file selected">Nenhum arquivo selecionado</span>
+
+                            <input
+                                type="file"
+                                id="arquivo"
+                                name="arquivo"
+                                accept="{{ atividade.id_linguagem.extensao_padrao }}"
+                                hidden
+                                required
+                            >
+                        </label>
+
+                        <button type="submit" class="btn-enviar">
+                            <span class="btn-enviar-icon">{% if envio_cancelado %}↻{% else %}➤{% endif %}</span>
+                            <span
+                                data-pt="{% if envio_cancelado %}ATUALIZAR ENVIO{% else %}ENVIAR{% endif %}"
+                                data-en="{% if envio_cancelado %}UPDATE SUBMISSION{% else %}SUBMIT{% endif %}"
+                            >{% if envio_cancelado %}ATUALIZAR ENVIO{% else %}ENVIAR{% endif %}</span>
+                        </button>
+                    </form>
+
+                {% endif %}
+
+            {% else %}
+                <div class="upload-area">
+                    <strong class="upload-title" data-pt="Nenhuma atividade disponível" data-en="No activity available">Nenhuma atividade disponível</strong>
+                </div>
+            {% endif %}
+
+        </section>
+
+
+        <!-- =====================================
+             RESUMO DA ATIVIDADE
+        ====================================== -->
+
+        <section class="resumo-atividade-card">
+
+            <div class="resumo-atividade-header">
+
+                <div class="resumo-atividade-icon">
+
+                    <img
+                        src="{% static 'imagens/minhas_atividades2.svg' %}"
+                        alt="Atividade"
+                    >
+
+                </div>
+
+                <h3
+                    data-pt="RESUMO DA ATIVIDADE"
+                    data-en="ACTIVITY SUMMARY"
+                >
+                    RESUMO DA ATIVIDADE
+                </h3>
+
+            </div>
+
+
+            <!-- NOME -->
+
+            <div class="resumo-item">
+
+                <span
+                    class="resumo-label"
+                    data-pt="NOME DA ATIVIDADE"
+                    data-en="ACTIVITY NAME"
+                >
+                    NOME DA ATIVIDADE
+                </span>
+
+                <strong>
+                    {% if atividade %}
+                        {{ atividade.titulo }}
+                    {% else %}
+                        <span
+                            data-pt="Nenhuma atividade selecionada"
+                            data-en="No activity selected"
+                        >
+                            Nenhuma atividade selecionada
+                        </span>
+                    {% endif %}
+                </strong>
+
+            </div>
+
+
+            <!-- DESCRIÇÃO -->
+
+            <div class="resumo-item">
+
+                <span
+                    class="resumo-label"
+                    data-pt="DESCRIÇÃO"
+                    data-en="DESCRIPTION"
+                >
+                    DESCRIÇÃO
+                </span>
+
+                <p>
+                    {% if atividade and atividade.descricao and atividade.descricao != "Sem descrição" %}
+                        {{ atividade.descricao }}
+                    {% else %}
+                        <span
+                            data-pt="Sem descrição."
+                            data-en="No description."
+                        >
+                            Sem descrição.
+                        </span>
+                    {% endif %}
+                </p>
+
+            </div>
+
+
+            <!-- LINGUAGEM -->
+
+            <div class="resumo-item">
+
+                <span
+                    class="resumo-label"
+                    data-pt="LINGUAGEM"
+                    data-en="LANGUAGE"
+                >
+                    LINGUAGEM
+                </span>
+
+                <strong>
+
+                    {% if atividade.id_linguagem %}
+
+                        {{ atividade.id_linguagem.nome }}
+
+                    {% else %}
+
+                        <span
+                            data-pt="Não definida"
+                            data-en="Not specified"
+                        >
+                            Não definida
+                        </span>
+
+                    {% endif %}
+
+                </strong>
+
+            </div>
+
+
+            <!-- NOTA MÁXIMA -->
+
+            <div class="resumo-item">
+
+                <span
+                    class="resumo-label"
+                    data-pt="NOTA MÁXIMA"
+                    data-en="MAXIMUM GRADE"
+                >
+                    NOTA MÁXIMA
+                </span>
+
+                <strong>
+                    {{ atividade.nota_maxima|default:"--" }}
+                </strong>
+
+            </div>
+
+
+            <!-- PRAZO -->
+
+            <div class="prazo-box">
+
+                <div class="prazo-icon">
+
+                    📅
+
+                </div>
+
+                <div>
+
+                    <span
+                        class="resumo-label"
+                        data-pt="PRAZO DE ENTREGA"
+                        data-en="DUE DATE"
+                    >
+                        PRAZO DE ENTREGA
+                    </span>
+
+                    <strong>
+
+                        {% if atividade.data_entrega %}
+
+                            {{ atividade.data_entrega|date:"d/m/Y" }}
+
+                        {% else %}
+
+                            <span
+                                data-pt="Não definido"
+                                data-en="Not specified"
+                            >
+                                Não definido
+                            </span>
+
+                        {% endif %}
+
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================
+     SELEÇÃO E LIMPEZA DO ARQUIVO
+========================================== -->
+<script>
+(function () {
+    const arquivoInput = document.getElementById("arquivo");
+    const selectedFile = document.getElementById("selected-file");
+    const limparBotao = document.getElementById("limpar-arquivo-selecionado");
+
+    function atualizarNomeArquivo() {
+        if (!arquivoInput || !selectedFile) return;
+
+        if (arquivoInput.files && arquivoInput.files.length > 0) {
+            selectedFile.textContent = arquivoInput.files[0].name;
+            selectedFile.removeAttribute("data-pt");
+            selectedFile.removeAttribute("data-en");
+        } else {
+            const idioma = localStorage.getItem("codecop-idioma") || "pt";
+            selectedFile.textContent = idioma === "en" ? "No file selected" : "Nenhum arquivo selecionado";
+            selectedFile.setAttribute("data-pt", "Nenhum arquivo selecionado");
+            selectedFile.setAttribute("data-en", "No file selected");
+        }
+    }
+
+    if (arquivoInput) {
+        arquivoInput.addEventListener("change", atualizarNomeArquivo);
+    }
+
+    if (limparBotao && arquivoInput) {
+        limparBotao.addEventListener("click", function () {
+            arquivoInput.value = "";
+            atualizarNomeArquivo();
+        });
+    }
+})();
+</script>
+
+{% include "App/partials/modal_confirmacao_exclusao.html" %}
+
+{% endblock %}

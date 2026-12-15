@@ -1,0 +1,1831 @@
+{% extends "App/homeprofessor.html" %}
+{% load static %}
+
+{% block title %}
+    CODECOP - Início
+{% endblock %}
+
+{% block active_inicio %}
+    active
+{% endblock %}
+
+{% block main %}
+
+<style>
+    /* =========================================================
+       HOME PROFESSOR - LANDING PAGE
+       ========================================================= */
+
+    .home-professor {
+        width: 100%;
+    }
+
+
+    /* =========================================================
+       HERO PRINCIPAL
+       ========================================================= */
+
+    .home-hero {
+        position: relative;
+
+        min-height: 340px;
+
+        display: grid;
+        grid-template-columns: 1.45fr .85fr;
+        align-items: center;
+
+        gap: 36px;
+
+        margin-bottom: 28px;
+
+        padding: 48px 48px;
+
+        overflow: hidden;
+
+        border-radius: 24px;
+
+        background:
+            linear-gradient(
+                135deg,
+                #16021f 0%,
+                #2a0638 35%,
+                #4a0863 68%,
+                #73009f 100%
+            );
+
+        box-shadow:
+            0 22px 45px rgba(31, 4, 43, .20);
+    }
+
+
+    .home-hero::before {
+        content: "";
+
+        position: absolute;
+
+        width: 420px;
+        height: 420px;
+
+        right: -120px;
+        top: -170px;
+
+        border-radius: 50%;
+
+        background:
+            radial-gradient(
+                circle,
+                rgba(214, 143, 255, .30) 0%,
+                rgba(214, 143, 255, 0) 68%
+            );
+    }
+
+
+    .home-hero::after {
+        content: "";
+
+        position: absolute;
+
+        width: 310px;
+        height: 310px;
+
+        left: 32%;
+        bottom: -230px;
+
+        border-radius: 50%;
+
+        background:
+            radial-gradient(
+                circle,
+                rgba(148, 0, 217, .35) 0%,
+                rgba(148, 0, 217, 0) 70%
+            );
+    }
+
+
+    .home-hero-conteudo {
+        position: relative;
+
+        z-index: 2;
+    }
+
+
+    .home-hero-tag {
+        display: inline-flex;
+
+        align-items: center;
+
+        gap: 8px;
+
+        margin-bottom: 20px;
+
+        padding: 8px 13px;
+
+        border: 1px solid rgba(255, 255, 255, .16);
+
+        border-radius: 30px;
+
+        background:
+            rgba(255, 255, 255, .08);
+
+        color: #dcb7f2;
+
+        font-size: 10px;
+        font-weight: 700;
+
+        letter-spacing: .08em;
+
+        text-transform: uppercase;
+    }
+
+
+    .home-hero-tag::before {
+        content: "";
+
+        width: 8px;
+        height: 8px;
+
+        border-radius: 50%;
+
+        background:
+            linear-gradient(
+                135deg,
+                #d990ff,
+                #8c00d9
+            );
+
+        box-shadow:
+            0 0 14px rgba(206, 126, 255, .65);
+    }
+
+
+    .home-hero h1 {
+        margin: 0 0 18px;
+
+        max-width: 740px;
+
+        color: #ffffff;
+
+        font-size:
+            clamp(2.4rem, 4.4vw, 4.8rem);
+
+        font-weight: 800;
+
+        line-height: .98;
+
+        letter-spacing: -0.055em;
+    }
+
+
+    .home-hero h1 span {
+        display: block;
+
+        margin-top: 6px;
+
+        color: #cf8cff;
+    }
+
+
+    .home-hero p {
+        max-width: 650px;
+
+        margin: 0;
+
+        color: #d8cedd;
+
+        font-size: 14px;
+
+        line-height: 1.8;
+    }
+
+
+    .home-hero-acoes {
+        display: flex;
+
+        flex-wrap: wrap;
+
+        gap: 12px;
+
+        margin-top: 27px;
+    }
+
+
+    .home-hero-btn {
+        display: inline-flex;
+
+        align-items: center;
+        justify-content: center;
+
+        min-height: 46px;
+
+        padding: 0 20px;
+
+        border-radius: 10px;
+
+        text-decoration: none;
+
+        font-size: 10px;
+        font-weight: 700;
+
+        letter-spacing: .025em;
+
+        transition:
+            transform .22s ease,
+            box-shadow .22s ease,
+            background-color .22s ease;
+    }
+
+
+    .home-hero-btn-principal {
+        color: #30053d;
+
+        background:
+            linear-gradient(
+                135deg,
+                #f0d8ff 0%,
+                #c984f4 100%
+            );
+
+        box-shadow:
+            0 8px 20px rgba(211, 139, 255, .19);
+    }
+
+
+    .home-hero-btn-principal:hover {
+        transform: translateY(-3px);
+
+        box-shadow:
+            0 13px 26px rgba(211, 139, 255, .27);
+    }
+
+
+    .home-hero-btn-secundario {
+        color: #ffffff;
+
+        border:
+            1px solid rgba(255, 255, 255, .18);
+
+        background:
+            rgba(255, 255, 255, .08);
+    }
+
+
+    .home-hero-btn-secundario:hover {
+        transform: translateY(-3px);
+
+        background:
+            rgba(255, 255, 255, .13);
+    }
+
+
+    /* =========================================================
+       VISUAL HERO / CODECOP
+       ========================================================= */
+
+    .home-hero-visual {
+        position: relative;
+
+        z-index: 2;
+
+        min-height: 220px;
+
+        display: flex;
+
+        align-items: center;
+        justify-content: center;
+    }
+
+
+    .home-hero-orbita {
+        position: relative;
+
+        width: 220px;
+        height: 220px;
+
+        display: flex;
+
+        align-items: center;
+        justify-content: center;
+
+        border:
+            1px solid rgba(255, 255, 255, .12);
+
+        border-radius: 50%;
+
+        background:
+            radial-gradient(
+                circle,
+                rgba(255, 255, 255, .09) 0%,
+                rgba(255, 255, 255, .025) 48%,
+                transparent 70%
+            );
+    }
+
+
+    .home-hero-orbita::before {
+        content: "";
+
+        position: absolute;
+
+        width: 165px;
+        height: 165px;
+
+        border:
+            1px dashed rgba(226, 178, 255, .28);
+
+        border-radius: 50%;
+    }
+
+
+    .home-hero-logo {
+        width: 116px;
+        height: 116px;
+
+        display: flex;
+
+        flex-direction: column;
+
+        align-items: center;
+        justify-content: center;
+
+        border-radius: 32px;
+
+        background:
+            linear-gradient(
+                145deg,
+                rgba(255, 255, 255, .15),
+                rgba(255, 255, 255, .06)
+            );
+
+        border:
+            1px solid rgba(255, 255, 255, .18);
+
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, .12),
+            0 16px 35px rgba(0, 0, 0, .15);
+
+        backdrop-filter: blur(8px);
+    }
+
+
+    .home-hero-logo strong {
+        color: #ffffff;
+
+        font-size: 22px;
+
+        font-weight: 800;
+
+        letter-spacing: -.04em;
+    }
+
+
+    .home-hero-logo span {
+        margin-top: 5px;
+
+        color: #d89eff;
+
+        font-size: 8px;
+
+        font-weight: 700;
+
+        letter-spacing: .12em;
+
+        text-transform: uppercase;
+    }
+
+
+    .orbita-ponto {
+        position: absolute;
+
+        width: 13px;
+        height: 13px;
+
+        border-radius: 50%;
+
+        background:
+            linear-gradient(
+                135deg,
+                #efc9ff,
+                #9200d9
+            );
+
+        box-shadow:
+            0 0 18px rgba(206, 119, 255, .65);
+    }
+
+
+    .orbita-ponto-1 {
+        top: 19px;
+        right: 42px;
+    }
+
+
+    .orbita-ponto-2 {
+        left: 9px;
+        bottom: 68px;
+    }
+
+
+    .orbita-ponto-3 {
+        right: 17px;
+        bottom: 35px;
+    }
+
+
+    /* =========================================================
+       SEÇÃO
+       ========================================================= */
+
+    .home-section-header {
+        display: flex;
+
+        align-items: flex-end;
+        justify-content: space-between;
+
+        gap: 20px;
+
+        margin: 34px 0 18px;
+    }
+
+
+    .home-section-header > div {
+        max-width: 650px;
+    }
+
+
+    .home-section-tag {
+        display: block;
+
+        margin-bottom: 6px;
+
+        color: #7700ad;
+
+        font-size: 9px;
+
+        font-weight: 800;
+
+        letter-spacing: .08em;
+
+        text-transform: uppercase;
+    }
+
+
+    .home-section-header h2 {
+        margin: 0;
+
+        color: #211f25;
+
+        font-size: 23px;
+
+        font-weight: 800;
+
+        letter-spacing: -.025em;
+    }
+
+
+    .home-section-header p {
+        margin: 7px 0 0;
+
+        color: #7b7680;
+
+        font-size: 11px;
+
+        line-height: 1.6;
+    }
+
+
+    /* =========================================================
+       MÉTRICAS PRINCIPAIS
+       ========================================================= */
+
+    .home-metricas {
+        display: grid;
+
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+
+        gap: 18px;
+
+        margin-bottom: 26px;
+    }
+
+
+    .home-metrica-card {
+        position: relative;
+
+        min-height: 180px;
+
+        padding: 25px;
+
+        overflow: hidden;
+
+        border-radius: 18px;
+
+        border: 1px solid #e2d7e8;
+
+        background:
+            linear-gradient(
+                145deg,
+                #ffffff 0%,
+                #fbf8fc 60%,
+                #f2e8f7 100%
+            );
+
+        box-shadow:
+            0 8px 20px rgba(37, 14, 48, .055);
+
+        transition:
+            transform .28s ease,
+            box-shadow .28s ease,
+            border-color .28s ease;
+    }
+
+
+    .home-metrica-card:hover {
+        transform: translateY(-7px);
+
+        border-color: #c493db;
+
+        box-shadow:
+            0 17px 32px rgba(49, 12, 66, .12);
+    }
+
+
+    .home-metrica-card::before {
+        content: "";
+
+        position: absolute;
+
+        left: 0;
+        top: 0;
+
+        width: 100%;
+        height: 5px;
+
+        background:
+            linear-gradient(
+                90deg,
+                #260533,
+                #550775,
+                #9400dc
+            );
+    }
+
+
+    .home-metrica-card::after {
+        content: "";
+
+        position: absolute;
+
+        width: 125px;
+        height: 125px;
+
+        right: -55px;
+        top: -50px;
+
+        border-radius: 50%;
+
+        background:
+            radial-gradient(
+                circle,
+                rgba(146, 0, 217, .13),
+                transparent 70%
+            );
+    }
+
+
+    .home-metrica-label {
+        position: relative;
+
+        z-index: 2;
+
+        color: #65596b;
+
+        font-size: 10px;
+
+        font-weight: 800;
+
+        letter-spacing: .05em;
+
+        text-transform: uppercase;
+    }
+
+
+    .home-metrica-numero {
+        position: relative;
+
+        z-index: 2;
+
+        margin-top: 19px;
+
+        color: #650096;
+
+        font-size: 42px;
+
+        font-weight: 800;
+
+        line-height: 1;
+    }
+
+
+    .home-metrica-desc {
+        position: relative;
+
+        z-index: 2;
+
+        display: block;
+
+        margin-top: 10px;
+
+        color: #77717c;
+
+        font-size: 10px;
+    }
+
+
+    /* =========================================================
+       GRID INTERMEDIÁRIO
+       ========================================================= */
+
+    .home-grid-destaque {
+        display: grid;
+
+        grid-template-columns:
+            minmax(0, 1.35fr)
+            minmax(0, .85fr);
+
+        gap: 20px;
+
+        margin-bottom: 26px;
+    }
+
+
+    /* =========================================================
+       ENTREGAS
+       ========================================================= */
+
+    .home-entregas-card {
+        position: relative;
+
+        min-height: 285px;
+
+        padding: 28px;
+
+        overflow: hidden;
+
+        border-radius: 20px;
+
+        background:
+            linear-gradient(
+                135deg,
+                #23102c 0%,
+                #340944 45%,
+                #53006e 100%
+            );
+
+        box-shadow:
+            0 14px 32px rgba(31, 6, 42, .15);
+    }
+
+
+    .home-entregas-card::after {
+        content: "";
+
+        position: absolute;
+
+        width: 250px;
+        height: 250px;
+
+        right: -100px;
+        bottom: -145px;
+
+        border-radius: 50%;
+
+        background:
+            radial-gradient(
+                circle,
+                rgba(204, 118, 255, .22),
+                transparent 70%
+            );
+    }
+
+
+    .home-card-topo {
+        position: relative;
+
+        z-index: 2;
+
+        display: flex;
+
+        justify-content: space-between;
+        align-items: flex-start;
+
+        gap: 20px;
+    }
+
+
+    .home-card-topo span {
+        color: #c997e8;
+
+        font-size: 9px;
+
+        font-weight: 800;
+
+        letter-spacing: .07em;
+
+        text-transform: uppercase;
+    }
+
+
+    .home-entregas-total {
+        position: relative;
+
+        z-index: 2;
+
+        margin-top: 25px;
+
+        color: #ffffff;
+
+        font-size: 54px;
+
+        font-weight: 800;
+
+        line-height: 1;
+    }
+
+
+    .home-entregas-total small {
+        display: block;
+
+        margin-top: 10px;
+
+        color: #cfc1d5;
+
+        font-size: 10px;
+
+        font-weight: 400;
+    }
+
+
+    .home-entregas-status {
+        position: relative;
+
+        z-index: 2;
+
+        display: grid;
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 13px;
+
+        margin-top: 28px;
+    }
+
+
+    .home-entrega-status {
+        padding: 16px;
+
+        border:
+            1px solid rgba(255, 255, 255, .09);
+
+        border-radius: 13px;
+
+        background:
+            rgba(255, 255, 255, .065);
+
+        backdrop-filter: blur(4px);
+
+        transition:
+            transform .22s ease,
+            background-color .22s ease;
+    }
+
+
+    .home-entrega-status:hover {
+        transform: translateY(-4px);
+
+        background:
+            rgba(255, 255, 255, .10);
+    }
+
+
+    .home-entrega-status strong {
+        display: block;
+
+        color: #dda8ff;
+
+        font-size: 26px;
+
+        font-weight: 800;
+    }
+
+
+    .home-entrega-status span {
+        display: block;
+
+        margin-top: 5px;
+
+        color: #d6ced9;
+
+        font-size: 9px;
+    }
+
+
+    /* =========================================================
+       SOBRE CODECOP
+       ========================================================= */
+
+    .home-sobre-card {
+        position: relative;
+
+        min-height: 285px;
+
+        padding: 28px;
+
+        overflow: hidden;
+
+        border: 1px solid #e1d4e7;
+
+        border-radius: 20px;
+
+        background:
+            linear-gradient(
+                145deg,
+                #fff 0%,
+                #f9f3fc 60%,
+                #eee0f5 100%
+            );
+
+        box-shadow:
+            0 10px 24px rgba(42, 13, 55, .07);
+
+        transition:
+            transform .28s ease,
+            box-shadow .28s ease;
+    }
+
+
+    .home-sobre-card:hover {
+        transform: translateY(-5px);
+
+        box-shadow:
+            0 17px 30px rgba(42, 13, 55, .11);
+    }
+
+
+    .home-sobre-card::after {
+        content: "";
+
+        position: absolute;
+
+        width: 170px;
+        height: 170px;
+
+        right: -65px;
+        top: -65px;
+
+        border-radius: 50%;
+
+        background:
+            radial-gradient(
+                circle,
+                rgba(134, 0, 201, .12),
+                transparent 70%
+            );
+    }
+
+
+    .home-sobre-card h3 {
+        position: relative;
+
+        z-index: 2;
+
+        margin: 0 0 15px;
+
+        color: #3a1648;
+
+        font-size: 18px;
+
+        font-weight: 800;
+    }
+
+
+    .home-sobre-card > p {
+        position: relative;
+
+        z-index: 2;
+
+        color: #6d6572;
+
+        font-size: 10.5px;
+
+        line-height: 1.75;
+    }
+
+
+    .home-recursos {
+        position: relative;
+
+        z-index: 2;
+
+        display: grid;
+
+        gap: 10px;
+
+        margin-top: 20px;
+    }
+
+
+    .home-recurso {
+        display: flex;
+
+        align-items: center;
+
+        gap: 10px;
+
+        padding: 10px 12px;
+
+        border: 1px solid #e2d4e9;
+
+        border-radius: 10px;
+
+        background:
+            rgba(255, 255, 255, .58);
+    }
+
+
+    .home-recurso-icone {
+        width: 27px;
+        height: 27px;
+
+        display: flex;
+
+        align-items: center;
+        justify-content: center;
+
+        flex-shrink: 0;
+
+        border-radius: 8px;
+
+        background:
+            linear-gradient(
+                135deg,
+                #350947,
+                #7800ad
+            );
+
+        color: #fff;
+
+        font-size: 12px;
+
+        font-weight: 800;
+    }
+
+
+    .home-recurso span {
+        color: #5d5362;
+
+        font-size: 9.5px;
+
+        font-weight: 600;
+    }
+
+
+    /* =========================================================
+       PRAZOS + ATIVIDADE RECENTE
+       ========================================================= */
+
+    .home-grid-inferior {
+        display: grid;
+
+        grid-template-columns:
+            minmax(0, 1.35fr)
+            minmax(0, .75fr);
+
+        gap: 20px;
+
+        margin-bottom: 28px;
+    }
+
+
+    .home-prazos-card,
+    .home-recente-card {
+        border: 1px solid #e0d7e5;
+
+        border-radius: 18px;
+
+        background: #ffffff;
+
+        box-shadow:
+            0 8px 22px rgba(36, 14, 46, .055);
+    }
+
+
+    .home-prazos-card {
+        padding: 25px;
+    }
+
+
+    .home-recente-card {
+        position: relative;
+
+        padding: 25px;
+
+        overflow: hidden;
+
+        background:
+            linear-gradient(
+                145deg,
+                #faf7fc,
+                #f0e4f6
+            );
+    }
+
+
+    .home-recente-card::before {
+        content: "";
+
+        position: absolute;
+
+        left: 0;
+        top: 0;
+
+        width: 5px;
+        height: 100%;
+
+        background:
+            linear-gradient(
+                180deg,
+                #280638,
+                #8d00ce
+            );
+    }
+
+
+    .home-card-titulo {
+        margin: 0 0 18px;
+
+        color: #3d3841;
+
+        font-size: 12px;
+
+        font-weight: 800;
+
+        letter-spacing: .04em;
+
+        text-transform: uppercase;
+    }
+
+
+    .home-prazos-lista {
+        display: flex;
+
+        flex-direction: column;
+    }
+
+
+    .home-prazo-item {
+        display: flex;
+
+        align-items: center;
+        justify-content: space-between;
+
+        gap: 18px;
+
+        padding: 15px 4px;
+
+        border-bottom:
+            1px solid #eee8f0;
+
+        transition:
+            padding-left .2s ease,
+            background-color .2s ease;
+    }
+
+
+    .home-prazo-item:last-child {
+        border-bottom: none;
+    }
+
+
+    .home-prazo-item:hover {
+        padding-left: 10px;
+
+        background:
+            linear-gradient(
+                90deg,
+                #faf5fc,
+                transparent
+            );
+    }
+
+
+    .home-prazo-item > div {
+        display: flex;
+
+        flex-direction: column;
+
+        gap: 3px;
+    }
+
+
+    .home-prazo-item strong {
+        color: #3d3841;
+
+        font-size: 11px;
+
+        font-weight: 700;
+    }
+
+
+    .home-prazo-item span {
+        color: #918a96;
+
+        font-size: 9px;
+    }
+
+
+    .home-prazo-item time {
+        color: #7300a6;
+
+        font-size: 9px;
+
+        font-weight: 800;
+
+        white-space: nowrap;
+    }
+
+
+    .home-recente-tag {
+        color: #7400a8;
+
+        font-size: 9px;
+
+        font-weight: 800;
+
+        letter-spacing: .05em;
+
+        text-transform: uppercase;
+    }
+
+
+    .home-recente-card h4 {
+        margin: 14px 0 14px;
+
+        color: #2f153a;
+
+        font-size: 25px;
+
+        font-weight: 800;
+    }
+
+
+    .home-recente-info {
+        display: grid;
+
+        gap: 9px;
+    }
+
+
+    .home-recente-info p {
+        margin: 0;
+
+        color: #716a75;
+
+        font-size: 10px;
+    }
+
+
+    .home-recente-info strong {
+        color: #4c3c53;
+    }
+
+
+    .home-sem-dados {
+        color: #8b858f;
+
+        font-size: 10px;
+
+        line-height: 1.6;
+    }
+
+
+    /* =========================================================
+       RODAPÉ INFORMATIVO
+       ========================================================= */
+
+    .home-final {
+        position: relative;
+
+        padding: 30px;
+
+        overflow: hidden;
+
+        border-radius: 20px;
+
+        background:
+            linear-gradient(
+                120deg,
+                #1c0427 0%,
+                #37054a 48%,
+                #65008d 100%
+            );
+
+        box-shadow:
+            0 13px 30px rgba(31, 6, 42, .14);
+    }
+
+
+    .home-final::after {
+        content: "";
+
+        position: absolute;
+
+        width: 240px;
+        height: 240px;
+
+        right: -90px;
+        top: -130px;
+
+        border-radius: 50%;
+
+        background:
+            radial-gradient(
+                circle,
+                rgba(218, 148, 255, .25),
+                transparent 70%
+            );
+    }
+
+
+    .home-final-conteudo {
+        position: relative;
+
+        z-index: 2;
+
+        display: grid;
+
+        grid-template-columns:
+            1.1fr .9fr;
+
+        gap: 35px;
+
+        align-items: center;
+    }
+
+
+    .home-final h3 {
+        margin: 0 0 9px;
+
+        color: #ffffff;
+
+        font-size: 20px;
+
+        font-weight: 800;
+    }
+
+
+    .home-final p {
+        margin: 0;
+
+        color: #d6cadb;
+
+        font-size: 10px;
+
+        line-height: 1.75;
+    }
+
+
+    .home-final-destaques {
+        display: grid;
+
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+
+        gap: 9px;
+    }
+
+
+    .home-final-item {
+        padding: 13px 10px;
+
+        border:
+            1px solid rgba(255, 255, 255, .10);
+
+        border-radius: 10px;
+
+        background:
+            rgba(255, 255, 255, .065);
+
+        color: #e6d9eb;
+
+        font-size: 8.5px;
+
+        font-weight: 600;
+
+        text-align: center;
+    }
+
+
+    /* =========================================================
+       RESPONSIVIDADE
+       ========================================================= */
+
+    @media (max-width: 1050px) {
+
+        .home-hero {
+            grid-template-columns: 1fr;
+        }
+
+        .home-hero-visual {
+            display: none;
+        }
+
+        .home-grid-destaque,
+        .home-grid-inferior {
+            grid-template-columns: 1fr;
+        }
+
+    }
+
+
+    @media (max-width: 850px) {
+
+        .home-metricas {
+            grid-template-columns: 1fr;
+        }
+
+        .home-final-conteudo {
+            grid-template-columns: 1fr;
+        }
+
+    }
+
+
+    @media (max-width: 600px) {
+
+        .home-hero {
+            min-height: auto;
+
+            padding: 32px 24px;
+        }
+
+        .home-hero h1 {
+            font-size: 2.5rem;
+        }
+
+        .home-hero-acoes {
+            flex-direction: column;
+        }
+
+        .home-hero-btn {
+            width: 100%;
+        }
+
+        .home-entregas-status {
+            grid-template-columns: 1fr;
+        }
+
+        .home-final-destaques {
+            grid-template-columns: 1fr;
+        }
+
+    }
+
+</style>
+
+
+<div class="home-professor">
+
+    <!-- =====================================================
+         HERO
+         ===================================================== -->
+
+    <section class="home-hero">
+
+        <div class="home-hero-conteudo">
+
+            <span class="home-hero-tag">
+                <span data-pt="Painel do professor" data-en="Teacher dashboard">Painel do professor</span>
+            </span>
+
+
+            <h1>
+                {% if request.user.nome_completo %}
+                    <span data-pt="BEM-VINDO," data-en="WELCOME,">BEM-VINDO,</span>
+                    <span>{{ request.user.nome_completo|upper }}!</span>
+                {% else %}
+                    <span data-pt="BEM-VINDO," data-en="WELCOME,">BEM-VINDO,</span>
+                    <span><span data-pt="PROFESSOR!" data-en="TEACHER!">PROFESSOR!</span></span>
+                {% endif %}
+            </h1>
+
+
+            <p>
+                <span data-pt="Centralize suas turmas, atividades, entregas e correções em uma única plataforma. O CODECOP combina organização acadêmica com análise inteligente de código para tornar o acompanhamento dos alunos mais rápido e completo." data-en="Centralize your classes, activities, submissions and corrections on a single platform. CODECOP combines academic organization with intelligent code analysis to make student monitoring faster and more complete.">Centralize suas turmas, atividades, entregas e correções em uma única plataforma. O CODECOP combina organização acadêmica com análise inteligente de código para tornar o acompanhamento dos alunos mais rápido e completo.</span>
+            </p>
+
+
+            <div class="home-hero-acoes">
+
+                <a
+                    href="{% url 'criar_atividade' %}"
+                    class="home-hero-btn home-hero-btn-principal"
+                >
+                    <span data-pt="CRIAR NOVA ATIVIDADE" data-en="CREATE NEW ACTIVITY">CRIAR NOVA ATIVIDADE</span>
+                </a>
+
+                <a
+                    href="{% url 'espaco_correcao' %}"
+                    class="home-hero-btn home-hero-btn-secundario"
+                >
+                    <span data-pt="IR PARA CORREÇÃO" data-en="GO TO CORRECTION">IR PARA CORREÇÃO</span>
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="home-hero-visual">
+
+            <div class="home-hero-orbita">
+
+                <span class="orbita-ponto orbita-ponto-1"></span>
+                <span class="orbita-ponto orbita-ponto-2"></span>
+                <span class="orbita-ponto orbita-ponto-3"></span>
+
+                <div class="home-hero-logo">
+                    <img
+                        src="{% static 'imagens/logo3.png' %}"
+                        alt="Logo CODECOP"
+                        class="home-hero-logo-img"
+                    >
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         VISÃO GERAL
+         ===================================================== -->
+
+    <div class="home-section-header">
+
+        <div>
+
+            <span class="home-section-tag">
+                <span data-pt="Visão geral" data-en="Overview">Visão geral</span>
+            </span>
+
+            <h2>
+                <span data-pt="Seu ambiente de ensino em números" data-en="Your teaching environment in numbers">Seu ambiente de ensino em números</span>
+            </h2>
+
+            <p>
+                <span data-pt="Acompanhe rapidamente o tamanho da sua estrutura atual dentro do CODECOP." data-en="Quickly track the size of your current structure within CODECOP.">Acompanhe rapidamente o tamanho da sua estrutura atual dentro do CODECOP.</span>
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <section class="home-metricas">
+
+        <div class="home-metrica-card">
+
+            <span class="home-metrica-label">
+                <span data-pt="Turmas" data-en="Classes">Turmas</span>
+            </span>
+
+            <div class="home-metrica-numero">
+                {{ total_turmas|default:"0" }}
+            </div>
+
+            <span class="home-metrica-desc">
+                <span data-pt="turma(s) criada(s)" data-en="class(es) created">turma(s) criada(s)</span>
+            </span>
+
+        </div>
+
+
+        <div class="home-metrica-card">
+
+            <span class="home-metrica-label">
+                <span data-pt="Alunos" data-en="Students">Alunos</span>
+            </span>
+
+            <div class="home-metrica-numero">
+                {{ total_alunos|default:"0" }}
+            </div>
+
+            <span class="home-metrica-desc">
+                <span data-pt="aluno(s) matriculado(s)" data-en="student(s) enrolled">aluno(s) matriculado(s)</span>
+            </span>
+
+        </div>
+
+
+        <div class="home-metrica-card">
+
+            <span class="home-metrica-label">
+                <span data-pt="Atividades" data-en="Activities">Atividades</span>
+            </span>
+
+            <div class="home-metrica-numero">
+                {{ total_atividades|default:"0" }}
+            </div>
+
+            <span class="home-metrica-desc">
+                <span data-pt="atividade(s) criada(s)" data-en="activity/activities created">atividade(s) criada(s)</span>
+            </span>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         ENTREGAS + SOBRE CODECOP
+         ===================================================== -->
+
+    <section class="home-grid-destaque">
+
+        <!-- ENTREGAS -->
+
+        <div class="home-entregas-card">
+
+            <div class="home-card-topo">
+
+                <span>
+                    <span data-pt="Fluxo de entregas" data-en="Submission flow">Fluxo de entregas</span>
+                </span>
+
+            </div>
+
+
+            <div class="home-entregas-total">
+
+                {{ total_envios|default:"0" }}
+
+                <small>
+                    <span data-pt="entregas recebidas no total" data-en="total submissions received">entregas recebidas no total</span>
+                </small>
+
+            </div>
+
+
+            <div class="home-entregas-status">
+
+                <div class="home-entrega-status">
+
+                    <strong>
+                        {{ envios_pendentes|default:"0" }}
+                    </strong>
+
+                    <span>
+                        <span data-pt="aguardando análise" data-en="awaiting analysis">aguardando análise</span>
+                    </span>
+
+                </div>
+
+
+                <div class="home-entrega-status">
+
+                    <strong>
+                        {{ envios_analisados|default:"0" }}
+                    </strong>
+
+                    <span>
+                        <span data-pt="analisada(s)" data-en="analyzed">analisada(s)</span>
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- SOBRE CODECOP -->
+
+        <div class="home-sobre-card">
+
+            <span class="home-section-tag">
+                <span data-pt="Plataforma" data-en="Platform">Plataforma</span>
+            </span>
+
+            <h3>
+                <span data-pt="O que é o CODECOP?" data-en="What is CODECOP?">O que é o CODECOP?</span>
+            </h3>
+
+            <p>
+                <span data-pt="O CODECOP é uma plataforma educacional desenvolvida para organizar atividades de programação, centralizar entregas e apoiar o professor na análise de código." data-en="CODECOP is an educational platform designed to organize programming activities, centralize submissions and support teachers in code analysis.">O CODECOP é uma plataforma educacional desenvolvida para organizar atividades de programação, centralizar entregas e apoiar o professor na análise de código.</span>
+            </p>
+
+
+            <div class="home-recursos">
+
+                <div class="home-recurso">
+
+                    <div class="home-recurso-icone">
+                        01
+                    </div>
+
+                    <span>
+                        <span data-pt="Organização de turmas e atividades" data-en="Organization of classes and activities">Organização de turmas e atividades</span>
+                    </span>
+
+                </div>
+
+
+                <div class="home-recurso">
+
+                    <div class="home-recurso-icone">
+                        02
+                    </div>
+
+                    <span>
+                        <span data-pt="Comparação de similaridade entre códigos" data-en="Code similarity comparison">Comparação de similaridade entre códigos</span>
+                    </span>
+
+                </div>
+
+
+                <div class="home-recurso">
+
+                    <div class="home-recurso-icone">
+                        03
+                    </div>
+
+                    <span>
+                        <span data-pt="Correção e feedback assistidos pelo Gemini" data-en="Gemini-assisted correction and feedback">Correção e feedback assistidos pelo Gemini</span>
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         PRAZOS E ATIVIDADE RECENTE
+         ===================================================== -->
+
+    <section class="home-grid-inferior">
+
+        <!-- PRÓXIMOS PRAZOS -->
+
+        <div class="home-prazos-card">
+
+            <h3 class="home-card-titulo">
+                <span data-pt="Próximos prazos" data-en="Upcoming deadlines">Próximos prazos</span>
+            </h3>
+
+
+            {% if proximos_prazos %}
+
+                <div class="home-prazos-lista">
+
+                    {% for atividade in proximos_prazos %}
+
+                        <div class="home-prazo-item">
+
+                            <div>
+
+                                <strong>
+                                    {{ atividade.titulo }}
+                                </strong>
+
+                                <span>
+                                    {{ atividade.id_turma.nome }}
+                                </span>
+
+                            </div>
+
+
+                            <time>
+                                {{ atividade.data_entrega|date:"d/m/Y H:i" }}
+                            </time>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <p class="home-sem-dados">
+                    <span data-pt="Nenhuma atividade com prazo futuro." data-en="No activities with an upcoming deadline.">Nenhuma atividade com prazo futuro.</span>
+                </p>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- ATIVIDADE RECENTE -->
+
+        <div class="home-recente-card">
+
+            <span class="home-recente-tag">
+                <span data-pt="Atividade recente" data-en="Recent activity">Atividade recente</span>
+            </span>
+
+
+            {% if atividade_recente %}
+
+                <h4>
+                    {{ atividade_recente.titulo }}
+                </h4>
+
+
+                <div class="home-recente-info">
+
+                    <p>
+                        <span data-pt="Turma:" data-en="Class:">Turma:</span>
+                        <strong>
+                            {{ atividade_recente.id_turma.nome }}
+                        </strong>
+                    </p>
+
+
+                    <p>
+                        <span data-pt="Prazo:" data-en="Deadline:">Prazo:</span>
+                        <strong>
+                            {{ atividade_recente.data_entrega|date:"d/m/Y H:i" }}
+                        </strong>
+                    </p>
+
+                </div>
+
+            {% else %}
+
+                <h4>
+                    <span data-pt="Nenhuma atividade criada" data-en="No activities created">Nenhuma atividade criada</span>
+                </h4>
+
+                <p class="home-sem-dados">
+                    <span data-pt="Você ainda não criou nenhuma atividade." data-en="You have not created any activities yet.">Você ainda não criou nenhuma atividade.</span>
+                </p>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         BLOCO FINAL
+         ===================================================== -->
+
+    <section class="home-final">
+
+        <div class="home-final-conteudo">
+
+            <div>
+
+                <h3>
+                    <span data-pt="CODECOP + inteligência artificial" data-en="CODECOP + artificial intelligence">CODECOP + inteligência artificial</span>
+                </h3>
+
+                <p>
+                    <span data-pt="A análise automática do CODECOP auxilia o professor comparando códigos, calculando similaridade e gerando feedback pedagógico. O resultado serve como apoio à avaliação e deve ser revisado pelo professor." data-en="CODECOP automatic analysis assists teachers by comparing code, calculating similarity and generating pedagogical feedback. The result supports assessment and should be reviewed by the teacher.">A análise automática do CODECOP auxilia o professor comparando códigos, calculando similaridade e gerando feedback pedagógico. O resultado serve como apoio à avaliação e deve ser revisado pelo professor.</span>
+                </p>
+
+            </div>
+
+
+            <div class="home-final-destaques">
+
+                <div class="home-final-item">
+                    <span data-pt="Similaridade" data-en="Similarity">Similaridade</span>
+                </div>
+
+                <div class="home-final-item">
+                    <span data-pt="Feedback" data-en="Feedback">Feedback</span>
+                </div>
+
+                <div class="home-final-item">
+                    <span data-pt="Análise de código" data-en="Code analysis">Análise de código</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

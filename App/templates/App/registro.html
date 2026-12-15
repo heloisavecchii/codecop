@@ -1,0 +1,404 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>CODECOP - Cadastro</title>
+
+
+    <!-- Fonte Poppins -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- SEU CSS ORIGINAL -->
+
+    <link
+        rel="stylesheet"
+        href="{% static 'app/css/registro.css' %}"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================
+         PÁGINA DE CADASTRO
+    ========================================== -->
+
+    <main class="registro-page">
+
+
+        <!-- =====================================
+             CARD
+        ====================================== -->
+
+        <div class="registro-card">
+
+
+            <!-- LOGO -->
+
+            <img
+                src="{% static 'imagens/logo2.png' %}"
+                alt="Logo CODECOP"
+                class="registro-logo"
+            >
+
+
+            <!-- TÍTULO -->
+
+            <h1
+                data-pt="Criar conta"
+                data-en="Create account"
+            >
+                Criar conta
+            </h1>
+
+
+            <!-- SUBTÍTULO -->
+
+            <p
+                class="registro-subtitle"
+                data-pt="Plataforma de Atividades e Aprendizagem"
+                data-en="Activities and Learning Platform"
+            >
+                Plataforma de Atividades e Aprendizagem
+            </p>
+
+
+            <!-- =================================
+                 ERROS GERAIS
+            ================================== -->
+
+            {% if form.non_field_errors %}
+
+                <div class="messages">
+
+                    {% for error in form.non_field_errors %}
+
+                        <p>
+                            {{ error }}
+                        </p>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+
+            <!-- =================================
+                 FORMULÁRIO
+            ================================== -->
+
+            <form
+                method="post"
+                id="form-registro"
+            >
+
+                {% csrf_token %}
+
+
+                <!-- EMAIL -->
+
+                <div class="form-group">
+
+                    <label
+                        for="{{ form.email.id_for_label }}"
+                        data-pt="E-mail"
+                        data-en="Email"
+                    >
+                        E-mail
+                    </label>
+
+                    {{ form.email }}
+
+                    {{ form.email.errors }}
+
+                </div>
+
+
+                <!-- NOME COMPLETO -->
+
+                <div class="form-group">
+
+                    <label
+                        for="{{ form.nome_completo.id_for_label }}"
+                        data-pt="Nome completo"
+                        data-en="Full name"
+                    >
+                        Nome completo
+                    </label>
+
+                    {{ form.nome_completo }}
+
+                    {{ form.nome_completo.errors }}
+
+                </div>
+
+
+                <!-- ENDEREÇO -->
+
+                <div class="form-group">
+
+                    <label
+                        for="{{ form.endereco.id_for_label }}"
+                        data-pt="Endereço"
+                        data-en="Address"
+                    >
+                        Endereço
+                    </label>
+
+                    {{ form.endereco }}
+
+                    {{ form.endereco.errors }}
+
+                </div>
+
+
+                <!-- PERFIL -->
+
+                <div class="form-group tipo-perfil">
+
+                    <label
+                        data-pt="Tipo de perfil"
+                        data-en="Profile type"
+                    >
+                        Tipo de perfil
+                    </label>
+
+                    {{ form.tipo_perfil }}
+
+                </div>
+
+
+                <!-- =============================
+                     DADOS DO RESPONSÁVEL
+                ============================== -->
+
+                <div
+                    class="form-group-responsavel"
+                    id="bloco-responsavel"
+                >
+
+                    <p
+                        class="responsavel-titulo"
+                        data-pt="Dados do responsável"
+                        data-en="Guardian information"
+                    >
+                        Dados do responsável
+                    </p>
+
+
+                    <div class="form-row">
+
+
+                        <div class="form-group">
+
+                            <label
+                                for="{{ form.nome_responsavel.id_for_label }}"
+                                data-pt="Nome do responsável (opcional)"
+                                data-en="Guardian name (optional)"
+                            >
+                                Nome do responsável (opcional)
+                            </label>
+
+                            {{ form.nome_responsavel }}
+
+                            {{ form.nome_responsavel.errors }}
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label
+                                for="{{ form.telefone_responsavel.id_for_label }}"
+                                data-pt="Telefone do responsável (opcional)"
+                                data-en="Guardian phone (optional)"
+                            >
+                                Telefone do responsável (opcional)
+                            </label>
+
+                            {{ form.telefone_responsavel }}
+
+                            {{ form.telefone_responsavel.errors }}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SENHA -->
+
+                <div class="form-group">
+
+                    <label
+                        for="{{ form.password1.id_for_label }}"
+                        data-pt="Senha"
+                        data-en="Password"
+                    >
+                        Senha
+                    </label>
+
+                    {{ form.password1 }}
+
+                    {{ form.password1.errors }}
+
+                </div>
+
+
+                <!-- CONFIRMAÇÃO DA SENHA -->
+
+                <div class="form-group">
+
+                    <label
+                        for="{{ form.password2.id_for_label }}"
+                        data-pt="Confirmar senha"
+                        data-en="Confirm password"
+                    >
+                        Confirmar senha
+                    </label>
+
+                    {{ form.password2 }}
+
+                    {{ form.password2.errors }}
+
+                </div>
+
+
+                <!-- BOTÃO -->
+
+                <button
+                    type="submit"
+                    data-pt="CADASTRAR"
+                    data-en="SIGN UP"
+                >
+                    CADASTRAR
+                </button>
+
+            </form>
+
+
+            <!-- =================================
+                 LINK PARA LOGIN
+            ================================== -->
+
+            <div class="login-link">
+
+                <p>
+
+                    <span
+                        data-pt="Já tem conta?"
+                        data-en="Already have an account?"
+                    >
+                        Já tem conta?
+                    </span>
+
+                    <a
+                        href="{% url 'login' %}"
+                        data-pt="Entrar"
+                        data-en="Sign in"
+                    >
+                        Entrar
+                    </a>
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- =========================================
+         MOSTRA/ESCONDE OS DADOS DO RESPONSÁVEL
+    ========================================== -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            var bloco =
+                document.getElementById("bloco-responsavel");
+
+            var opcoes =
+                document.querySelectorAll(
+                    'input[name="tipo_perfil"]'
+                );
+
+
+            function atualizarBloco() {
+
+                var selecionado =
+                    document.querySelector(
+                        'input[name="tipo_perfil"]:checked'
+                    );
+
+
+                var ehAluno = (
+                    selecionado &&
+                    selecionado.value === "aluno"
+                );
+
+
+                bloco.style.display =
+                    ehAluno
+                        ? "block"
+                        : "none";
+
+            }
+
+
+            opcoes.forEach(function (opcao) {
+
+                opcao.addEventListener(
+                    "change",
+                    atualizarBloco
+                );
+
+            });
+
+
+            atualizarBloco();
+
+        });
+
+    </script>
+
+
+    <!-- PREFERÊNCIAS -->
+
+    <script src="{% static 'app/preferencias.js' %}"></script>
+
+</body>
+
+</html>

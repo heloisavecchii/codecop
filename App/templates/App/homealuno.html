@@ -1,0 +1,329 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        {% block title %}
+            CODECOP
+        {% endblock %}
+    </title>
+
+
+    <!-- FONTE POPPINS -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- CSS DO ALUNO — mesma base visual do professor -->
+
+    <link
+        rel="stylesheet"
+        href="{% static 'app/css/aluno.css' %}"
+    >
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+
+<body>
+
+    <!-- =========================================
+         BARRA SUPERIOR
+    ========================================== -->
+
+    <header class="topbar">
+
+        <div class="topbar-left">
+
+            <button
+                type="button"
+                class="menu-toggle"
+                aria-label="Abrir menu"
+                aria-expanded="false"
+                aria-controls="sidebar-nav"
+                data-aria-pt="Abrir menu"
+                data-aria-en="Open menu"
+            >
+
+                <span class="menu-toggle-bar"></span>
+                <span class="menu-toggle-bar"></span>
+                <span class="menu-toggle-bar"></span>
+
+            </button>
+
+
+            <a
+                href="{% url 'homealuno' %}"
+                class="logo-area"
+                aria-label="Ir para o início"
+            >
+
+                <img
+                    src="{% static 'imagens/logo2.png' %}"
+                    alt="Logo CODECOP"
+                >
+
+            </a>
+
+        </div>
+
+
+<div class="topbar-right">
+
+    <a
+        href="{% url 'configuracoes' %}"
+        class="perfil-link"
+    >
+
+        <div class="foto-perfil">
+
+            {% with perfil_top=request.user.perfis.first %}
+
+                {% if perfil_top and perfil_top.foto_perfil %}
+
+                    <img
+                        src="{{ perfil_top.foto_perfil.url }}"
+                        alt="Foto de perfil"
+                    >
+
+                {% else %}
+
+                    <img
+                        src="{% static 'imagens/perfil.svg' %}"
+                        alt="Perfil"
+                    >
+
+                {% endif %}
+
+            {% endwith %}
+
+        </div>
+
+
+        <span class="user-name-top">
+
+            {% if request.user.nome_completo %}
+
+                {{ request.user.nome_completo }}
+
+            {% else %}
+
+                {{ request.user.email }}
+
+            {% endif %}
+
+        </span>
+
+    </a>
+
+</div>
+
+    </header>
+
+
+    <div class="sidebar-overlay"></div>
+
+
+    <!-- =========================================
+         PÁGINA
+    ========================================== -->
+
+    <div class="page-container">
+
+
+        <!-- =====================================
+             BARRA LATERAL
+        ====================================== -->
+
+        <aside
+            class="sidebar"
+            id="sidebar-nav"
+        >
+
+            <nav>
+
+
+                <!-- INÍCIO -->
+
+                <a
+                    href="{% url 'homealuno' %}"
+                    class="{% block active_inicio %}{% endblock %}"
+                >
+
+                    <img
+                        src="{% static '/imagens/inicio.svg' %}"
+                        alt="Início"
+                        class="nav-icon"
+                    >
+
+                    <span
+                        data-pt="Início"
+                        data-en="Home"
+                    >
+                        Início
+                    </span>
+
+                </a>
+
+
+                <!-- MINHAS ATIVIDADES -->
+
+                <a
+                    href="{% url 'atividades_aluno' %}"
+                    class="{% block active_atividades %}{% endblock %}"
+                >
+
+                    <img
+                        src="{% static '/imagens/minhas_atividades.svg' %}"
+                        alt="Minhas Atividades"
+                        class="nav-icon"
+                    >
+
+                    <span
+                        data-pt="Minhas Atividades"
+                        data-en="My Activities"
+                    >
+                        Minhas Atividades
+                    </span>
+
+                </a>
+
+
+                <!-- MINHAS TURMAS -->
+
+                <a
+                    href="{% url 'entrar_turma' %}"
+                    class="{% block active_turmas %}{% endblock %}"
+                >
+
+                    <img
+                        src="{% static '/imagens/turmas.svg' %}"
+                        alt="Minhas Turmas"
+                        class="nav-icon"
+                    >
+
+                    <span
+                        data-pt="Minhas Turmas"
+                        data-en="My Classes"
+                    >
+                        Minhas Turmas
+                    </span>
+
+                </a>
+
+
+                <!-- DESEMPENHO -->
+
+                <a
+                    href="{% url 'desempenho' %}"
+                    class="{% block active_desempenho %}{% endblock %}"
+                >
+
+                    <img
+                        src="{% static '/imagens/desempenho.svg' %}"
+                        alt="Desempenho"
+                        class="nav-icon"
+                    >
+
+                    <span
+                        data-pt="Desempenho"
+                        data-en="Performance"
+                    >
+                        Desempenho
+                    </span>
+
+                </a>
+
+
+                <!-- CONFIGURAÇÕES -->
+
+                <a
+                    href="{% url 'configuracoes' %}"
+                    class="{% block active_configuracoes %}{% endblock %}"
+                >
+
+                    <img
+                        src="{% static '/imagens/config.svg' %}"
+                        alt="Configurações"
+                        class="nav-icon"
+                    >
+
+                    <span
+                        data-pt="Configurações"
+                        data-en="Settings"
+                    >
+                        Configurações
+                    </span>
+
+                </a>
+
+
+                <!-- SAIR -->
+
+                <a href="{% url 'logout' %}">
+
+                    <img
+                        src="{% static '/imagens/logout.svg' %}"
+                        alt="Sair"
+                        class="nav-icon"
+                    >
+
+                    <span
+                        data-pt="Sair"
+                        data-en="Sign out"
+                    >
+                        Sair
+                    </span>
+
+                </a>
+
+            </nav>
+
+        </aside>
+
+
+        <!-- =====================================
+             CONTEÚDO PRINCIPAL
+        ====================================== -->
+
+        <main>
+
+            {% block main %}
+            {% endblock %}
+
+        </main>
+
+    </div>
+
+    <!-- JS DO MENU -->
+    <script src="{% static 'app/js/menu.js' %}"></script>
+
+    <!-- PREFERÊNCIAS: IDIOMA + TEMA -->
+    <script src="{% static 'app/js/preferencias.js' %}"></script>
+
+</body>
+</html>

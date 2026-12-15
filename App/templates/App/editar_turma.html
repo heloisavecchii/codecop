@@ -1,0 +1,248 @@
+{% extends "App/homeprofessor.html" %}
+{% load static %}
+
+
+{% block title %}
+    CODECOP - Editar Turma
+{% endblock %}
+
+
+{% block active_turmas %}
+    active
+{% endblock %}
+
+
+{% block main %}
+
+<div class="criar-atividade-page">
+
+    <!-- =========================================
+         CABEÇALHO
+    ========================================== -->
+
+    <div class="criar-atividade-header">
+
+        <h2
+            data-pt="EDITAR TURMA"
+            data-en="EDIT CLASS"
+        >
+            EDITAR TURMA
+        </h2>
+
+        <p>
+
+            <span
+                data-pt="Altere as informações da turma"
+                data-en="Edit the class information"
+            >
+                Altere as informações da turma
+            </span>
+
+            <strong>
+                {{ turma.nome }}
+            </strong>
+
+        </p>
+
+    </div>
+
+
+    <!-- =========================================
+         FORMULÁRIO
+    ========================================== -->
+
+    <section class="criar-atividade-card">
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+
+            <!-- ERROS GERAIS -->
+
+            {% if form.non_field_errors %}
+
+                <div class="form-errors">
+
+                    {% for error in form.non_field_errors %}
+
+                        <p>
+                            {{ error }}
+                        </p>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+
+            <!-- =================================
+                 NOME + ANO/SEMESTRE
+            ================================== -->
+
+            <div class="atividade-form-row">
+
+                <!-- NOME -->
+
+                <div class="atividade-form-group">
+
+                    <label
+                        for="{{ form.nome.id_for_label }}"
+                        data-pt="NOME DA TURMA"
+                        data-en="CLASS NAME"
+                    >
+                        NOME DA TURMA
+                    </label>
+
+                    {{ form.nome }}
+
+                    {% if form.nome.errors %}
+
+                        <div class="field-errors">
+
+                            {% for error in form.nome.errors %}
+
+                                <span>
+                                    {{ error }}
+                                </span>
+
+                            {% endfor %}
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- ANO / SEMESTRE -->
+
+                <div class="atividade-form-group">
+
+                    <label
+                        for="{{ form.ano_semestre.id_for_label }}"
+                        data-pt="ANO / SEMESTRE"
+                        data-en="YEAR / SEMESTER"
+                    >
+                        ANO / SEMESTRE
+                    </label>
+
+                    {{ form.ano_semestre }}
+
+                    {% if form.ano_semestre.errors %}
+
+                        <div class="field-errors">
+
+                            {% for error in form.ano_semestre.errors %}
+
+                                <span>
+                                    {{ error }}
+                                </span>
+
+                            {% endfor %}
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================
+                 DESCRIÇÃO
+            ================================== -->
+
+            <div class="atividade-form-group">
+
+                <label
+                    for="{{ form.descricao.id_for_label }}"
+                    data-pt="DESCRIÇÃO"
+                    data-en="DESCRIPTION"
+                >
+                    DESCRIÇÃO
+                </label>
+
+                {{ form.descricao }}
+
+                {% if form.descricao.errors %}
+
+                    <div class="field-errors">
+
+                        {% for error in form.descricao.errors %}
+
+                            <span>
+                                {{ error }}
+                            </span>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- =================================
+                 CÓDIGO DE ACESSO
+            ================================== -->
+
+            <div class="editar-turma-codigo">
+
+                <span
+                    data-pt="Código de acesso da turma"
+                    data-en="Class access code"
+                >
+                    Código de acesso da turma
+                </span>
+
+                <strong>
+                    {{ turma.codigo_acesso|default:"—" }}
+                </strong>
+
+                <small
+                    data-pt="O código de acesso não é alterado ao editar a turma."
+                    data-en="The access code does not change when editing the class."
+                >
+                    O código de acesso não é alterado ao editar a turma.
+                </small>
+
+            </div>
+
+
+            <!-- =================================
+                 BOTÕES
+            ================================== -->
+
+            <div class="atividade-form-actions">
+
+                <a
+                    href="{% url 'turma_detalhe' turma.id_turma %}"
+                    class="btn-cancelar"
+                    data-pt="CANCELAR"
+                    data-en="CANCEL"
+                >
+                    CANCELAR
+                </a>
+
+                <button
+                    type="submit"
+                    class="btn-criar"
+                    data-pt="SALVAR ALTERAÇÕES"
+                    data-en="SAVE CHANGES"
+                >
+                    SALVAR ALTERAÇÕES
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</div>
+
+{% endblock %}

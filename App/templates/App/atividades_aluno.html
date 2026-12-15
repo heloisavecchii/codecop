@@ -1,0 +1,390 @@
+{% extends "App/homealuno.html" %}
+{% load static %}
+
+
+{% block title %}
+    CODECOP - Minhas Atividades
+{% endblock %}
+
+
+{% block active_atividades %}
+    active
+{% endblock %}
+
+
+{% block main %}
+
+<!-- =========================================
+     LISTA DE ATIVIDADES
+========================================== -->
+
+<section class="lista-atividades">
+
+    <div class="lista-atividades-header">
+
+        <div>
+
+            <h2
+                data-pt="MINHAS ATIVIDADES"
+                data-en="MY ACTIVITIES"
+            >
+                MINHAS ATIVIDADES
+            </h2>
+
+            <p
+                data-pt="Consulte as atividades disponibilizadas pelos seus professores."
+                data-en="View the activities assigned by your teachers."
+            >
+                Consulte todas as atividades enviadas pelos seus professores.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         FILTROS
+    ====================================== -->
+
+    <div class="atividade-filtros">
+
+        <button
+            type="button"
+            class="filtro-btn active"
+            data-filtro="todas"
+            data-pt="Todas"
+            data-en="All"
+        >
+            Todas
+        </button>
+
+        <button
+            type="button"
+            class="filtro-btn"
+            data-filtro="pendentes"
+            data-pt="Pendentes"
+            data-en="Pending"
+        >
+            Pendentes
+        </button>
+
+        <button
+            type="button"
+            class="filtro-btn"
+            data-filtro="enviadas"
+            data-pt="Enviadas"
+            data-en="Submitted"
+        >
+            Enviadas
+        </button>
+
+    </div>
+
+
+    <!-- =====================================
+         LISTA
+    ====================================== -->
+
+    <div class="atividades-lista">
+
+    {% for item in lista_atividades %}
+
+        <article
+            class="atividade-item"
+            data-status="{{ item.status }}"
+        >
+
+            <!-- =================================
+                 ÍCONE
+            ================================== -->
+
+            <div class="atividade-item-icon">
+
+                {% if item.enviada %}
+
+                    <img
+                        src="{% static 'imagens/atividade_concluida.svg' %}"
+                        alt="Atividade enviada" data-alt-pt="Atividade enviada" data-alt-en="Submitted activity"
+                    >
+
+                {% else %}
+
+                    <img
+                        src="{% static 'imagens/atividade_pendente.svg' %}"
+                        alt="Atividade pendente" data-alt-pt="Atividade pendente" data-alt-en="Pending activity"
+                    >
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- =================================
+                 CONTEÚDO
+            ================================== -->
+
+            <div class="atividade-item-content">
+
+                <h3>
+                    {{ item.atividade.titulo }}
+                </h3>
+
+
+                <p>
+                    {% if item.atividade.descricao and item.atividade.descricao != "Sem descrição" %}
+                        {{ item.atividade.descricao }}
+                    {% else %}
+                        <span
+                            data-pt="Sem descrição"
+                            data-en="No description"
+                        >
+                            Sem descrição
+                        </span>
+                    {% endif %}
+                </p>
+
+
+                <div class="atividade-item-info">
+
+                    <span>
+
+                        {% if item.atividade.id_linguagem %}
+
+                            {{ item.atividade.id_linguagem.nome }}
+
+                        {% else %}
+
+                            <span
+                                data-pt="Linguagem não definida"
+                                data-en="Language not specified"
+                            >
+                                Linguagem não definida
+                            </span>
+
+                        {% endif %}
+
+                    </span>
+
+
+                    <span>
+
+                        <span
+                            data-pt="Prazo:"
+                            data-en="Due date:"
+                        >
+                            Prazo:
+                        </span>
+
+                        {{ item.atividade.data_entrega|date:"d/m/Y" }}
+
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================
+                 STATUS E EDIÇÃO DO ENVIO
+            ================================== -->
+
+            <div class="atividade-status-acoes">
+                {% if item.enviada %}
+                    <div
+                        class="atividade-item-status status-enviada"
+                        data-pt="Enviada"
+                        data-en="Submitted"
+                    >
+                        Enviada
+                    </div>
+
+                    {% if item.pode_editar_envio %}
+                        <a
+                            href="{% url 'envio_atividade_aluno' item.atividade.id_atividade %}"
+                            class="aluno-editar-envio-btn"
+                            aria-label="Editar envio da atividade {{ item.atividade.titulo }}"
+                            data-aria-pt="Editar envio da atividade {{ item.atividade.titulo }}"
+                            data-aria-en="Edit submission for activity {{ item.atividade.titulo }}"
+                        >
+                            <span aria-hidden="true">✎</span>
+                            <span data-pt="Editar envio" data-en="Edit submission">Editar envio</span>
+                        </a>
+                    {% endif %}
+                {% else %}
+                    <div
+                        class="atividade-item-status status-pendente"
+                        data-pt="Pendente"
+                        data-en="Pending"
+                    >
+                        Pendente
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- =================================
+                 ABRIR ATIVIDADE
+            ================================== -->
+
+            <a
+                href="{% url 'envio_atividade_aluno' item.atividade.id_atividade %}"
+                class="atividade-item-link"
+                aria-label="Abrir atividade"
+                data-aria-pt="Abrir atividade"
+                data-aria-en="Open activity"
+            ></a>
+
+        </article>
+
+
+    {% empty %}
+
+        <div class="atividades-sem-cadastro">
+
+            <h3
+                data-pt="Nenhuma atividade disponível"
+                data-en="No activities available"
+            >
+                Nenhuma atividade disponível
+            </h3>
+
+            <p
+                data-pt="Seus professores ainda não publicaram atividades para sua turma."
+                data-en="Your teachers haven't published any activities for your class yet."
+            >
+                Seus professores ainda não publicaram
+                atividades para sua turma.
+            </p>
+
+        </div>
+
+    {% endfor %}
+
+    </div>
+
+
+    <!-- =====================================
+         NENHUM RESULTADO
+    ====================================== -->
+
+    <div
+        class="atividades-vazio"
+        id="atividades-vazio"
+    >
+
+        <h3
+            data-pt="Nenhuma atividade encontrada"
+            data-en="No activities found"
+        >
+            Nenhuma atividade encontrada
+        </h3>
+
+        <p
+            data-pt="Não há atividades nesta categoria."
+            data-en="There are no activities in this category."
+        >
+            Não há atividades nesta categoria.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     FILTRO DAS ATIVIDADES
+========================================== -->
+
+<script>
+
+    const botoesFiltro =
+        document.querySelectorAll(".filtro-btn");
+
+    const atividades =
+        document.querySelectorAll(".atividade-item");
+
+    const mensagemVazia =
+        document.getElementById("atividades-vazio");
+
+
+    botoesFiltro.forEach(function (botao) {
+
+        botao.addEventListener("click", function () {
+
+            const filtro =
+                this.dataset.filtro;
+
+
+            /* Remove o active dos outros botões */
+
+            botoesFiltro.forEach(function (item) {
+
+                item.classList.remove("active");
+
+            });
+
+
+            this.classList.add("active");
+
+
+            let encontrou =
+                false;
+
+
+            atividades.forEach(function (atividade) {
+
+                const status =
+                    atividade.dataset.status;
+
+
+                if (
+                    filtro === "todas"
+                    ||
+                    (
+                        filtro === "pendentes"
+                        &&
+                        status === "pendente"
+                    )
+                    ||
+                    (
+                        filtro === "enviadas"
+                        &&
+                        status === "enviada"
+                    )
+                ) {
+
+                    atividade.style.display =
+                        "flex";
+
+                    encontrou = true;
+
+                } else {
+
+                    atividade.style.display =
+                        "none";
+
+                }
+
+            });
+
+
+            if (encontrou) {
+
+                mensagemVazia.style.display =
+                    "none";
+
+            } else {
+
+                mensagemVazia.style.display =
+                    "flex";
+
+            }
+
+        });
+
+    });
+
+</script>
+
+
+{% endblock %}
